@@ -3,7 +3,7 @@ excalidraw-plugin: parsed
 tags:
   - excalidraw
 ---
-
+[[_LootManager.svg]]
 # Text Elements
 Locked Crate ^oR5etJJh
 
