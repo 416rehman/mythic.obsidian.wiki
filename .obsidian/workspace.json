@@ -16,8 +16,19 @@
                 "file": "Drawings/_CameraCollision.md"
               }
             }
+          },
+          {
+            "id": "47a11a5e761e7c96",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              }
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -91,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_CameraCollision.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +119,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_CameraCollision.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +142,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_CameraCollision.md"
+                "file": "Drawings/_new.excalidraw.md"
               }
             }
           }
@@ -156,8 +167,10 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "49da43b0377ce396",
+  "active": "47a11a5e761e7c96",
   "lastOpenFiles": [
+    "Drawings/_CameraCollision.md",
+    "Drawings/_new.excalidraw.md",
     "Drawings/_Battlecry.md",
     "Drawings/_Interaction.md",
     "Drawings/_Inventory.md",
@@ -192,8 +205,6 @@
     "Notes/Governments.md",
     "Notes/Level.md",
     "Notes/Item Composition.md",
-    "Notes/Item.md",
-    "Notes/Inventory.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
