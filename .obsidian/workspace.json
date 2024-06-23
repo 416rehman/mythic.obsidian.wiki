@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_CameraCollision.md"
+                "file": "Drawings/_Talents.md"
               }
             }
           }
@@ -91,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_CameraCollision.md",
+                "file": "Drawings/_Talents.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_CameraCollision.md",
+                "file": "Drawings/_Talents.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_CameraCollision.md"
+                "file": "Drawings/_Talents.md"
               }
             }
           }
@@ -158,8 +158,10 @@
   },
   "active": "e763125f7138bc04",
   "lastOpenFiles": [
-    "Drawings/_Combat.md",
+    "Drawings/_PlayerSystems.md",
     "Drawings/_Talents.md",
+    "Drawings/_Combat.md",
+    "Drawings/_CameraCollision.md",
     "_obsidian/_attachments/Pasted Image 20240623102241_950.png",
     "_obsidian/_attachments/Pasted Image 20240623101047_984.png",
     "_obsidian/_attachments/Pasted Image 20240623100438_910.png",
@@ -171,7 +173,6 @@
     "Drawings/_Figures.md",
     "_obsidian/_attachments/Pasted Image 20240623091816_646.png",
     "_obsidian/_attachments/Pasted Image 20240623091706_310.png",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_Skills.md",
     "Notes/Battlecry.md",
     "Drawings/_Abilities.md",
@@ -179,7 +180,6 @@
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_Runes.md",
-    "Drawings/_CameraCollision.md",
     "Drawings/_Battlecry.md",
     "Drawings/_Interaction.md",
     "Drawings/_Inventory.md",
