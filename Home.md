@@ -35,6 +35,7 @@ This wiki serves as the Game Design Document for this project.
 ## Drawings
 
 
+ - [[_Abilities]]
  - [[_AI]]
  - [[_Battlecry]]
  - [[_CameraCollision]]
@@ -65,7 +66,7 @@ This wiki serves as the Game Design Document for this project.
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
- - [[_Abilities]]
+ - [[_Runes]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_WeaponCrafting]]

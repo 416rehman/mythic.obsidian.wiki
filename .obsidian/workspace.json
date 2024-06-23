@@ -21,14 +21,24 @@
             "id": "47a11a5e761e7c96",
             "type": "leaf",
             "state": {
+              "type": "image",
+              "state": {
+                "file": "Drawings/_PlayerSystems.svg"
+              }
+            }
+          },
+          {
+            "id": "c782c5616be61741",
+            "type": "leaf",
+            "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Abilities.md"
+                "file": "Drawings/_Runes.md"
               }
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -102,7 +112,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Abilities.md",
+                "file": "Drawings/_Runes.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +129,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Abilities.md",
+                "file": "Drawings/_Runes.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -142,7 +152,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Abilities.md"
+                "file": "Drawings/_Runes.md"
               }
             }
           }
@@ -167,11 +177,13 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "47a11a5e761e7c96",
+  "active": "c782c5616be61741",
   "lastOpenFiles": [
-    "Drawings/_Abilities.svg",
+    "Drawings/_PlayerSystems.svg",
+    "Drawings/_Runes.md",
     "Drawings/_CameraCollision.md",
     "Drawings/_Abilities.md",
+    "Drawings/_Abilities.svg",
     "Drawings/_Battlecry.md",
     "Drawings/_Interaction.md",
     "Drawings/_Inventory.md",
@@ -197,14 +209,11 @@
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationArtifacts.md",
     "_obsidian/_attachments/Pasted Image 20240622214922_779.png",
-    "_obsidian/_attachments/Pasted Image 20240622212618_697.png",
-    "_obsidian/_attachments/Pasted Image 20240622212006_666.png",
     "Drawings/_Itemization.md",
     "Drawings/_Combat.md",
     "Notes/History.md",
     "Notes/NPC.md",
     "Notes/Governments.md",
-    "Notes/Level.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
