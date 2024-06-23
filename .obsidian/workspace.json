@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Enemies.md"
+                "file": "Drawings/_Talents.md"
               }
             }
           }
@@ -91,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Enemies.md",
+                "file": "Drawings/_Talents.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Enemies.md",
+                "file": "Drawings/_Talents.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Enemies.md"
+                "file": "Drawings/_Talents.md"
               }
             }
           }
@@ -158,8 +158,8 @@
   },
   "active": "e763125f7138bc04",
   "lastOpenFiles": [
-    "Drawings/_Talents.md",
     "Drawings/_Enemies.md",
+    "Drawings/_Talents.md",
     "_obsidian/_attachments/Pasted Image 20240623094723_495.png",
     "_obsidian/_attachments/Pasted Image 20240623094414_470.png",
     "Drawings/_Figures.md",
