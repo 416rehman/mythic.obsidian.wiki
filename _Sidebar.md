@@ -1,6 +1,7 @@
 ## Drawings
 
  - [[_Abilities]]
+ - [[_Affixes]]
  - [[_AI]]
  - [[_Battlecry]]
  - [[_CameraCollision]]
@@ -31,7 +32,7 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
- - [[_Affixes]]
+ - [[_new.excalidraw]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Runes]]

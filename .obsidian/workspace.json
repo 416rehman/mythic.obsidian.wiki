@@ -58,6 +58,16 @@
             }
           },
           {
+            "id": "99a31540dca599ef",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              }
+            }
+          },
+          {
             "id": "5e5bcbb4b498fed6",
             "type": "leaf",
             "state": {
@@ -68,7 +78,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -142,7 +152,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Affixes.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -159,7 +169,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Affixes.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -182,7 +192,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Affixes.md"
+                "file": "Drawings/_new.excalidraw.md"
               }
             }
           }
@@ -207,11 +217,12 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "ec31935ac56fe65f",
+  "active": "99a31540dca599ef",
   "lastOpenFiles": [
+    "Drawings/_Affixes.md",
+    "Drawings/_new.excalidraw.md",
     "Drawings/_Affixes.svg",
     "Drawings/_PlayerSystems.md",
-    "Drawings/_Affixes.md",
     "Drawings/_Talents.md",
     "Drawings/_Talents.svg",
     "Drawings/_Runes.md",
@@ -234,7 +245,6 @@
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationGear.svg",
-    "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationCooking.md",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationFishing.md",
