@@ -71,8 +71,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -157,7 +156,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "e763125f7138bc04",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
     "_obsidian/_attachments/Pasted Image 20240623120007_919.png",
     "_obsidian/_attachments/Pasted Image 20240623115559_789.png",
