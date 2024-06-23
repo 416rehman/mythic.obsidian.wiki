@@ -13,22 +13,11 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md"
-              }
-            }
-          },
-          {
-            "id": "13139522ffe3b31f",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_ItemizationGear.md"
+                "file": "Drawings/_CameraCollision.md"
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -102,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationGear.md",
+                "file": "Drawings/_CameraCollision.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationGear.md",
+                "file": "Drawings/_CameraCollision.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -142,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationGear.md"
+                "file": "Drawings/_CameraCollision.md"
               }
             }
           }
@@ -167,12 +156,17 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "13139522ffe3b31f",
+  "active": "49da43b0377ce396",
   "lastOpenFiles": [
+    "Drawings/_Battlecry.md",
+    "Drawings/_Interaction.md",
+    "Drawings/_Inventory.md",
+    "Drawings/_InventoryV2.md",
+    "Drawings/_ItemComposition.md",
+    "Drawings/_ItemizationGear.md",
     "_obsidian/_attachments/Pasted Image 20240623081143_696.png",
     "_obsidian/_attachments/Pasted Image 20240623081127_076.png",
     "_obsidian/_attachments/Pasted Image 20240623074251_595.png",
-    "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationGear.svg",
@@ -192,7 +186,6 @@
     "_obsidian/_attachments/Pasted Image 20240622212618_697.png",
     "_obsidian/_attachments/Pasted Image 20240622212006_666.png",
     "Drawings/_Itemization.md",
-    "Drawings/_Itemization.svg",
     "Drawings/_Combat.md",
     "Notes/History.md",
     "Notes/NPC.md",
@@ -201,10 +194,6 @@
     "Notes/Item Composition.md",
     "Notes/Item.md",
     "Notes/Inventory.md",
-    "Notes/Glossary.md",
-    "Notes/Game Modifiers.md",
-    "Notes/Death.md",
-    "Notes/Battlecry.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
