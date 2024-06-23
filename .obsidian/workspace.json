@@ -1,0 +1,202 @@
+{
+  "main": {
+    "id": "4ead5d52dc959c3e",
+    "type": "split",
+    "children": [
+      {
+        "id": "ae02663707a4dd0c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "49da43b0377ce396",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_ItemizationAlchemy.md"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "0ef3fb3dea0a1c48",
+    "type": "split",
+    "children": [
+      {
+        "id": "d106727c664ca807",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5fcdbb56e3414699",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "88ff815efc729894",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "scroll",
+                "matchingCase": false,
+                "explainSearch": true,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          },
+          {
+            "id": "9c60cbda75116ff6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {}
+            }
+          },
+          {
+            "id": "e4e34b4fdd1e3d36",
+            "type": "leaf",
+            "state": {
+              "type": "tagfolder-view",
+              "state": {}
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 311.5
+  },
+  "right": {
+    "id": "d4b720111daa229d",
+    "type": "split",
+    "children": [
+      {
+        "id": "f0bfcb8cb9a80644",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8a9323d17f73d749",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Drawings/_ItemizationAlchemy.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": true,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "b0b5c138f3595ad1",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Drawings/_ItemizationAlchemy.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          },
+          {
+            "id": "90457f986b18e898",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true
+              }
+            }
+          },
+          {
+            "id": "4edef132bdb58c92",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Drawings/_ItemizationAlchemy.md"
+              }
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "switcher:Open quick switcher": false,
+      "daily-notes:Open today's daily note": true,
+      "command-palette:Open command palette": false,
+      "templates:Insert template": true,
+      "audio-recorder:Start/stop recording": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-excalidraw-plugin:Create new drawing": false
+    }
+  },
+  "active": "5fcdbb56e3414699",
+  "lastOpenFiles": [
+    "Drawings/_ItemizationAlchemy.svg",
+    "Drawings/_ItemizationCooking.md",
+    "Drawings/_ItemizationCooking.svg",
+    "Drawings/_ItemizationCrafting.md",
+    "Drawings/_ItemizationCrafting.svg",
+    "Drawings/_ItemizationExploration.md",
+    "Drawings/_ItemizationFishing.md",
+    "Drawings/_ItemizationHarvesting.md",
+    "Drawings/_ItemizationHunting.md",
+    "Drawings/_ItemizationMachines.md",
+    "Drawings/_ItemizationMining.md",
+    "Drawings/_ItemizationShops.md",
+    "Drawings/_ItemizationArtifacts.md",
+    "_obsidian/_attachments/Pasted Image 20240622214922_779.png",
+    "_obsidian/_attachments/Pasted Image 20240622212618_697.png",
+    "_obsidian/_attachments/Pasted Image 20240622212006_666.png",
+    "Drawings/_Itemization.md",
+    "Drawings/_Itemization.svg",
+    "Drawings/_ItemizationAlchemy.md",
+    "Drawings/_ItemizationMachines.svg",
+    "Drawings/_ItemizationExploration.svg",
+    "Drawings/_ItemizationShops.svg",
+    "Drawings/_Combat.md",
+    "Notes/History.md",
+    "Notes/NPC.md",
+    "Notes/Governments.md",
+    "Notes/Level.md",
+    "Notes/Item Composition.md",
+    "Notes/Item.md",
+    "Notes/Inventory.md",
+    "Notes/Glossary.md",
+    "Notes/Game Modifiers.md",
+    "Notes/Death.md",
+    "Notes/Battlecry.md",
+    "Notes/Ability.md",
+    "Untitled",
+    "Boards/GameplayLoop.canvas",
+    "Boards/MVP.canvas",
+    "_obsidian/_attachments",
+    "Notes/Technical"
+  ]
+}
