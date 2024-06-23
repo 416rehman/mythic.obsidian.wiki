@@ -23,12 +23,11 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationGear.md"
+                "file": "Drawings/_ItemizationCrafting.md"
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -102,7 +101,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationGear.md",
+                "file": "Drawings/_ItemizationAlchemy.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -119,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationGear.md",
+                "file": "Drawings/_ItemizationAlchemy.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -142,7 +141,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationGear.md"
+                "file": "Drawings/_ItemizationAlchemy.md"
               }
             }
           }
@@ -167,16 +166,16 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "13139522ffe3b31f",
+  "active": "49da43b0377ce396",
   "lastOpenFiles": [
+    "Drawings/_ItemizationCrafting.md",
+    "Drawings/_ItemizationGear.md",
     "_obsidian/_attachments/Pasted Image 20240623074251_595.png",
     "Drawings/_ItemizationGear.svg",
     "Drawings/_ItemizationAlchemy.md",
-    "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationCooking.md",
     "Drawings/_ItemizationCooking.svg",
-    "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationFishing.md",
@@ -192,7 +191,6 @@
     "Drawings/_Itemization.md",
     "Drawings/_Itemization.svg",
     "Drawings/_ItemizationMachines.svg",
-    "Drawings/_ItemizationExploration.svg",
     "Drawings/_Combat.md",
     "Notes/History.md",
     "Notes/NPC.md",
