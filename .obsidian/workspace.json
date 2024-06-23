@@ -36,9 +36,19 @@
                 "file": "Drawings/_Runes.md"
               }
             }
+          },
+          {
+            "id": "5e5bcbb4b498fed6",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              }
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -112,7 +122,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Runes.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -129,7 +139,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Runes.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -152,7 +162,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Runes.md"
+                "file": "Drawings/_new.excalidraw.md"
               }
             }
           }
@@ -177,10 +187,12 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "c782c5616be61741",
+  "active": "5e5bcbb4b498fed6",
   "lastOpenFiles": [
-    "Drawings/_PlayerSystems.svg",
     "Drawings/_Runes.md",
+    "Drawings/_new.excalidraw.md",
+    "Drawings/_Runes.svg",
+    "Drawings/_PlayerSystems.svg",
     "Drawings/_CameraCollision.md",
     "Drawings/_Abilities.md",
     "Drawings/_Abilities.svg",
@@ -208,7 +220,6 @@
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationArtifacts.md",
-    "_obsidian/_attachments/Pasted Image 20240622214922_779.png",
     "Drawings/_Itemization.md",
     "Drawings/_Combat.md",
     "Notes/History.md",
