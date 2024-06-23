@@ -38,6 +38,16 @@
             }
           },
           {
+            "id": "9d9b544a56cab7c2",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_Talents.md"
+              }
+            }
+          },
+          {
             "id": "5e5bcbb4b498fed6",
             "type": "leaf",
             "state": {
@@ -48,7 +58,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -122,7 +132,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Runes.md",
+                "file": "Drawings/_Talents.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -139,7 +149,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Runes.md",
+                "file": "Drawings/_Talents.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -162,7 +172,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Runes.md"
+                "file": "Drawings/_Talents.md"
               }
             }
           }
@@ -187,11 +197,12 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "c782c5616be61741",
+  "active": "9d9b544a56cab7c2",
   "lastOpenFiles": [
+    "Drawings/_Runes.md",
+    "Drawings/_Talents.md",
     "Drawings/_Skills.md",
     "Drawings/_Skills.svg",
-    "Drawings/_Runes.md",
     "Drawings/_Runes.svg",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_CameraCollision.md",
