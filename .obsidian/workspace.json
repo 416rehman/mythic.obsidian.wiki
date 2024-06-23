@@ -16,8 +16,19 @@
                 "file": "Drawings/_ItemizationAlchemy.md"
               }
             }
+          },
+          {
+            "id": "13139522ffe3b31f",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_ItemizationGear.md"
+              }
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -91,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md",
+                "file": "Drawings/_ItemizationGear.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +119,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md",
+                "file": "Drawings/_ItemizationGear.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +142,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md"
+                "file": "Drawings/_ItemizationGear.md"
               }
             }
           }
@@ -156,8 +167,12 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "13139522ffe3b31f",
   "lastOpenFiles": [
+    "_obsidian/_attachments/Pasted Image 20240623074251_595.png",
+    "Drawings/_ItemizationGear.svg",
+    "Drawings/_ItemizationAlchemy.md",
+    "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationCooking.md",
     "Drawings/_ItemizationCooking.svg",
@@ -176,10 +191,8 @@
     "_obsidian/_attachments/Pasted Image 20240622212006_666.png",
     "Drawings/_Itemization.md",
     "Drawings/_Itemization.svg",
-    "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationMachines.svg",
     "Drawings/_ItemizationExploration.svg",
-    "Drawings/_ItemizationShops.svg",
     "Drawings/_Combat.md",
     "Notes/History.md",
     "Notes/NPC.md",
@@ -192,7 +205,6 @@
     "Notes/Game Modifiers.md",
     "Notes/Death.md",
     "Notes/Battlecry.md",
-    "Notes/Ability.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",

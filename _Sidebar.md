@@ -29,6 +29,7 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
+ - [[_ItemizationGear]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_WeaponCrafting]]
