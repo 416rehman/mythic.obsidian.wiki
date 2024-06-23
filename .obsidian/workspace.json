@@ -43,12 +43,12 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_new.excalidraw.md"
+                "file": "Drawings/_Skills.md"
               }
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -122,7 +122,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_new.excalidraw.md",
+                "file": "Drawings/_Runes.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -139,7 +139,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_new.excalidraw.md",
+                "file": "Drawings/_Runes.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -162,7 +162,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_new.excalidraw.md"
+                "file": "Drawings/_Runes.md"
               }
             }
           }
@@ -187,10 +187,11 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5e5bcbb4b498fed6",
+  "active": "c782c5616be61741",
   "lastOpenFiles": [
+    "Drawings/_Skills.md",
+    "Drawings/_Skills.svg",
     "Drawings/_Runes.md",
-    "Drawings/_new.excalidraw.md",
     "Drawings/_Runes.svg",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_CameraCollision.md",
@@ -211,7 +212,6 @@
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationCooking.md",
     "Drawings/_ItemizationCooking.svg",
-    "Drawings/_ItemizationCrafting.svg",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationFishing.md",
     "Drawings/_ItemizationHarvesting.md",
@@ -224,7 +224,6 @@
     "Drawings/_Combat.md",
     "Notes/History.md",
     "Notes/NPC.md",
-    "Notes/Governments.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
