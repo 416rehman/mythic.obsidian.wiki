@@ -48,6 +48,16 @@
             }
           },
           {
+            "id": "ec31935ac56fe65f",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_Affixes.md"
+              }
+            }
+          },
+          {
             "id": "5e5bcbb4b498fed6",
             "type": "leaf",
             "state": {
@@ -58,7 +68,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -132,7 +142,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_PlayerSystems.md",
+                "file": "Drawings/_Affixes.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -149,7 +159,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_PlayerSystems.md",
+                "file": "Drawings/_Affixes.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -172,7 +182,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_PlayerSystems.md"
+                "file": "Drawings/_Affixes.md"
               }
             }
           }
@@ -197,8 +207,10 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "9d9b544a56cab7c2",
+  "active": "ec31935ac56fe65f",
   "lastOpenFiles": [
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_Affixes.md",
     "Drawings/_Talents.md",
     "Drawings/_Talents.svg",
     "Drawings/_Runes.md",
@@ -233,7 +245,6 @@
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_Itemization.md",
     "Drawings/_Combat.md",
-    "Notes/History.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
