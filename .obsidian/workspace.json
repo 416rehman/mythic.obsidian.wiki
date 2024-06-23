@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Drawings/_ItemizationHunting.md",
+                "file": "Drawings/_Battlecry.md",
                 "mode": "source",
                 "backlinks": false,
                 "source": false
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationHunting.md",
+                "file": "Drawings/_Battlecry.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -111,7 +111,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationHunting.md",
+                "file": "Drawings/_Battlecry.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -134,7 +134,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationHunting.md"
+                "file": "Drawings/_Battlecry.md"
               }
             }
           }
@@ -161,6 +161,21 @@
   },
   "active": "713dfd9183322b48",
   "lastOpenFiles": [
+    "Drawings/_CameraCollision.md",
+    "Drawings/_CameraCollision.svg",
+    "Drawings/_DamageSystem.md",
+    "Drawings/_Combat.md",
+    "Drawings/_Combat.svg",
+    "Drawings/_Enemies.md",
+    "Drawings/_GearItem.md",
+    "Drawings/_Gear.md",
+    "Drawings/_GearAndGAS.md",
+    "Drawings/_Interaction.md",
+    "Drawings/_Inventory.md",
+    "Drawings/_InventoryV2.md",
+    "Drawings/_ItemComposition.md",
+    "Drawings/_ItemizationAlchemy.md",
+    "Drawings/_ItemizationHunting.md",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationShops.md",
@@ -180,23 +195,7 @@
     "_obsidian/_attachments/Pasted Image 20240623113333_031.png",
     "_obsidian/_attachments/Pasted Image 20240623112720_979.png",
     "_obsidian/_attachments/Pasted Image 20240623112502_962.png",
-    "_obsidian/_attachments/Pasted Image 20240623112147_943.png",
-    "_obsidian/_attachments/Pasted Image 20240623111946_932.png",
-    "Drawings/_Combat.md",
-    "Drawings/_CameraCollision.md",
-    "Drawings/_Enemies.md",
     "Drawings/_Figures.md",
-    "Notes/Battlecry.md",
-    "Drawings/_Abilities.md",
-    "Drawings/_new.excalidraw.md",
-    "Drawings/_Affixes.md",
-    "Drawings/_Battlecry.md",
-    "Drawings/_Interaction.md",
-    "Drawings/_Inventory.md",
-    "Drawings/_InventoryV2.md",
-    "Drawings/_ItemComposition.md",
-    "Drawings/_ItemizationGear.md",
-    "Drawings/_ItemizationCrafting.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
