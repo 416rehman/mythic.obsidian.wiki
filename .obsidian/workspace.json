@@ -53,17 +53,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Affixes.md"
-              }
-            }
-          },
-          {
-            "id": "99a31540dca599ef",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_new.excalidraw.md"
+                "file": "Drawings/_Abilities.md"
               }
             }
           },
@@ -78,7 +68,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -152,7 +142,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_new.excalidraw.md",
+                "file": "Drawings/_Abilities.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -169,7 +159,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_new.excalidraw.md",
+                "file": "Drawings/_Abilities.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -192,7 +182,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_new.excalidraw.md"
+                "file": "Drawings/_Abilities.md"
               }
             }
           }
@@ -217,10 +207,10 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "99a31540dca599ef",
+  "active": "ec31935ac56fe65f",
   "lastOpenFiles": [
-    "Drawings/_Affixes.md",
     "Drawings/_new.excalidraw.md",
+    "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_PlayerSystems.md",
     "Drawings/_Talents.md",
