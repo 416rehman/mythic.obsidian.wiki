@@ -30,7 +30,7 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
- - [[_new.excalidraw]]
+ - [[_Abilities]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_WeaponCrafting]]
