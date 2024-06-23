@@ -4,41 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "ae02663707a4dd0c",
+        "id": "210f9728f1ef07fb",
         "type": "tabs",
         "children": [
           {
-            "id": "49da43b0377ce396",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_CameraCollision.md"
-              }
-            }
-          },
-          {
-            "id": "47a11a5e761e7c96",
-            "type": "leaf",
-            "state": {
-              "type": "image",
-              "state": {
-                "file": "Drawings/_PlayerSystems.svg"
-              }
-            }
-          },
-          {
-            "id": "c782c5616be61741",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_Runes.md"
-              }
-            }
-          },
-          {
-            "id": "9d9b544a56cab7c2",
+            "id": "e763125f7138bc04",
             "type": "leaf",
             "state": {
               "type": "excalidraw",
@@ -46,29 +16,8 @@
                 "file": "Drawings/_PlayerSystems.md"
               }
             }
-          },
-          {
-            "id": "ec31935ac56fe65f",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_Figures.md"
-              }
-            }
-          },
-          {
-            "id": "5e5bcbb4b498fed6",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_Skills.md"
-              }
-            }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "vertical"
@@ -142,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Figures.md",
+                "file": "Drawings/_PlayerSystems.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -159,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Figures.md",
+                "file": "Drawings/_PlayerSystems.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -182,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Figures.md"
+                "file": "Drawings/_PlayerSystems.md"
               }
             }
           }
@@ -207,17 +156,19 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "ec31935ac56fe65f",
+  "active": "e763125f7138bc04",
   "lastOpenFiles": [
+    "Drawings/_Talents.md",
+    "Drawings/_Skills.md",
+    "Notes/Battlecry.md",
+    "Drawings/_Figures.md",
     "Drawings/_Abilities.md",
     "Drawings/_new.excalidraw.md",
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_PlayerSystems.md",
-    "Drawings/_Talents.md",
     "Drawings/_Talents.svg",
     "Drawings/_Runes.md",
-    "Drawings/_Skills.md",
     "Drawings/_Skills.svg",
     "Drawings/_Runes.svg",
     "Drawings/_PlayerSystems.svg",
@@ -243,8 +194,6 @@
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationShops.md",
-    "Drawings/_ItemizationArtifacts.md",
-    "Drawings/_Itemization.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
