@@ -71,8 +71,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -157,7 +156,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "49da43b0377ce396",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationCooking.md",
