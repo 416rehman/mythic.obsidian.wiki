@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Drawings/_LootManager.md",
+                "file": "Drawings/_ItemizationHunting.md",
                 "mode": "source",
                 "backlinks": false,
                 "source": false
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_LootManager.md",
+                "file": "Drawings/_ItemizationHunting.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -111,7 +111,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_LootManager.md",
+                "file": "Drawings/_ItemizationHunting.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -134,7 +134,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_LootManager.md"
+                "file": "Drawings/_ItemizationHunting.md"
               }
             }
           }
@@ -161,6 +161,9 @@
   },
   "active": "713dfd9183322b48",
   "lastOpenFiles": [
+    "Drawings/_ItemizationMachines.md",
+    "Drawings/_ItemizationMining.md",
+    "Drawings/_ItemizationShops.md",
     "Drawings/_Leveling.md",
     "Drawings/_LootManager.md",
     "Drawings/_Networking.md",
@@ -194,9 +197,6 @@
     "Drawings/_ItemComposition.md",
     "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationCrafting.md",
-    "Drawings/_ItemizationAlchemy.md",
-    "Drawings/_ItemizationCooking.md",
-    "Drawings/_ItemizationExploration.md",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
