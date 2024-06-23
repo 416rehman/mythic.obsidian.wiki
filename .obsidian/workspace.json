@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Talents.md"
+                "file": "Drawings/_Enemies.md"
               }
             }
           }
@@ -91,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Talents.md",
+                "file": "Drawings/_Enemies.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Talents.md",
+                "file": "Drawings/_Enemies.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Talents.md"
+                "file": "Drawings/_Enemies.md"
               }
             }
           }
@@ -158,10 +158,10 @@
   },
   "active": "e763125f7138bc04",
   "lastOpenFiles": [
+    "Drawings/_Talents.md",
     "_obsidian/_attachments/Pasted Image 20240623094723_495.png",
     "_obsidian/_attachments/Pasted Image 20240623094414_470.png",
     "Drawings/_Figures.md",
-    "Drawings/_Talents.md",
     "_obsidian/_attachments/Pasted Image 20240623091816_646.png",
     "_obsidian/_attachments/Pasted Image 20240623091706_310.png",
     "Drawings/_PlayerSystems.md",
@@ -184,7 +184,6 @@
     "Drawings/_InventoryV2.md",
     "Drawings/_ItemComposition.md",
     "Drawings/_ItemizationGear.md",
-    "_obsidian/_attachments/Pasted Image 20240623081143_696.png",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationCooking.md",
