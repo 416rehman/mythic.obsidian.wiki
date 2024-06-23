@@ -11,8 +11,13 @@
             "id": "713dfd9183322b48",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {}
+              "type": "markdown",
+              "state": {
+                "file": "Drawings/_PlayerSystems.md",
+                "mode": "source",
+                "backlinks": false,
+                "source": false
+              }
             }
           }
         ]
@@ -89,6 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Drawings/_PlayerSystems.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -105,6 +111,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "Drawings/_PlayerSystems.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -126,7 +133,9 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {}
+              "state": {
+                "file": "Drawings/_PlayerSystems.md"
+              }
             }
           }
         ],
@@ -150,8 +159,10 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "713dfd9183322b48",
   "lastOpenFiles": [
+    "Drawings/_Runes.md",
+    "Drawings/_Skills.md",
     "Drawings/_Talents.md",
     "_obsidian/_attachments/Pasted Image 20240623120007_919.png",
     "_obsidian/_attachments/Pasted Image 20240623115559_789.png",
@@ -168,12 +179,10 @@
     "Drawings/_CameraCollision.md",
     "Drawings/_Enemies.md",
     "Drawings/_Figures.md",
-    "Drawings/_Skills.md",
     "Notes/Battlecry.md",
     "Drawings/_Abilities.md",
     "Drawings/_new.excalidraw.md",
     "Drawings/_Affixes.md",
-    "Drawings/_Runes.md",
     "Drawings/_Battlecry.md",
     "Drawings/_Interaction.md",
     "Drawings/_Inventory.md",

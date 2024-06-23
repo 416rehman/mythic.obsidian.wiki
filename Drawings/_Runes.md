@@ -4,7 +4,7 @@ tags:
   - excalidraw
 ---
 
-![[_Skills.svg]]
+![[_Runes.svg]]
 
 # Excalidraw Data
 ## Text Elements
