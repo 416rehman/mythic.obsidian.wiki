@@ -6,7 +6,8 @@ tags:
 
 ![[_Figures.svg]]
 
-# Text Elements
+# Excalidraw Data
+## Text Elements
 Julius Caesar
 Emperor of the Tarsis Empire ^Yc3vb951
 
@@ -19,8 +20,7 @@ Leader of the Black Rose Company ^TTE2xSQo
 King Baldwin IV
 King of the Aurelian Kingdom ^HZdPmtn2
 
-
-# Embedded files
+## Embedded Files
 e50d13cd59a1d9e7d14f6429a2c0d69d5965d4ee: [[Pasted Image 20240601160640_208.png]]
 ab071322a68392f8141ef61c93033eff39437e37: [[Pasted Image 20240601160713_213.png]]
 d1968a646438f7822312366cb4a42e24f15e9f46: [[Pasted Image 20240601160745_216.png]]
@@ -31,462 +31,56 @@ ca9851b2ec6dfb7508227827cbd90d371ffb276e: [[Pasted Image 20240601173424_652.png]
 c8ad5534e87741d84c63f9ef7954dba8774cbe49: [[Pasted Image 20240601180812_653.png]]
 
 %%
-# Drawing
-```json
-{
-	"type": "excalidraw",
-	"version": 2,
-	"source": "https://github.com/zsviczian/obsidian-excalidraw-plugin/releases/tag/2.0.20",
-	"elements": [
-		{
-			"type": "image",
-			"version": 538,
-			"versionNonce": 495483343,
-			"isDeleted": false,
-			"id": "LkMDWoKJU4eJyMCEE1ZAH",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": -659.957692307692,
-			"y": -232.08834134615427,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 380.8,
-			"height": 476,
-			"seed": 405501327,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717275773955,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "e50d13cd59a1d9e7d14f6429a2c0d69d5965d4ee",
-			"scale": [
-				1,
-				1
-			]
-		},
-		{
-			"type": "text",
-			"version": 637,
-			"versionNonce": 1335798452,
-			"isDeleted": false,
-			"id": "TTE2xSQo",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": -625.8910256410253,
-			"y": -278.08834134615427,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"width": 304.51171875,
-			"height": 50,
-			"seed": 732598191,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717352200086,
-			"link": null,
-			"locked": false,
-			"fontSize": 20,
-			"fontFamily": 1,
-			"text": "Azrael \"The Shadow\" \nLeader of the Black Rose Company",
-			"rawText": "Azrael \"The Shadow\" \nLeader of the Black Rose Company",
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"originalText": "Azrael \"The Shadow\" \nLeader of the Black Rose Company",
-			"lineHeight": 1.25,
-			"baseline": 46
-		},
-		{
-			"type": "image",
-			"version": 130,
-			"versionNonce": 237160065,
-			"isDeleted": false,
-			"id": "ZqpK_fIPwRL4ndKWDGBlW",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": -29.25,
-			"y": -223.2421875,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 476,
-			"height": 476,
-			"seed": 1416433455,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717275425540,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "ab071322a68392f8141ef61c93033eff39437e37",
-			"scale": [
-				1,
-				1
-			]
-		},
-		{
-			"type": "text",
-			"version": 241,
-			"versionNonce": 2130545292,
-			"isDeleted": false,
-			"id": "HZdPmtn2",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": 72.75,
-			"y": -283.24218749999994,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"width": 260.439453125,
-			"height": 50,
-			"seed": 1652569839,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717352200086,
-			"link": null,
-			"locked": false,
-			"fontSize": 20,
-			"fontFamily": 1,
-			"text": "King Baldwin IV\nKing of the Aurelian Kingdom",
-			"rawText": "King Baldwin IV\nKing of the Aurelian Kingdom",
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"originalText": "King Baldwin IV\nKing of the Aurelian Kingdom",
-			"lineHeight": 1.25,
-			"baseline": 46
-		},
-		{
-			"type": "image",
-			"version": 190,
-			"versionNonce": 99110497,
-			"isDeleted": false,
-			"id": "mJ87CVbNl5pDrmjF79KE_",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": 909.8333968012184,
-			"y": -217.2421875,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 821.2178217821782,
-			"height": 476,
-			"seed": 1309592015,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717275425540,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "d1968a646438f7822312366cb4a42e24f15e9f46",
-			"scale": [
-				1,
-				1
-			]
-		},
-		{
-			"type": "text",
-			"version": 443,
-			"versionNonce": 559887412,
-			"isDeleted": false,
-			"id": "Yc3vb951",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": 1199.775641025641,
-			"y": -274.90885416666663,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"width": 251.54296875,
-			"height": 50,
-			"seed": 1719968417,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717352200086,
-			"link": null,
-			"locked": false,
-			"fontSize": 20,
-			"fontFamily": 1,
-			"text": "Julius Caesar\nEmperor of the Tarsis Empire",
-			"rawText": "Julius Caesar\nEmperor of the Tarsis Empire",
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"originalText": "Julius Caesar\nEmperor of the Tarsis Empire",
-			"lineHeight": 1.25,
-			"baseline": 46
-		},
-		{
-			"type": "image",
-			"version": 286,
-			"versionNonce": 527555137,
-			"isDeleted": false,
-			"id": "-xI8HYs29lQVAIC9Gqjht",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": 465.31534727408484,
-			"y": -217.4729567307694,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 422.5242718446606,
-			"height": 473.04347826086996,
-			"seed": 99502991,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717275425540,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "6a33d7b382f4b32abcae00f0570cce8297c07ace",
-			"scale": [
-				1,
-				1
-			]
-		},
-		{
-			"type": "text",
-			"version": 280,
-			"versionNonce": 243554572,
-			"isDeleted": false,
-			"id": "MxcNMSBg",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": 551.9807692307693,
-			"y": -281.57552083333337,
-			"strokeColor": "#1e1e1e",
-			"backgroundColor": "transparent",
-			"width": 219.78515625,
-			"height": 50,
-			"seed": 19311681,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717352200086,
-			"link": null,
-			"locked": false,
-			"fontSize": 20,
-			"fontFamily": 1,
-			"text": "Salahuddin\nHead of the Vale Alliance",
-			"rawText": "Salahuddin\nHead of the Vale Alliance",
-			"textAlign": "center",
-			"verticalAlign": "top",
-			"containerId": null,
-			"originalText": "Salahuddin\nHead of the Vale Alliance",
-			"lineHeight": 1.25,
-			"baseline": 46
-		},
-		{
-			"type": "image",
-			"version": 673,
-			"versionNonce": 486642191,
-			"isDeleted": false,
-			"id": "qeJ5BfBWAniGLYsUTU0qK",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": -660.5576923076923,
-			"y": 253.60396634615336,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 379.6923076923077,
-			"height": 379.6923076923077,
-			"seed": 900830689,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717275773955,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "c0888340cb8ec9a63484afba480cc1420a4d0ef0",
-			"scale": [
-				1,
-				1
-			]
-		},
-		{
-			"type": "image",
-			"version": 76,
-			"versionNonce": 1098363567,
-			"isDeleted": false,
-			"id": "e_eoilXbamW_YAtC4C-Fi",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": 468.8300964711857,
-			"y": 269.64403044871756,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 432,
-			"height": 432,
-			"seed": 1426745697,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717276187221,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "11b76769da105ffbbd6577927a00e1233712703c",
-			"scale": [
-				1,
-				1
-			]
-		},
-		{
-			"type": "image",
-			"version": 153,
-			"versionNonce": 2069166753,
-			"isDeleted": false,
-			"id": "_tNSTjhhi1XbQUpArJIPn",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": -31.169903528814928,
-			"y": 266.3106971153843,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 476.99999999999994,
-			"height": 476.99999999999994,
-			"seed": 255961263,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717277663716,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "ca9851b2ec6dfb7508227827cbd90d371ffb276e",
-			"scale": [
-				1,
-				1
-			]
-		},
-		{
-			"type": "image",
-			"version": 34,
-			"versionNonce": 422121377,
-			"isDeleted": false,
-			"id": "QaBDi_ZXpwyE_MFN_s20t",
-			"fillStyle": "solid",
-			"strokeWidth": 2,
-			"strokeStyle": "solid",
-			"roughness": 1,
-			"opacity": 100,
-			"angle": 0,
-			"x": 1083.8300964711857,
-			"y": 275.29727564102495,
-			"strokeColor": "transparent",
-			"backgroundColor": "transparent",
-			"width": 512,
-			"height": 512,
-			"seed": 2119439023,
-			"groupIds": [],
-			"frameId": null,
-			"roundness": null,
-			"boundElements": [],
-			"updated": 1717279690279,
-			"link": null,
-			"locked": false,
-			"status": "pending",
-			"fileId": "c8ad5534e87741d84c63f9ef7954dba8774cbe49",
-			"scale": [
-				1,
-				1
-			]
-		}
-	],
-	"appState": {
-		"theme": "dark",
-		"viewBackgroundColor": "#ffffff",
-		"currentItemStrokeColor": "#1e1e1e",
-		"currentItemBackgroundColor": "transparent",
-		"currentItemFillStyle": "solid",
-		"currentItemStrokeWidth": 2,
-		"currentItemStrokeStyle": "solid",
-		"currentItemRoughness": 1,
-		"currentItemOpacity": 100,
-		"currentItemFontFamily": 1,
-		"currentItemFontSize": 20,
-		"currentItemTextAlign": "center",
-		"currentItemStartArrowhead": null,
-		"currentItemEndArrowhead": "arrow",
-		"scrollX": 749.3365701954808,
-		"scrollY": 542.568810096154,
-		"zoom": {
-			"value": 0.6000000000000001
-		},
-		"currentItemRoundness": "round",
-		"gridSize": null,
-		"gridColor": {
-			"Bold": "#C9C9C9FF",
-			"Regular": "#EDEDEDFF"
-		},
-		"currentStrokeOptions": null,
-		"previousGridSize": null,
-		"frameRendering": {
-			"enabled": true,
-			"clip": true,
-			"name": true,
-			"outline": true
-		}
-	},
-	"files": {}
-}
+## Drawing
+```compressed-json
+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
+
+CYhACYiAA===
 ```
 %%

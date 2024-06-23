@@ -53,7 +53,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Abilities.md"
+                "file": "Drawings/_Figures.md"
               }
             }
           },
@@ -142,7 +142,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Abilities.md",
+                "file": "Drawings/_Figures.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -159,7 +159,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Abilities.md",
+                "file": "Drawings/_Figures.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -182,7 +182,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Abilities.md"
+                "file": "Drawings/_Figures.md"
               }
             }
           }
@@ -209,6 +209,7 @@
   },
   "active": "ec31935ac56fe65f",
   "lastOpenFiles": [
+    "Drawings/_Abilities.md",
     "Drawings/_new.excalidraw.md",
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
@@ -221,7 +222,6 @@
     "Drawings/_Runes.svg",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_CameraCollision.md",
-    "Drawings/_Abilities.md",
     "Drawings/_Abilities.svg",
     "Drawings/_Battlecry.md",
     "Drawings/_Interaction.md",
