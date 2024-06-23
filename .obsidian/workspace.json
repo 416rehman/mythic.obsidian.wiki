@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Battlecry.md"
+                "file": "Drawings/_InventoryV2.md"
               }
             }
           }
@@ -71,8 +71,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -92,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Battlecry.md",
+                "file": "Drawings/_InventoryV2.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -109,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Battlecry.md",
+                "file": "Drawings/_InventoryV2.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -132,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Battlecry.md"
+                "file": "Drawings/_InventoryV2.md"
               }
             }
           }
@@ -159,8 +158,9 @@
   },
   "active": "713dfd9183322b48",
   "lastOpenFiles": [
-    "Drawings/_AI.md",
+    "Drawings/_InventoryV2.svg",
     "Drawings/_Battlecry.md",
+    "Drawings/_AI.md",
     "Drawings/_CameraCollision.md",
     "Drawings/_CameraCollision.svg",
     "Drawings/_DamageSystem.md",
@@ -187,7 +187,6 @@
     "Drawings/_PlayerSystems.md",
     "Drawings/_Runes.md",
     "Drawings/_Skills.md",
-    "Drawings/_Talents.md",
     "_obsidian/_attachments/Pasted Image 20240623120007_919.png",
     "_obsidian/_attachments/Pasted Image 20240623115559_789.png",
     "_obsidian/_attachments/Pasted Image 20240623114447_114.png",
