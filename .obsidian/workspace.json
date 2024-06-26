@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_InventoryV2.md"
+                "file": "Drawings/_ItemizationMining.md"
               }
             }
           }
@@ -92,7 +92,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_InventoryV2.md",
+                "file": "Drawings/_ItemizationMining.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -109,7 +109,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_InventoryV2.md",
+                "file": "Drawings/_ItemizationMining.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -132,7 +132,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_InventoryV2.md"
+                "file": "Drawings/_ItemizationMining.md"
               }
             }
           }
@@ -159,6 +159,7 @@
   },
   "active": "713dfd9183322b48",
   "lastOpenFiles": [
+    "Drawings/_InventoryV2.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_Battlecry.md",
     "Drawings/_AI.md",
@@ -173,7 +174,6 @@
     "Drawings/_GearAndGAS.md",
     "Drawings/_Interaction.md",
     "Drawings/_Inventory.md",
-    "Drawings/_InventoryV2.md",
     "Drawings/_ItemComposition.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationHunting.md",
@@ -194,7 +194,6 @@
     "_obsidian/_attachments/Pasted Image 20240623113827_069.png",
     "_obsidian/_attachments/Pasted Image 20240623113333_031.png",
     "_obsidian/_attachments/Pasted Image 20240623112720_979.png",
-    "_obsidian/_attachments/Pasted Image 20240623112502_962.png",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
