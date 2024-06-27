@@ -16,19 +16,8 @@
                 "file": "Drawings/_Enemies.md"
               }
             }
-          },
-          {
-            "id": "63c9fea180eeb03e",
-            "type": "leaf",
-            "state": {
-              "type": "release-notes",
-              "state": {
-                "currentVersion": "1.6.5"
-              }
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -168,7 +157,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "63c9fea180eeb03e",
+  "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
     "Drawings/_Affixes.md",
     "Drawings/_Enemies.md",
