@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Gear.md"
+                "file": "Drawings/_Inventory.md"
               }
             }
           }
@@ -91,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Gear.md",
+                "file": "Drawings/_Inventory.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Gear.md",
+                "file": "Drawings/_Inventory.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Gear.md"
+                "file": "Drawings/_Inventory.md"
               }
             }
           }
@@ -158,6 +158,8 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_Interaction.md",
+    "Drawings/_GearItem.md",
     "Drawings/_GearAndGAS.md",
     "Drawings/_Gear.md",
     "Drawings/_GameDirector.md",
@@ -178,8 +180,6 @@
     "Drawings/_InventoryV2.svg",
     "Drawings/_CameraCollision.svg",
     "Drawings/_Combat.svg",
-    "Drawings/_GearItem.md",
-    "Drawings/_Interaction.md",
     "Drawings/_Inventory.md",
     "Drawings/_ItemComposition.md",
     "Drawings/_ItemizationAlchemy.md",
