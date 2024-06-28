@@ -11,9 +11,12 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_AI.md"
+                "file": "Notes/Regions.md",
+                "mode": "source",
+                "backlinks": false,
+                "source": false
               }
             }
           }
@@ -91,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_AI.md",
+                "file": "Notes/Regions.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +111,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_AI.md",
+                "file": "Notes/Regions.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +134,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_AI.md"
+                "file": "Notes/Regions.md"
               }
             }
           }
@@ -158,6 +161,7 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_AI.md",
     "Drawings/_Combat.md",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_Talents.md",
@@ -178,7 +182,6 @@
     "Drawings/_Enemies.md",
     "Drawings/_DamageSystem.md",
     "Drawings/_Battlecry.md",
-    "Drawings/_AI.md",
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_Abilities.md",
