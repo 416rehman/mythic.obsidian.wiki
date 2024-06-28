@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Inventory.md"
+                "file": "Drawings/_WeaponCrafting.md"
               }
             }
           }
@@ -91,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_Inventory.md",
+                "file": "Drawings/_WeaponCrafting.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_Inventory.md",
+                "file": "Drawings/_WeaponCrafting.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_Inventory.md"
+                "file": "Drawings/_WeaponCrafting.md"
               }
             }
           }
@@ -158,6 +158,15 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_Talents.md",
+    "Drawings/_Skills.md",
+    "Drawings/_Runes.md",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_PersistenceSubsystem.md",
+    "Drawings/_Networking.md",
+    "Drawings/_LootManager.md",
+    "Drawings/_Leveling.md",
+    "Drawings/_Inventory.md",
     "Drawings/_Interaction.md",
     "Drawings/_GearItem.md",
     "Drawings/_GearAndGAS.md",
@@ -172,23 +181,14 @@
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_Abilities.md",
-    "Drawings/_Leveling.md",
     "Drawings/_CameraCollision.md",
-    "Drawings/_LootManager.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_InventoryV2.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_CameraCollision.svg",
     "Drawings/_Combat.svg",
-    "Drawings/_Inventory.md",
     "Drawings/_ItemComposition.md",
-    "Drawings/_ItemizationAlchemy.md",
-    "Drawings/_ItemizationHunting.md",
-    "Drawings/_ItemizationMachines.md",
-    "Drawings/_ItemizationShops.md",
-    "Drawings/_Networking.md",
     "Drawings/_LootManager.svg",
-    "Drawings/_PersistenceSubsystem.md",
     "_obsidian/_attachments/Pasted Image 20240623120007_919.png",
     "_obsidian/_attachments/Pasted Image 20240623115559_789.png",
     "_obsidian/_attachments/Pasted Image 20240623114447_114.png",
