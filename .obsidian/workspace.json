@@ -71,8 +71,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -159,12 +158,12 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
-    "Drawings/_Affixes.md",
-    "Drawings/_Enemies.md",
-    "Drawings/_Leveling.md",
     "Drawings/_DamageSystem.md",
-    "Drawings/_CameraCollision.md",
     "Drawings/_Combat.md",
+    "Drawings/_Enemies.md",
+    "Drawings/_Affixes.md",
+    "Drawings/_Leveling.md",
+    "Drawings/_CameraCollision.md",
     "Drawings/_LootManager.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_InventoryV2.md",
