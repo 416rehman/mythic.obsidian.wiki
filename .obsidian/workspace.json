@@ -11,12 +11,9 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "excalidraw",
               "state": {
-                "file": "Notes/Regions.md",
-                "mode": "source",
-                "backlinks": false,
-                "source": false
+                "file": "Drawings/_AI.md"
               }
             }
           }
@@ -94,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Notes/Regions.md",
+                "file": "Drawings/_AI.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -111,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Notes/Regions.md",
+                "file": "Drawings/_AI.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -134,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Notes/Regions.md"
+                "file": "Drawings/_AI.md"
               }
             }
           }
@@ -159,10 +156,13 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "abf6f3d8c0c7c23e",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
-    "Drawings/_AI.md",
+    "Drawings/_Enemies.md",
+    "Drawings/_Combat.svg",
     "Drawings/_Combat.md",
+    "Drawings/_AI.md",
+    "Notes/Regions.md",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_Talents.md",
     "Drawings/_Skills.md",
@@ -179,18 +179,14 @@
     "Drawings/_Gear.md",
     "Drawings/_GameDirector.md",
     "Drawings/_Figures.md",
-    "Drawings/_Enemies.md",
     "Drawings/_DamageSystem.md",
     "Drawings/_Battlecry.md",
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_Abilities.md",
     "Drawings/_CameraCollision.md",
-    "Drawings/_ItemizationMining.md",
-    "Drawings/_InventoryV2.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_CameraCollision.svg",
-    "Drawings/_Combat.svg",
     "Drawings/_LootManager.svg",
     "_obsidian/_attachments/Pasted Image 20240623120007_919.png",
     "_obsidian/_attachments/Pasted Image 20240623115559_789.png",
