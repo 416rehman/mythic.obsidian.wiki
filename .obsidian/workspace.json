@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_GameDirector.md"
+                "file": "Drawings/_Gear.md"
               }
             }
           }
@@ -91,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_GameDirector.md",
+                "file": "Drawings/_Gear.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_GameDirector.md",
+                "file": "Drawings/_Gear.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_GameDirector.md"
+                "file": "Drawings/_Gear.md"
               }
             }
           }
@@ -158,6 +158,9 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_GearAndGAS.md",
+    "Drawings/_Gear.md",
+    "Drawings/_GameDirector.md",
     "Drawings/_Figures.md",
     "Drawings/_Enemies.md",
     "Drawings/_DamageSystem.md",
@@ -176,8 +179,6 @@
     "Drawings/_CameraCollision.svg",
     "Drawings/_Combat.svg",
     "Drawings/_GearItem.md",
-    "Drawings/_Gear.md",
-    "Drawings/_GearAndGAS.md",
     "Drawings/_Interaction.md",
     "Drawings/_Inventory.md",
     "Drawings/_ItemComposition.md",
@@ -188,7 +189,6 @@
     "Drawings/_Networking.md",
     "Drawings/_LootManager.svg",
     "Drawings/_PersistenceSubsystem.md",
-    "Drawings/_PlayerSystems.md",
     "_obsidian/_attachments/Pasted Image 20240623120007_919.png",
     "_obsidian/_attachments/Pasted Image 20240623115559_789.png",
     "_obsidian/_attachments/Pasted Image 20240623114447_114.png",
