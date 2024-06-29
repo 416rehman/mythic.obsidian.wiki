@@ -11,9 +11,12 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Notes/Regions.md",
+                "mode": "source",
+                "backlinks": false,
+                "source": false
               }
             }
           }
@@ -71,7 +74,8 @@
               "state": {}
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -91,7 +95,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Notes/Regions.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +112,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Notes/Regions.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +135,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Notes/Regions.md"
               }
             }
           }
@@ -158,6 +162,8 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_CameraCollision.md",
+    "Drawings/_ItemizationShops.md",
     "Drawings/_AI.md",
     "Drawings/_Enemies.md",
     "Drawings/_Combat.svg",
@@ -184,7 +190,6 @@
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_Abilities.md",
-    "Drawings/_CameraCollision.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_CameraCollision.svg",
     "Drawings/_LootManager.svg",
