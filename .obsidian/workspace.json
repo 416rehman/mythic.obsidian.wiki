@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Regions.md",
+                "file": "_Footer.md",
                 "mode": "source",
                 "backlinks": false,
                 "source": false
@@ -74,8 +74,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -95,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Notes/Regions.md",
+                "file": "_Footer.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -112,7 +111,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Notes/Regions.md",
+                "file": "_Footer.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -135,7 +134,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Notes/Regions.md"
+                "file": "_Footer.md"
               }
             }
           }
@@ -162,13 +161,14 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Home.md",
+    "Notes/Regions.md",
     "Drawings/_CameraCollision.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_AI.md",
     "Drawings/_Enemies.md",
     "Drawings/_Combat.svg",
     "Drawings/_Combat.md",
-    "Notes/Regions.md",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_Talents.md",
     "Drawings/_Skills.md",
@@ -189,7 +189,6 @@
     "Drawings/_Battlecry.md",
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
-    "Drawings/_Abilities.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_CameraCollision.svg",
     "Drawings/_LootManager.svg",

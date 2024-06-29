@@ -4,4 +4,7 @@
 
 ![image](https://github.com/416rehman/mythic.obsidian/assets/15690606/95cfce93-1db0-49ab-8648-8209935c7a94)
 
+
+![image]
 https://github.com/416rehman/mythic.obsidian/assets/15690606/1b60cce0-edce-4390-a69f-8dce713f67f0
+
