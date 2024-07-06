@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Drawings/_ItemizationAlchemy.md"
               }
             }
           }
@@ -71,8 +71,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -92,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Drawings/_ItemizationAlchemy.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -109,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Drawings/_ItemizationAlchemy.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -132,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Drawings/_ItemizationAlchemy.md"
               }
             }
           }
@@ -159,6 +158,8 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_ItemComposition.md",
+    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationHunting.md",
@@ -170,7 +171,6 @@
     "Drawings/_ItemizationMachines.svg",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHunting.svg",
-    "Drawings/_ItemComposition.md",
     "Drawings/_ItemizationCrafting.md",
     "Notes/Glossary.md",
     "Notes/Governments.md",
@@ -187,7 +187,6 @@
     "Home.md",
     "Notes/Regions.md",
     "Drawings/_CameraCollision.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_Combat.svg",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_Affixes.svg",
