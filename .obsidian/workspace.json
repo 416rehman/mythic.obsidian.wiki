@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md"
+                "file": "Drawings/_GearItem.md"
               }
             }
           }
@@ -71,8 +71,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -92,7 +91,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md",
+                "file": "Drawings/_GearItem.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -109,7 +108,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md",
+                "file": "Drawings/_GearItem.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -132,7 +131,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationAlchemy.md"
+                "file": "Drawings/_GearItem.md"
               }
             }
           }
@@ -159,6 +158,9 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_Gear.md",
+    "Drawings/_Gear.svg",
+    "Drawings/_ItemizationAlchemy.md",
     "Drawings/_Leveling.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
@@ -171,7 +173,6 @@
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationCooking.md",
     "Drawings/_ItemizationArtifacts.md",
-    "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemComposition.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_ItemizationMachines.svg",
@@ -188,13 +189,11 @@
     "Drawings/_Combat.md",
     "Drawings/_Enemies.md",
     "Drawings/_AI.md",
-    "_Footer.md",
     "Drawings/_Combat.svg",
     "Drawings/_Affixes.svg",
     "Drawings/_InventoryV2.svg",
     "Drawings/_CameraCollision.svg",
     "Drawings/_LootManager.svg",
-    "_obsidian/_attachments/Pasted Image 20240623120007_919.png",
     "Untitled",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
