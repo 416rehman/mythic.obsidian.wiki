@@ -16,16 +16,6 @@
                 "file": "Drawings/_InventoryV2.md"
               }
             }
-          },
-          {
-            "id": "fb6e15f18a7134d0",
-            "type": "leaf",
-            "state": {
-              "type": "release-notes",
-              "state": {
-                "currentVersion": "1.6.7"
-              }
-            }
           }
         ]
       }
@@ -169,13 +159,13 @@
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
     "Drawings/_ItemizationCrafting.md",
+    "Drawings/_Inventory.md",
+    "Drawings/_InventoryV2.md",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationCrafting.svg",
-    "Drawings/_InventoryV2.md",
-    "Drawings/_Inventory.md",
     "Drawings/_GameDirector.md",
     "Drawings/_Gear.md",
     "Drawings/_GearAndGAS.md",
