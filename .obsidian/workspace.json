@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_GearItem.md"
+                "file": "Drawings/_ItemizationCrafting.md"
               }
             }
           },
@@ -27,8 +27,7 @@
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -82,8 +81,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -103,7 +101,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_GearItem.md",
+                "file": "Drawings/_ItemizationCrafting.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -120,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_GearItem.md",
+                "file": "Drawings/_ItemizationCrafting.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -143,7 +141,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_GearItem.md"
+                "file": "Drawings/_ItemizationCrafting.md"
               }
             }
           }
@@ -168,8 +166,9 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "fb6e15f18a7134d0",
+  "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_GearItem.md",
     "Drawings/_Gear.md",
     "Drawings/_Gear.svg",
     "Drawings/_ItemizationAlchemy.md",
@@ -200,7 +199,6 @@
     "Drawings/_DamageSystem.md",
     "Drawings/_Combat.md",
     "Drawings/_Enemies.md",
-    "Drawings/_AI.md",
     "Drawings/_Combat.svg",
     "Drawings/_Affixes.svg",
     "Drawings/_InventoryV2.svg",
