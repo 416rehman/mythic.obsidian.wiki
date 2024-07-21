@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Drawings/_ItemizationCrafting.md"
               }
             }
           },
@@ -101,7 +101,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Drawings/_ItemizationCrafting.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Drawings/_ItemizationCrafting.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -141,7 +141,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Drawings/_ItemizationCrafting.md"
               }
             }
           }
@@ -168,11 +168,11 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_ItemizationExploration.md",
+    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationAlchemy.md",
-    "Drawings/_ItemizationExploration.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Inventory.md",
