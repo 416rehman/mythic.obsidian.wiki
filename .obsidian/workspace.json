@@ -13,7 +13,7 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationCrafting.md"
+                "file": "Drawings/_ItemizationShops.md"
               }
             }
           },
@@ -101,7 +101,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationCrafting.md",
+                "file": "Drawings/_ItemizationShops.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationCrafting.md",
+                "file": "Drawings/_ItemizationShops.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -141,7 +141,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationCrafting.md"
+                "file": "Drawings/_ItemizationShops.md"
               }
             }
           }
@@ -168,6 +168,8 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_ItemizationCrafting.md",
+    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Inventory.md",
@@ -175,11 +177,9 @@
     "Drawings/_Gear.md",
     "Drawings/_GearAndGAS.md",
     "Drawings/_GearItem.md",
-    "Drawings/_ItemizationCrafting.md",
     "Drawings/_Gear.svg",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_Leveling.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationHunting.md",
