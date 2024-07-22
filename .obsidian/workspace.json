@@ -16,8 +16,19 @@
                 "file": "Drawings/_ItemizationShops.md"
               }
             }
+          },
+          {
+            "id": "ad4ea73f610e099d",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              }
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -91,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -108,7 +119,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ItemizationShops.md",
+                "file": "Drawings/_new.excalidraw.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -131,7 +142,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Drawings/_new.excalidraw.md"
               }
             }
           }
@@ -145,6 +156,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-excalidraw-plugin:Create new drawing": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
       "switcher:Open quick switcher": false,
@@ -152,17 +164,17 @@
       "command-palette:Open command palette": false,
       "templates:Insert template": true,
       "audio-recorder:Start/stop recording": false,
-      "templater-obsidian:Templater": false,
-      "obsidian-excalidraw-plugin:Create new drawing": false
+      "templater-obsidian:Templater": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "ad4ea73f610e099d",
   "lastOpenFiles": [
+    "Drawings/_ItemizationShops.md",
+    "Drawings/_new.excalidraw.md",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_InventoryV2.md",
     "Drawings/_Inventory.md",
     "Drawings/_ItemizationExploration.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationCrafting.svg",
