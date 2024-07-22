@@ -32,7 +32,7 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
- - [[_new.excalidraw]]
+ - [[_ServiceProviders]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Runes]]

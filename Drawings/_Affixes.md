@@ -4,7 +4,7 @@ tags:
   - excalidraw
 ---
 
-![[_new.excalidraw.svg]]
+![[_ServiceProviders.svg]]
 
 # Excalidraw Data
 ## Text Elements
