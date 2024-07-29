@@ -11,9 +11,12 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_ItemizationShops.md"
+                "file": "Home.md",
+                "mode": "source",
+                "backlinks": false,
+                "source": false
               }
             }
           },
@@ -27,8 +30,7 @@
               }
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -82,8 +84,7 @@
               "state": {}
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -103,7 +104,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Drawings/_ServiceProviders.md",
+                "file": "Home.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -120,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Drawings/_ServiceProviders.md",
+                "file": "Home.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -143,7 +144,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Drawings/_ServiceProviders.md"
+                "file": "Home.md"
               }
             }
           }
@@ -168,12 +169,12 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "ad4ea73f610e099d",
+  "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_ItemizationShops.md",
+    "Drawings/_ServiceProviders.md",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_ItemizationMachines.md",
-    "Drawings/_ServiceProviders.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_InventoryV2.md",
     "Drawings/_Inventory.md",
