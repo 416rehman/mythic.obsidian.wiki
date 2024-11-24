@@ -18,33 +18,8 @@
               "icon": "excalidraw-icon",
               "title": "_DamageSystem"
             }
-          },
-          {
-            "id": "6d8b5a9094dd6a49",
-            "type": "leaf",
-            "state": {
-              "type": "release-notes",
-              "state": {
-                "currentVersion": "1.7.7"
-              },
-              "icon": "lucide-file",
-              "title": "Release Notes 1.7.7"
-            }
-          },
-          {
-            "id": "ad4ea73f610e099d",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_ServiceProviders.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_ServiceProviders"
-            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -200,7 +175,7 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "6d8b5a9094dd6a49",
+  "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
     "Home.md",
     "Drawings/_ServiceProviders.md",
