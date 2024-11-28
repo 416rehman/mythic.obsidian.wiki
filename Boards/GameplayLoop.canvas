@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"72dca620de28a1b5","type":"text","text":"Crafting","x":-267,"y":-318,"width":250,"height":60,"color":"#ffffff"},
+		{"id":"72dca620de28a1b5","type":"text","text":"Crafting - Onl","x":-267,"y":-318,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"6a28d49366ec19d8","type":"text","text":"Exploration","x":-692,"y":23,"width":270,"height":50,"color":"#ffffff"},
 		{"id":"37d911e3fbba7a74","type":"text","text":"Combat","x":-267,"y":369,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"965825ec4c094d27","type":"text","text":"Hunting, Fishing","x":-1855,"y":-258,"width":250,"height":60,"color":"5"},
@@ -9,7 +9,7 @@
 		{"id":"7ab55a5c95ed4804","type":"text","text":"Summer","x":-1483,"y":-520,"width":250,"height":60,"color":"3"},
 		{"id":"d621494fac900b8b","type":"text","text":"+Non-Combat Loot","x":-1494,"y":-383,"width":250,"height":60},
 		{"id":"88e702dd39f7182c","type":"text","text":"Island\nGrounded. Cozy, Peaceful,\nlike Stardew + Rust","x":-1091,"y":-408,"width":250,"height":110,"color":"4"},
-		{"id":"d87d90d53eb48048","type":"text","text":"Merchants\nFriends to drop items to.","x":-692,"y":-667,"width":250,"height":60},
+		{"id":"d87d90d53eb48048","type":"text","text":"Merchants - Trading","x":-692,"y":-667,"width":250,"height":60},
 		{"id":"17a811e431540703","type":"text","text":"Base Building\n","x":157,"y":18,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"d89b038dfa272576","type":"text","text":"Can be used in main island after being refined","x":-1519,"y":213,"width":250,"height":60,"color":"#121111"},
 		{"id":"9b38356d7a21d6f0","type":"text","text":"Can be used in main island after RealityRift update that grants the player an artifact to use the items in the main world. After using the artifact, it breaks, and lets in otherworldy monsters into the main world.","x":-1854,"y":48,"width":250,"height":232,"color":"#0f0f0f"},
