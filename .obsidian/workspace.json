@@ -11,12 +11,15 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_DamageSystem.md"
+                "file": "Notes/Regions.md",
+                "mode": "source",
+                "backlinks": false,
+                "source": false
               },
-              "icon": "excalidraw-icon",
-              "title": "_DamageSystem"
+              "icon": "lucide-file",
+              "title": "Regions"
             }
           }
         ]
@@ -177,6 +180,7 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_DamageSystem.md",
     "Home.md",
     "Drawings/_ServiceProviders.md",
     "Drawings/_ItemizationShops.md",
@@ -208,7 +212,6 @@
     "Notes/Glossary.md",
     "Notes/Governments.md",
     "Notes/History.md",
-    "Notes/Inventory.md",
     "Drawings/_Combat.svg",
     "Drawings/_Affixes.svg",
     "Drawings/_InventoryV2.svg",
