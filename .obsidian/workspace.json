@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Talents.md"
+                "file": "Drawings/_Skills.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Talents"
+              "title": "_Skills"
             }
           }
         ]
@@ -81,7 +81,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -176,6 +177,7 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_Talents.md",
     "Drawings/_Skills.svg",
     "Drawings/_Skills.md",
     "Drawings/_Runes.md",
