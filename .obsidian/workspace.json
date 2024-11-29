@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_InventoryV2.md"
+                "file": "Drawings/_Talents.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_InventoryV2"
+              "title": "_Talents"
             }
           }
         ]
@@ -176,6 +176,10 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_Skills.svg",
+    "Drawings/_Skills.md",
+    "Drawings/_Runes.md",
+    "Drawings/_InventoryV2.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_DamageSystem.svg",
     "Notes/Skill.md",
@@ -187,8 +191,6 @@
     "Notes/Sleep.md",
     "Notes/Rune.md",
     "Notes/Resource.md",
-    "Drawings/_Skills.md",
-    "Drawings/_Skills.svg",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Notes/Regions.md",
@@ -199,7 +201,6 @@
     "Drawings/_ServiceProviders.svg",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationCrafting.md",
-    "Drawings/_InventoryV2.md",
     "Drawings/_Inventory.md",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationArtifacts.md",
@@ -207,13 +208,11 @@
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_GameDirector.md",
     "Drawings/_Gear.md",
-    "Drawings/_GearAndGAS.md",
     "Drawings/_Gear.svg",
     "Drawings/_ItemizationMachines.svg",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHunting.svg",
     "Drawings/_Combat.svg",
-    "Drawings/_Affixes.svg",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
