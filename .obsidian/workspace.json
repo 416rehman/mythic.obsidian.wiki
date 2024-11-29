@@ -11,17 +11,15 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Boards/GameplayLoop.canvas",
-                "viewState": {
-                  "x": -181.82542362504887,
-                  "y": -42.66904661976201,
-                  "zoom": -0.5326297394499158
-                }
+                "file": "Notes/Skill.md",
+                "mode": "source",
+                "backlinks": false,
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "GameplayLoop"
+              "icon": "lucide-file",
+              "title": "Skill"
             }
           }
         ]
@@ -86,7 +84,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -181,8 +180,19 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
-    "Boards/MVP.canvas",
+    "Notes/Game Modifiers.md",
+    "Notes/Death.md",
+    "Notes/Battlecry.md",
+    "Notes/Attribute.md",
+    "Notes/Ability.md",
+    "Notes/Skill.md",
+    "Notes/Sleep.md",
+    "Notes/Rune.md",
+    "Notes/Resource.md",
+    "Drawings/_Skills.md",
+    "Drawings/_Skills.svg",
     "Boards/GameplayLoop.canvas",
+    "Boards/MVP.canvas",
     "Notes/Regions.md",
     "Drawings/_DamageSystem.md",
     "Home.md",
@@ -202,22 +212,12 @@
     "Drawings/_GearAndGAS.md",
     "Drawings/_GearItem.md",
     "Drawings/_Gear.svg",
-    "Drawings/_Leveling.md",
-    "Drawings/_ItemizationMining.md",
-    "Drawings/_ItemizationHunting.md",
-    "Drawings/_ItemizationHarvesting.md",
-    "Drawings/_ItemizationGear.md",
-    "Drawings/_ItemizationFishing.md",
-    "Drawings/_ItemizationCooking.md",
-    "Drawings/_ItemComposition.md",
     "Drawings/_ItemizationMachines.svg",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHunting.svg",
-    "Notes/Glossary.md",
     "Drawings/_Combat.svg",
     "Drawings/_Affixes.svg",
     "Drawings/_InventoryV2.svg",
-    "Drawings/_CameraCollision.svg",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
