@@ -23,11 +23,11 @@
             "id": "049e494b574d67a5",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "excalidraw",
               "state": {
-                "file": "Drawings/_World.svg"
+                "file": "Drawings/_World.md"
               },
-              "icon": "lucide-image",
+              "icon": "excalidraw-icon",
               "title": "_World"
             }
           }
@@ -188,11 +188,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "049e494b574d67a5",
   "lastOpenFiles": [
-    "Drawings/_new.excalidraw.md",
+    "Drawings/_GameDirector.md",
     "Drawings/_World.svg",
-    "Drawings/_Figures.md",
+    "Drawings/_new.excalidraw.md",
+    "Drawings/_World.md",
     "Drawings/_Enemies.md",
     "Drawings/_Combat.md",
     "Drawings/_DamageSystem.md",

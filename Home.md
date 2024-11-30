@@ -43,7 +43,7 @@ This wiki serves as the Game Design Document for this project.
  - [[_Combat]]
  - [[_DamageSystem]]
  - [[_Enemies]]
- - [[_Figures]]
+ - [[_World]]
  - [[_GameDirector]]
  - [[_Gear]]
  - [[_GearAndGAS]]

@@ -8,7 +8,7 @@
  - [[_Combat]]
  - [[_DamageSystem]]
  - [[_Enemies]]
- - [[_Figures]]
+ - [[_World]]
  - [[_GameDirector]]
  - [[_Gear]]
  - [[_GearAndGAS]]
