@@ -188,8 +188,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "049e494b574d67a5",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
+    "Drawings/_new.excalidraw.md",
+    "Drawings/_World.svg",
     "Drawings/_Figures.md",
     "Drawings/_Enemies.md",
     "Drawings/_Combat.md",
@@ -198,11 +200,9 @@
     "Notes/Governments.md",
     "Drawings/_Runes.md",
     "Drawings/_PlayerSystems.md",
-    "Drawings/_World.svg",
     "Drawings/_LootManager.svg",
     "Drawings/_Networking.md",
     "Drawings/_LootManager.md",
-    "Drawings/_new.excalidraw.md",
     "Drawings/_PersistenceSubsystem.md",
     "Drawings/_CameraCollision.md",
     "Drawings/_AI.md",
@@ -220,7 +220,6 @@
     "Notes/Attribute.md",
     "Notes/Ability.md",
     "Notes/Sleep.md",
-    "Notes/Rune.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Drawings/_ServiceProviders.svg",
