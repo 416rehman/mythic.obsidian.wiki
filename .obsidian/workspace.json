@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Figures.md"
+                "file": "Drawings/_Enemies.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Figures"
+              "title": "_Enemies"
             }
           }
         ],
@@ -190,6 +190,7 @@
   },
   "active": "049e494b574d67a5",
   "lastOpenFiles": [
+    "Drawings/_Figures.md",
     "Drawings/_Figures.svg",
     "Drawings/_Enemies.md",
     "Drawings/_LootManager.svg",
@@ -227,7 +228,6 @@
     "Drawings/_Gear.svg",
     "Drawings/_ItemizationMachines.svg",
     "Drawings/_ItemizationMining.svg",
-    "Drawings/_ItemizationHunting.svg",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
