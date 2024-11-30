@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_new.excalidraw.md"
+                "file": "Drawings/_Figures.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_new.excalidraw"
+              "title": "_Figures"
             }
           }
         ],
@@ -190,8 +190,14 @@
   },
   "active": "049e494b574d67a5",
   "lastOpenFiles": [
-    "Drawings/_PlayerSystems.md",
+    "Drawings/_Figures.svg",
+    "Drawings/_Enemies.md",
+    "Drawings/_LootManager.svg",
+    "Drawings/_Networking.md",
+    "Drawings/_LootManager.md",
     "Drawings/_new.excalidraw.md",
+    "Drawings/_PersistenceSubsystem.md",
+    "Drawings/_PlayerSystems.md",
     "Drawings/_Runes.md",
     "Drawings/_Combat.md",
     "Drawings/_CameraCollision.md",
@@ -216,18 +222,12 @@
     "Boards/MVP.canvas",
     "Notes/Regions.md",
     "Drawings/_DamageSystem.md",
-    "Home.md",
-    "Drawings/_ServiceProviders.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_ServiceProviders.svg",
-    "Drawings/_ItemizationMachines.md",
-    "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_Gear.svg",
     "Drawings/_ItemizationMachines.svg",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHunting.svg",
-    "Drawings/_Combat.svg",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
