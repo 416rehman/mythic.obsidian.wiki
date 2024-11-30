@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Skills.md"
+                "file": "Drawings/_Combat.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Skills"
+              "title": "_Combat"
             }
           }
         ]
@@ -81,8 +81,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -177,9 +176,12 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_CameraCollision.md",
+    "Drawings/_AI.md",
+    "Drawings/_Battlecry.md",
+    "Drawings/_Skills.md",
     "Drawings/_Talents.md",
     "Drawings/_Skills.svg",
-    "Drawings/_Skills.md",
     "Drawings/_Runes.md",
     "Drawings/_InventoryV2.md",
     "Drawings/_InventoryV2.svg",
@@ -206,10 +208,7 @@
     "Drawings/_Inventory.md",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationArtifacts.md",
-    "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationCrafting.svg",
-    "Drawings/_GameDirector.md",
-    "Drawings/_Gear.md",
     "Drawings/_Gear.svg",
     "Drawings/_ItemizationMachines.svg",
     "Drawings/_ItemizationMining.svg",
