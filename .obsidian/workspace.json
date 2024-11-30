@@ -13,13 +13,26 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Combat.md"
+                "file": "Drawings/_PlayerSystems.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Combat"
+              "title": "_PlayerSystems"
+            }
+          },
+          {
+            "id": "049e494b574d67a5",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_new.excalidraw"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -81,8 +94,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -172,18 +184,22 @@
       "command-palette:Open command palette": false,
       "templates:Insert template": true,
       "audio-recorder:Start/stop recording": false,
-      "templater-obsidian:Templater": false
+      "templater-obsidian:Templater": false,
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "abf6f3d8c0c7c23e",
+  "active": "049e494b574d67a5",
   "lastOpenFiles": [
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_new.excalidraw.md",
+    "Drawings/_Runes.md",
+    "Drawings/_Combat.md",
     "Drawings/_CameraCollision.md",
     "Drawings/_AI.md",
     "Drawings/_Battlecry.md",
     "Drawings/_Skills.md",
     "Drawings/_Talents.md",
     "Drawings/_Skills.svg",
-    "Drawings/_Runes.md",
     "Drawings/_InventoryV2.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_DamageSystem.svg",
@@ -206,9 +222,6 @@
     "Drawings/_ServiceProviders.svg",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationCrafting.md",
-    "Drawings/_Inventory.md",
-    "Drawings/_ItemizationExploration.md",
-    "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_Gear.svg",
     "Drawings/_ItemizationMachines.svg",
