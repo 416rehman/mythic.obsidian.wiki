@@ -13,22 +13,22 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_PlayerSystems.md"
+                "file": "Drawings/_Combat.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
+              "title": "_Combat"
             }
           },
           {
             "id": "049e494b574d67a5",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "image",
               "state": {
-                "file": "Drawings/_Enemies.md"
+                "file": "Drawings/_World.svg"
               },
-              "icon": "excalidraw-icon",
-              "title": "_Enemies"
+              "icon": "lucide-image",
+              "title": "_World"
             }
           }
         ],
@@ -191,16 +191,19 @@
   "active": "049e494b574d67a5",
   "lastOpenFiles": [
     "Drawings/_Figures.md",
-    "Drawings/_Figures.svg",
     "Drawings/_Enemies.md",
+    "Drawings/_Combat.md",
+    "Drawings/_DamageSystem.md",
+    "Notes/Regions.md",
+    "Notes/Governments.md",
+    "Drawings/_Runes.md",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_World.svg",
     "Drawings/_LootManager.svg",
     "Drawings/_Networking.md",
     "Drawings/_LootManager.md",
     "Drawings/_new.excalidraw.md",
     "Drawings/_PersistenceSubsystem.md",
-    "Drawings/_PlayerSystems.md",
-    "Drawings/_Runes.md",
-    "Drawings/_Combat.md",
     "Drawings/_CameraCollision.md",
     "Drawings/_AI.md",
     "Drawings/_Battlecry.md",
@@ -218,11 +221,8 @@
     "Notes/Ability.md",
     "Notes/Sleep.md",
     "Notes/Rune.md",
-    "Notes/Resource.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
-    "Notes/Regions.md",
-    "Drawings/_DamageSystem.md",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_Gear.svg",
