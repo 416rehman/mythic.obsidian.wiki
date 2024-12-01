@@ -23,15 +23,12 @@
             "id": "049e494b574d67a5",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Notes/Regions.md",
-                "mode": "source",
-                "backlinks": false,
-                "source": false
+                "file": "Drawings/_Skills.svg"
               },
-              "icon": "lucide-file",
-              "title": "Regions"
+              "icon": "lucide-image",
+              "title": "_Skills"
             }
           }
         ],
@@ -97,8 +94,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -194,42 +190,41 @@
   },
   "active": "049e494b574d67a5",
   "lastOpenFiles": [
-    "Notes/History.md",
+    "Drawings/_ServiceProviders.svg",
+    "Drawings/_Talents.md",
+    "Drawings/_Runes.svg",
+    "Drawings/_Runes.md",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_PersistenceSubsystem.md",
+    "Drawings/_new.excalidraw.md",
+    "Drawings/_Networking.md",
+    "Drawings/_LootManager.md",
+    "Drawings/_Leveling.md",
+    "Drawings/_ItemizationAlchemy.md",
+    "Drawings/_ItemComposition.md",
+    "Drawings/_InventoryV2.md",
+    "Drawings/_Inventory.svg",
+    "Drawings/_Inventory.md",
+    "Drawings/_Interaction.md",
+    "Drawings/_GearItem.svg",
+    "Drawings/_GearAndGAS.svg",
+    "Drawings/_Gear.svg",
     "Notes/Governments.md",
+    "Notes/History.md",
+    "Notes/Regions.md",
     "Drawings/_World.md",
     "_obsidian/_attachments/Pasted Image 20241130173931_497.png",
     "_obsidian/_attachments/Pasted Image 20241130173834_067.png",
     "_obsidian/_attachments/Pasted Image 20241130173651_365.png",
     "_obsidian/_attachments/Pasted Image 20241130173514_966.png",
-    "_obsidian/_attachments/Pasted Image 20241130172821_894.png",
     "Drawings/_Enemies.md",
-    "_obsidian/_attachments/Pasted Image 20241130171218_889.png",
-    "_obsidian/_attachments/Pasted Image 20241130171130_956.png",
-    "_obsidian/_attachments/Pasted Image 20241130170957_684.png",
     "Drawings/_GameDirector.md",
-    "Drawings/_World.svg",
-    "Drawings/_new.excalidraw.md",
     "Drawings/_Combat.md",
     "Drawings/_DamageSystem.md",
-    "Notes/Regions.md",
-    "Drawings/_Runes.md",
-    "Drawings/_PlayerSystems.md",
-    "Drawings/_LootManager.svg",
-    "Drawings/_Networking.md",
-    "Drawings/_LootManager.md",
-    "Drawings/_PersistenceSubsystem.md",
     "Drawings/_CameraCollision.md",
     "Drawings/_AI.md",
     "Drawings/_Battlecry.md",
     "Drawings/_Skills.md",
-    "Drawings/_Talents.md",
-    "Drawings/_InventoryV2.md",
-    "Notes/Skill.md",
-    "Notes/Game Modifiers.md",
-    "Notes/Death.md",
-    "Notes/Battlecry.md",
-    "Notes/Attribute.md",
-    "Notes/Ability.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
