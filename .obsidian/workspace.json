@@ -23,12 +23,12 @@
             "id": "049e494b574d67a5",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Skills.svg"
+                "file": "Drawings/_World.md"
               },
-              "icon": "lucide-image",
-              "title": "_Skills"
+              "icon": "excalidraw-icon",
+              "title": "_World"
             }
           }
         ],
@@ -190,6 +190,9 @@
   },
   "active": "049e494b574d67a5",
   "lastOpenFiles": [
+    "Drawings/_World.svg",
+    "Drawings/_WeaponCrafting.md",
+    "Drawings/_Skills.svg",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_Talents.md",
     "Drawings/_Runes.svg",
@@ -216,7 +219,6 @@
     "_obsidian/_attachments/Pasted Image 20241130173931_497.png",
     "_obsidian/_attachments/Pasted Image 20241130173834_067.png",
     "_obsidian/_attachments/Pasted Image 20241130173651_365.png",
-    "_obsidian/_attachments/Pasted Image 20241130173514_966.png",
     "Drawings/_Enemies.md",
     "Drawings/_GameDirector.md",
     "Drawings/_Combat.md",
@@ -224,7 +226,6 @@
     "Drawings/_CameraCollision.md",
     "Drawings/_AI.md",
     "Drawings/_Battlecry.md",
-    "Drawings/_Skills.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
