@@ -43,7 +43,6 @@ This wiki serves as the Game Design Document for this project.
  - [[_Combat]]
  - [[_DamageSystem]]
  - [[_Enemies]]
- - [[_World]]
  - [[_GameDirector]]
  - [[_Gear]]
  - [[_GearAndGAS]]
@@ -75,3 +74,4 @@ This wiki serves as the Game Design Document for this project.
  - [[_Skills]]
  - [[_Talents]]
  - [[_WeaponCrafting]]
+ - [[_World]]

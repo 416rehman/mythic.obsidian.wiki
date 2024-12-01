@@ -8,7 +8,6 @@
  - [[_Combat]]
  - [[_DamageSystem]]
  - [[_Enemies]]
- - [[_World]]
  - [[_GameDirector]]
  - [[_Gear]]
  - [[_GearAndGAS]]
@@ -40,3 +39,4 @@
  - [[_Skills]]
  - [[_Talents]]
  - [[_WeaponCrafting]]
+ - [[_World]]
