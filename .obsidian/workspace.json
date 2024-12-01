@@ -23,12 +23,15 @@
             "id": "049e494b574d67a5",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_World.md"
+                "file": "Notes/Regions.md",
+                "mode": "source",
+                "backlinks": false,
+                "source": false
               },
-              "icon": "excalidraw-icon",
-              "title": "_World"
+              "icon": "lucide-file",
+              "title": "Regions"
             }
           }
         ],
@@ -191,8 +194,10 @@
   },
   "active": "049e494b574d67a5",
   "lastOpenFiles": [
-    "_obsidian/_attachments/Pasted Image 20241130173931_497.png",
+    "Notes/History.md",
+    "Notes/Governments.md",
     "Drawings/_World.md",
+    "_obsidian/_attachments/Pasted Image 20241130173931_497.png",
     "_obsidian/_attachments/Pasted Image 20241130173834_067.png",
     "_obsidian/_attachments/Pasted Image 20241130173651_365.png",
     "_obsidian/_attachments/Pasted Image 20241130173514_966.png",
@@ -207,7 +212,6 @@
     "Drawings/_Combat.md",
     "Drawings/_DamageSystem.md",
     "Notes/Regions.md",
-    "Notes/Governments.md",
     "Drawings/_Runes.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_LootManager.svg",
