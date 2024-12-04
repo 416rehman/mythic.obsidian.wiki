@@ -31,7 +31,6 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
- - [[_new.excalidraw]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Runes]]
