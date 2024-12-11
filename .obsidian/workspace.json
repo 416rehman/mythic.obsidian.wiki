@@ -30,9 +30,21 @@
               "icon": "excalidraw-icon",
               "title": "_World"
             }
+          },
+          {
+            "id": "3157a5d5d43b3b42",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_Weather.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_Weather"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -94,8 +106,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -189,8 +200,11 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "049e494b574d67a5",
+  "active": "3157a5d5d43b3b42",
   "lastOpenFiles": [
+    "Drawings/_Weather.svg",
+    "Drawings/_World.md",
+    "Drawings/_Weather.md",
     "Drawings/_World.svg",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_Skills.svg",
@@ -200,7 +214,6 @@
     "Drawings/_Runes.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_PersistenceSubsystem.md",
-    "Drawings/_new.excalidraw.md",
     "Drawings/_Networking.md",
     "Drawings/_LootManager.md",
     "Drawings/_Leveling.md",
@@ -216,10 +229,8 @@
     "Notes/Governments.md",
     "Notes/History.md",
     "Notes/Regions.md",
-    "Drawings/_World.md",
     "_obsidian/_attachments/Pasted Image 20241130173931_497.png",
     "_obsidian/_attachments/Pasted Image 20241130173834_067.png",
-    "_obsidian/_attachments/Pasted Image 20241130173651_365.png",
     "Drawings/_Enemies.md",
     "Drawings/_GameDirector.md",
     "Drawings/_Combat.md",
