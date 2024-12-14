@@ -66,7 +66,6 @@ This wiki serves as the Game Design Document for this project.
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
- - [[_Weather]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Runes]]
@@ -74,4 +73,5 @@ This wiki serves as the Game Design Document for this project.
  - [[_Skills]]
  - [[_Talents]]
  - [[_WeaponCrafting]]
+ - [[_Weather]]
  - [[_World]]

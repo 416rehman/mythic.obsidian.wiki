@@ -31,7 +31,6 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
- - [[_Weather]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Runes]]
@@ -39,4 +38,5 @@
  - [[_Skills]]
  - [[_Talents]]
  - [[_WeaponCrafting]]
+ - [[_Weather]]
  - [[_World]]
