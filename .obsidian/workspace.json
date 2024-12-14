@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Combat.md"
+                "file": "Drawings/_InventoryV2.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Combat"
+              "title": "_InventoryV2"
             }
           },
           {
@@ -37,14 +37,13 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationArtifacts.md"
+                "file": "Drawings/_PlayerSystems.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ItemizationArtifacts"
+              "title": "_PlayerSystems"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -200,8 +199,14 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "3157a5d5d43b3b42",
+  "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_InventoryV2.svg",
+    "Drawings/_Combat.md",
+    "Drawings/_World.md",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_Skills.md",
+    "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationArtifacts.svg",
@@ -215,7 +220,6 @@
     "Drawings/_ItemizationFishing.md",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_PlayerSystems.svg",
-    "Drawings/_World.md",
     "Drawings/_Affixes.md",
     "Drawings/_Abilities.svg",
     "Drawings/_AI.svg",
@@ -227,17 +231,12 @@
     "Drawings/_GearAndGAS.svg",
     "Drawings/_GearItem.md",
     "Drawings/_Runes.md",
-    "Drawings/_InventoryV2.svg",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationShops.svg",
     "Drawings/_LootManager.md",
     "Drawings/_InventoryV2.md",
     "Boards/GameplayLoop.canvas",
     "Drawings/_Weather.md",
-    "Drawings/_WeaponCrafting.md",
-    "Drawings/_Talents.md",
-    "Drawings/_PlayerSystems.md",
-    "Drawings/_PersistenceSubsystem.md",
     "Boards/MVP.canvas",
     "Untitled",
     "_obsidian/_attachments",
