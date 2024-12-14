@@ -68,7 +68,6 @@ This wiki serves as the Game Design Document for this project.
  - [[_Networking]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
- - [[_Runes]]
  - [[_ServiceProviders]]
  - [[_Skills]]
  - [[_Talents]]

@@ -43,7 +43,8 @@
               "title": "_PlayerSystems"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -105,7 +106,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -199,8 +201,9 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "abf6f3d8c0c7c23e",
+  "active": "049e494b574d67a5",
   "lastOpenFiles": [
+    "Drawings/_ServiceProviders.md",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Skills.md",
@@ -231,7 +234,6 @@
     "Drawings/_GameDirector.md",
     "Drawings/_GameDirector.svg",
     "Drawings/_Gear.md",
-    "Drawings/_GearAndGAS.svg",
     "Drawings/_GearItem.md",
     "Drawings/_Runes.md",
     "Drawings/_ItemizationMachines.md",
