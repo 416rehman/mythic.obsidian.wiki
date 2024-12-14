@@ -11,10 +11,12 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_GameDirector.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_GameDirector"
             }
           },
           {
@@ -197,10 +199,12 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
-    "Drawings/_ServiceProviders.md",
+    "Drawings/_GameDirector.svg",
     "Drawings/_World.md",
+    "Drawings/_World.svg",
+    "Drawings/_ServiceProviders.md",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Skills.md",
@@ -228,14 +232,12 @@
     "Drawings/_DamageSystem.md",
     "Drawings/_Enemies.md",
     "Drawings/_GameDirector.md",
-    "Drawings/_GameDirector.svg",
     "Drawings/_Gear.md",
     "Drawings/_GearItem.md",
     "Drawings/_Runes.md",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_LootManager.md",
     "Boards/GameplayLoop.canvas",
-    "Drawings/_Weather.md",
     "Boards/MVP.canvas",
     "Untitled",
     "_obsidian/_attachments",
