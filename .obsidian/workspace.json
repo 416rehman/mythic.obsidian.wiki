@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_InventoryV2.md"
+                "file": "Drawings/_ServiceProviders.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_InventoryV2"
+              "title": "_ServiceProviders"
             }
           },
           {
@@ -201,10 +201,11 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_ServiceProviders.svg",
+    "Drawings/_InventoryV2.md",
     "Drawings/_Skills.md",
     "Drawings/_Skills.svg",
     "Drawings/_PlayerSystems.md",
-    "Drawings/_InventoryV2.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_Combat.md",
     "Drawings/_World.md",
