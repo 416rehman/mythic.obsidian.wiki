@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_InventoryV2.md"
+                "file": "Drawings/_PlayerSystems.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_InventoryV2"
+              "title": "_PlayerSystems"
             }
           },
           {
@@ -199,10 +199,10 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "abf6f3d8c0c7c23e",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
-    "Drawings/_InventoryV2.svg",
     "Drawings/_InventoryV2.md",
+    "Drawings/_InventoryV2.svg",
     "Drawings/_PlayerSystems.md",
     "Drawings/_Combat.md",
     "Drawings/_World.md",
