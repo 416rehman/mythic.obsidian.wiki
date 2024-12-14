@@ -35,12 +35,17 @@
             "id": "3157a5d5d43b3b42",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "canvas",
               "state": {
-                "file": "Drawings/_Weather.md"
+                "file": "Boards/GameplayLoop.canvas",
+                "viewState": {
+                  "x": -558.5,
+                  "y": -111.5,
+                  "zoom": -0.865963072783249
+                }
               },
-              "icon": "excalidraw-icon",
-              "title": "_Weather"
+              "icon": "lucide-layout-dashboard",
+              "title": "GameplayLoop"
             }
           }
         ],
@@ -202,9 +207,9 @@
   },
   "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
+    "Drawings/_Weather.md",
     "Drawings/_Weather.svg",
     "Drawings/_World.md",
-    "Drawings/_Weather.md",
     "Drawings/_World.svg",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_Skills.svg",
@@ -230,7 +235,6 @@
     "Notes/History.md",
     "Notes/Regions.md",
     "_obsidian/_attachments/Pasted Image 20241130173931_497.png",
-    "_obsidian/_attachments/Pasted Image 20241130173834_067.png",
     "Drawings/_Enemies.md",
     "Drawings/_GameDirector.md",
     "Drawings/_Combat.md",
