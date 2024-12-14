@@ -11,12 +11,10 @@
             "id": "abf6f3d8c0c7c23e",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_ServiceProviders.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_ServiceProviders"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           },
           {
@@ -43,8 +41,7 @@
               "title": "_PlayerSystems"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -106,8 +103,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -201,9 +197,10 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "049e494b574d67a5",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
     "Drawings/_ServiceProviders.md",
+    "Drawings/_World.md",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Skills.md",
@@ -211,7 +208,6 @@
     "Drawings/_PlayerSystems.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_Combat.md",
-    "Drawings/_World.md",
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationAlchemy.md",
