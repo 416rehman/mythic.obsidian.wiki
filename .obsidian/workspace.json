@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_GameDirector.md"
+                "file": "Drawings/_PlayerSystems.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_GameDirector"
+              "title": "_PlayerSystems"
             }
           },
           {
@@ -201,13 +201,19 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
-    "Drawings/_GameDirector.svg",
+    "Drawings/_Skills.md",
+    "Drawings/_Talents.svg",
+    "Drawings/_WeaponCrafting.md",
+    "Drawings/_WeaponCrafting.svg",
+    "Drawings/_Weather.svg",
     "Drawings/_World.md",
+    "Drawings/_Weather.md",
     "Drawings/_World.svg",
+    "Drawings/_GameDirector.md",
+    "Drawings/_GameDirector.svg",
     "Drawings/_ServiceProviders.md",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_InventoryV2.md",
-    "Drawings/_Skills.md",
     "Drawings/_Skills.svg",
     "Drawings/_PlayerSystems.md",
     "Drawings/_InventoryV2.svg",
@@ -216,7 +222,6 @@
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationArtifacts.svg",
-    "Drawings/_ItemizationCooking.svg",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
@@ -225,18 +230,12 @@
     "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationFishing.md",
     "Drawings/_ItemizationExploration.md",
-    "Drawings/_PlayerSystems.svg",
     "Drawings/_Affixes.md",
-    "Drawings/_Abilities.svg",
-    "Drawings/_AI.svg",
     "Drawings/_DamageSystem.md",
     "Drawings/_Enemies.md",
-    "Drawings/_GameDirector.md",
     "Drawings/_Gear.md",
     "Drawings/_GearItem.md",
     "Drawings/_Runes.md",
-    "Drawings/_ItemizationMachines.md",
-    "Drawings/_LootManager.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
