@@ -13,10 +13,22 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_PlayerSystems.md"
+                "file": "Drawings/_Abilities.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
+              "title": "_Abilities"
+            }
+          },
+          {
+            "id": "960efca1e0b1dfb5",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_new.excalidraw"
             }
           },
           {
@@ -43,7 +55,8 @@
               "title": "_PlayerSystems"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -199,14 +212,19 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "abf6f3d8c0c7c23e",
+  "active": "960efca1e0b1dfb5",
   "lastOpenFiles": [
+    "Drawings/_World.md",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_new.excalidraw.svg",
+    "Drawings/_new.excalidraw.md",
+    "Drawings/_Abilities.md",
+    "Drawings/_ItemizationArtifacts.md",
     "Drawings/_Skills.md",
     "Drawings/_Talents.svg",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_WeaponCrafting.svg",
     "Drawings/_Weather.svg",
-    "Drawings/_World.md",
     "Drawings/_Weather.md",
     "Drawings/_World.svg",
     "Drawings/_GameDirector.md",
@@ -215,13 +233,10 @@
     "Drawings/_ServiceProviders.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Skills.svg",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_Combat.md",
-    "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationAlchemy.svg",
     "Drawings/_ItemizationAlchemy.md",
-    "Drawings/_ItemizationArtifacts.svg",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
@@ -234,8 +249,6 @@
     "Drawings/_DamageSystem.md",
     "Drawings/_Enemies.md",
     "Drawings/_Gear.md",
-    "Drawings/_GearItem.md",
-    "Drawings/_Runes.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
