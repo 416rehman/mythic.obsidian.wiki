@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Abilities.md"
+                "file": "Drawings/_GameDirector.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Abilities"
+              "title": "_GameDirector"
             }
           },
           {
@@ -199,12 +199,13 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
+    "Drawings/_World.svg",
     "Drawings/_World.md",
+    "Drawings/_Impostor Replacement.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_Impostor Replacement.svg",
-    "Drawings/_Impostor Replacement.md",
     "Drawings/_Abilities.md",
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_Skills.md",
@@ -213,7 +214,6 @@
     "Drawings/_WeaponCrafting.svg",
     "Drawings/_Weather.svg",
     "Drawings/_Weather.md",
-    "Drawings/_World.svg",
     "Drawings/_GameDirector.md",
     "Drawings/_GameDirector.svg",
     "Drawings/_ServiceProviders.md",
