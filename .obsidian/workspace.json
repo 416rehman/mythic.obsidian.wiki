@@ -20,18 +20,6 @@
             }
           },
           {
-            "id": "960efca1e0b1dfb5",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_Impostor Replacement.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_Impostor Replacement"
-            }
-          },
-          {
             "id": "049e494b574d67a5",
             "type": "leaf",
             "state": {
@@ -55,8 +43,7 @@
               "title": "_PlayerSystems"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -212,7 +199,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "960efca1e0b1dfb5",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
     "Drawings/_World.md",
     "Drawings/_PlayerSystems.md",
