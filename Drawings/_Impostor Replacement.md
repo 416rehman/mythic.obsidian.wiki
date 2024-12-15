@@ -4,7 +4,7 @@ tags:
   - excalidraw
 ---
 
-![[_new.excalidraw.svg]]
+![[_Impostor Replacement.svg]]
 
 # Excalidraw Data
 ## Text Elements
