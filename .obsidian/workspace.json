@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_GameDirector.md"
+                "file": "Drawings/_ServiceProviders.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_GameDirector"
+              "title": "_ServiceProviders"
             }
           },
           {
@@ -74,9 +74,9 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "scroll",
+                "query": "tag:#itemization",
                 "matchingCase": false,
-                "explainSearch": true,
+                "explainSearch": false,
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
@@ -202,11 +202,22 @@
   },
   "active": "abf6f3d8c0c7c23e",
   "lastOpenFiles": [
-    "Drawings/_World.md",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_PersistenceSubsystem.md",
+    "Drawings/_PersistenceSubsystem.svg",
+    "Drawings/_Networking.md",
+    "Drawings/_Networking.svg",
+    "Drawings/_LootManager.svg",
+    "Drawings/_ItemizationShops.md",
+    "Drawings/_Leveling.md",
+    "Drawings/_ItemizationAlchemy.md",
+    "Drawings/_ItemComposition.md",
+    "Drawings/_InventoryV2.md",
+    "Notes/Item Composition.md",
     "Drawings/_GameDirector.md",
+    "Drawings/_World.md",
     "Drawings/_World.svg",
     "Drawings/_Impostor Replacement.md",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_Impostor Replacement.svg",
     "Drawings/_Abilities.md",
     "Drawings/_ItemizationArtifacts.md",
@@ -219,24 +230,14 @@
     "Drawings/_GameDirector.svg",
     "Drawings/_ServiceProviders.md",
     "Drawings/_ServiceProviders.svg",
-    "Drawings/_InventoryV2.md",
-    "Drawings/_Skills.svg",
-    "Drawings/_InventoryV2.svg",
     "Drawings/_Combat.md",
-    "Drawings/_ItemizationAlchemy.svg",
-    "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationCrafting.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationHunting.md",
     "Drawings/_ItemizationHarvesting.md",
     "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationFishing.md",
     "Drawings/_ItemizationExploration.md",
-    "Drawings/_Affixes.md",
-    "Drawings/_DamageSystem.md",
-    "Drawings/_Enemies.md",
-    "Drawings/_Gear.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
