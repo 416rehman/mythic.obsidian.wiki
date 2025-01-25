@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemComposition.md"
+                "file": "Drawings/_PlayerSystems.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ItemComposition"
+              "title": "_PlayerSystems"
             }
           }
         ]
@@ -175,8 +175,15 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "177b794edbb4443f",
   "lastOpenFiles": [
+    "Drawings/_PlayerSystems.svg",
+    "Drawings/_ServiceProviders.svg",
+    "Drawings/_DamageSystem.md",
+    "Drawings/_Enemies.md",
+    "Drawings/_Gear.md",
+    "Drawings/_GearItem.md",
+    "Drawings/_ItemComposition.md",
     "Drawings/_Inventory.md",
     "Drawings/_ServiceProviders.md",
     "Drawings/_PlayerSystems.md",
@@ -188,7 +195,6 @@
     "Drawings/_ItemizationShops.md",
     "Drawings/_Leveling.md",
     "Drawings/_ItemizationAlchemy.md",
-    "Drawings/_ItemComposition.md",
     "Drawings/_InventoryV2.md",
     "Notes/Item Composition.md",
     "Drawings/_GameDirector.md",
@@ -205,14 +211,8 @@
     "Drawings/_Weather.svg",
     "Drawings/_Weather.md",
     "Drawings/_GameDirector.svg",
-    "Drawings/_ServiceProviders.svg",
     "Drawings/_Combat.md",
     "Drawings/_ItemizationCrafting.md",
-    "Drawings/_ItemizationMining.md",
-    "Drawings/_ItemizationHunting.md",
-    "Drawings/_ItemizationHarvesting.md",
-    "Drawings/_ItemizationGear.md",
-    "Drawings/_ItemizationFishing.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
