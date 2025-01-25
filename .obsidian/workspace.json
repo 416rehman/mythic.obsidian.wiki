@@ -4,43 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "5edff1d683da7eac",
+        "id": "236a827a9c56e484",
         "type": "tabs",
         "children": [
           {
-            "id": "abf6f3d8c0c7c23e",
+            "id": "177b794edbb4443f",
             "type": "leaf",
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ServiceProviders.md"
+                "file": "Drawings/_Inventory.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ServiceProviders"
-            }
-          },
-          {
-            "id": "049e494b574d67a5",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_World.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_World"
-            }
-          },
-          {
-            "id": "3157a5d5d43b3b42",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_PlayerSystems.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
+              "title": "_Inventory"
             }
           }
         ]
@@ -105,8 +81,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -200,8 +175,9 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "abf6f3d8c0c7c23e",
+  "active": "177b794edbb4443f",
   "lastOpenFiles": [
+    "Drawings/_ServiceProviders.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_PersistenceSubsystem.md",
     "Drawings/_PersistenceSubsystem.svg",
@@ -228,7 +204,6 @@
     "Drawings/_Weather.svg",
     "Drawings/_Weather.md",
     "Drawings/_GameDirector.svg",
-    "Drawings/_ServiceProviders.md",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_Combat.md",
     "Drawings/_ItemizationCrafting.md",
