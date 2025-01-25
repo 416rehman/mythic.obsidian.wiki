@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Inventory.md"
+                "file": "Drawings/_ItemComposition.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Inventory"
+              "title": "_ItemComposition"
             }
           }
         ]
@@ -177,6 +177,7 @@
   },
   "active": "177b794edbb4443f",
   "lastOpenFiles": [
+    "Drawings/_Inventory.md",
     "Drawings/_ServiceProviders.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_PersistenceSubsystem.md",
@@ -212,7 +213,6 @@
     "Drawings/_ItemizationHarvesting.md",
     "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationFishing.md",
-    "Drawings/_ItemizationExploration.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
