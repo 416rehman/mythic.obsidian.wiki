@@ -11,12 +11,12 @@
             "id": "177b794edbb4443f",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "excalidraw-loading",
               "state": {
                 "file": "Drawings/_PlayerSystems.md"
               },
-              "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
+              "icon": "lucide-file",
+              "title": "Loading Excalidraw... _PlayerSystems"
             }
           }
         ]
@@ -171,8 +171,7 @@
       "templates:Insert template": true,
       "audio-recorder:Start/stop recording": false,
       "templater-obsidian:Templater": false,
-      "obsidian-git:Open Git source control": false,
-      "obsidian-excalidraw-plugin:Create new drawing": false
+      "obsidian-git:Open Git source control": false
     }
   },
   "active": "177b794edbb4443f",
