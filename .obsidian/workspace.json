@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_PlayerSystems.md"
+                "file": "Drawings/_LootManager.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
+              "title": "_LootManager"
             }
           }
         ]
@@ -176,8 +176,9 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "177b794edbb4443f",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
+    "Drawings/_PlayerSystems.md",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_ServiceProviders.svg",
     "Drawings/_DamageSystem.md",
@@ -187,7 +188,6 @@
     "Drawings/_ItemComposition.md",
     "Drawings/_Inventory.md",
     "Drawings/_ServiceProviders.md",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_PersistenceSubsystem.md",
     "Drawings/_PersistenceSubsystem.svg",
     "Drawings/_Networking.md",
@@ -211,7 +211,6 @@
     "Drawings/_WeaponCrafting.svg",
     "Drawings/_Weather.svg",
     "Drawings/_Weather.md",
-    "Drawings/_GameDirector.svg",
     "Drawings/_Combat.md",
     "Drawings/_ItemizationCrafting.md",
     "Boards/GameplayLoop.canvas",
