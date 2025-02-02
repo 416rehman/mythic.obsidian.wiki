@@ -30,6 +30,7 @@ This wiki serves as the Game Design Document for this project.
  - [[Sleep]]
  - [[Talent]]
  - [[Unreal Systems]]
+ - [[Wishlist]]
 
 
 ## Drawings
