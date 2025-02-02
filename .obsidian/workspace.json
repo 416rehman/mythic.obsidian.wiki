@@ -11,12 +11,12 @@
             "id": "177b794edbb4443f",
             "type": "leaf",
             "state": {
-              "type": "excalidraw-loading",
+              "type": "excalidraw",
               "state": {
                 "file": "Drawings/_LootManager.md"
               },
-              "icon": "lucide-file",
-              "title": "Loading Excalidraw... _LootManager"
+              "icon": "excalidraw-icon",
+              "title": "_LootManager"
             }
           },
           {
@@ -95,7 +95,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -185,7 +186,8 @@
       "templates:Insert template": true,
       "audio-recorder:Start/stop recording": false,
       "templater-obsidian:Templater": false,
-      "obsidian-git:Open Git source control": false
+      "obsidian-git:Open Git source control": false,
+      "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
   "active": "f26cc60c62901109",
