@@ -8,31 +8,23 @@
         "type": "tabs",
         "children": [
           {
-            "id": "db2cc49c6fae0609",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_PlayerSystems.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
-            }
-          },
-          {
             "id": "8c6dd07dffae63bb",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "canvas",
               "state": {
-                "file": "Drawings/_Proficiencies.md"
+                "file": "Boards/GameplayLoop.canvas",
+                "viewState": {
+                  "x": -830.0608306709269,
+                  "y": -80.51654952076673,
+                  "zoom": -0.865963072783249
+                }
               },
-              "icon": "excalidraw-icon",
-              "title": "_Proficiencies"
+              "icon": "lucide-layout-dashboard",
+              "title": "GameplayLoop"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -191,10 +183,10 @@
   },
   "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
-    "Drawings/_Proficiencies.svg",
     "Drawings/_PlayerSystems.md",
+    "Boards/GameplayLoop.canvas",
     "Drawings/_Proficiencies.md",
-    "Drawings/_Proficiencies.md",
+    "Drawings/_Proficiencies.svg",
     "Drawings/_Proficiencies.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Leveling.svg",
@@ -226,8 +218,6 @@
     "Drawings/_ItemizationAlchemy.md",
     "Notes/Item Composition.md",
     "Drawings/_GameDirector.md",
-    "Drawings/_World.svg",
-    "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
     "_obsidian/_attachments",
