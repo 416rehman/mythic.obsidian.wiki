@@ -15,8 +15,8 @@
               "state": {
                 "file": "Boards/GameplayLoop.canvas",
                 "viewState": {
-                  "x": -580.370670926518,
-                  "y": 74.4007028753993,
+                  "x": -1077.928434504793,
+                  "y": -65.93610223642179,
                   "zoom": -0.865963072783249
                 }
               },
@@ -221,10 +221,10 @@
       }
     ]
   },
-  "active": "f2cf45c8d255ddcd",
+  "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
-    "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
+    "Boards/GameplayLoop.canvas",
     "Drawings/_PlayerSystems.md",
     "Drawings/_Proficiencies.md",
     "Drawings/_Proficiencies.svg",
