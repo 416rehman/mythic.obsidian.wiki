@@ -12,4 +12,10 @@
 | 1     | -      |
 |       |        |
 
-## Craftin 
+## Crafting Proficiency Table
+
+| Level | Reward |
+| ----- | ------ |
+| 1     | -      |
+|       |        |
+## Trading Proficiency Table 
