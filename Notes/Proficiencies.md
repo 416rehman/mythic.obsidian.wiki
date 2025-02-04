@@ -104,3 +104,71 @@ Proficiency rewards usually include base attribute increases/decreases, passives
 | 30    | Master Builder: Structures gain 50% extra durability and 15% faster placement speed permanently                      |
 
 ## Trading (Selling and Buying)
+| Level | Reward                                                                                                             |
+|-------|--------------------------------------------------------------------------------------------------------------------|
+| 1     | 2% better prices when buying                                                                                       |
+| 2     | 2% better prices when selling                                                                                      |
+| 3     | Unlock: See slight local price trends                                                                              |
+| 4     | Increase barter bonus: +2% extra coins on sales                                                                    |
+| 5     | 2% better prices when buying                                                                                       |
+| 6     | 2% better prices when selling                                                                                      |
+| 7     | Unlock: Gain +5% merchant trust                                                                                    |
+| 8     | Increase barter bonus: +4% extra coins on sales                                                                    |
+| 9     | Unlock: 2% chance to find hidden discount vendors                                                                  |
+| 10    | 2% better prices when buying                                                                                       |
+| 11    | 2% better prices when selling                                                                                      |
+| 12    | Unlock: See moderate price trends locally                                                                          |
+| 13    | Increase barter bonus: +4% extra coins on sales                                                                    |
+| 14    | 2% better prices when buying                                                                                       |
+| 15    | 2% better prices when selling                                                                                      |
+| 16    | Unlock: Gain +10% merchant trust                                                                                   |
+| 17    | Increase barter bonus: +6% extra coins on sales                                                                    |
+| 18    | Unlock: 3% chance to secure exclusive deals                                                                        |
+| 19    | 2% better prices when buying                                                                                       |
+| 20    | 2% better prices when selling                                                                                      |
+| 21    | Unlock: See detailed price trends                                                                                  |
+| 22    | Increase barter bonus: +6% extra coins on sales                                                                    |
+| 23    | 2% better prices when buying                                                                                       |
+| 24    | 2% better prices when selling                                                                                      |
+| 25    | Unlock: Gain +15% merchant trust                                                                                   |
+| 26    | Increase barter bonus: +8% extra coins on sales                                                                    |
+| 27    | Unlock: 5% chance to trigger a market surge for bonus coins                                                        |
+| 28    | 2% better prices when buying                                                                                       |
+| 29    | 2% better prices when selling                                                                                      |
+| 30    | Master Trader: Always get best market price (5% discount buying, 5% premium selling)                                 |
+
+## Hunting (Killing Animals and Skinning Them)
+| Level | Reward                                                                                                             |
+|-------|--------------------------------------------------------------------------------------------------------------------|
+| 1     | 5% increased meat yield per animal                                                                                 |
+| 2     | 5% faster animal tracking                                                                                          |
+| 3     | 5% chance to get an extra hide                                                                                     |
+| 4     | Unlock: When skinning, 5% chance to preserve extra material                                                         |
+| 5     | 10% increased meat yield                                                                                           |
+| 6     | 10% faster tracking                                                                                                 |
+| 7     | 5% chance to get an extra hide                                                                                     |
+| 8     | Unlock: 5% chance for a critical hit during hunts                                                                  |
+| 9     | Unlock: When skinning, 10% chance for bonus leather quality                                                         |
+| 10    | 15% increased meat yield                                                                                           |
+| 11    | 15% faster tracking                                                                                                 |
+| 12    | 5% chance to get an extra hide                                                                                     |
+| 13    | Unlock: When skinning, 10% chance for a rare pelt                                                                    |
+| 14    | 10% increased meat yield                                                                                           |
+| 15    | 10% faster tracking                                                                                                 |
+| 16    | 5% chance to get an extra hide                                                                                     |
+| 17    | Unlock: 10% chance to stun prey for easier skinning                                                                 |
+| 18    | Unlock: When skinning, 15% chance for superior leather                                                              |
+| 19    | 15% increased meat yield                                                                                           |
+| 20    | 15% faster tracking                                                                                                 |
+| 21    | 5% chance to get an extra hide                                                                                     |
+| 22    | Unlock: When skinning, 20% chance for bonus exotic pelt                                                              |
+| 23    | 10% increased meat yield                                                                                           |
+| 24    | 10% faster tracking                                                                                                 |
+| 25    | 5% chance to get an extra hide                                                                                     |
+| 26    | Unlock: 10% chance to avoid injury during the kill                                                                  |
+| 27    | Unlock: When skinning, 15% chance for superior hide                                                                  |
+| 28    | 15% increased meat yield                                                                                           |
+| 29    | 15% faster tracking                                                                                                 |
+| 30    | Master Hunter: Every kill has 10% chance to yield double meat and hides plus a bonus rare pelt                        |
+
+## 
