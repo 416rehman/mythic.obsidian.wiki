@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"72dca620de28a1b5","type":"text","text":"Crafting - Only equipment","x":-267,"y":-318,"width":250,"height":60,"color":"#ffffff"},
+		{"id":"72dca620de28a1b5","type":"text","text":"Crafting","x":-267,"y":-318,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"6a28d49366ec19d8","type":"text","text":"Exploration","x":-692,"y":23,"width":270,"height":50,"color":"#ffffff"},
 		{"id":"37d911e3fbba7a74","type":"text","text":"Combat","x":-267,"y":369,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"965825ec4c094d27","type":"text","text":"Hunting, Fishing","x":-1855,"y":-258,"width":250,"height":60,"color":"5"},
