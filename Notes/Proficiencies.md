@@ -19,3 +19,8 @@
 | 1     | -      |
 |       |        |
 ## Trading Proficiency Table 
+
+| Level | Reward |
+| ----- | ------ |
+| 1     | -      |
+|       |        |
