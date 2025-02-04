@@ -15,8 +15,8 @@
               "state": {
                 "file": "Boards/GameplayLoop.canvas",
                 "viewState": {
-                  "x": -759.2739379863583,
-                  "y": 16.70423309401025,
+                  "x": -443.9230764926524,
+                  "y": -55.62394614766538,
                   "zoom": -1.5326297394499155
                 }
               },
@@ -200,7 +200,7 @@
                   "type": "markdown",
                   "state": {
                     "file": "Notes/Proficiencies.md",
-                    "mode": "source",
+                    "mode": "preview",
                     "source": true,
                     "backlinks": false
                   },
@@ -221,14 +221,14 @@
       }
     ]
   },
-  "active": "f2cf45c8d255ddcd",
+  "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
+    "Notes/Proficiencies.md",
     "Boards/GameplayLoop.canvas",
     "Drawings/_Proficiencies.md",
     "Notes/Item.md",
     "Notes/Inventory.md",
     "Notes/Item Composition.md",
-    "Notes/Proficiencies.md",
     "Notes/Ability.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_Proficiencies.svg",
