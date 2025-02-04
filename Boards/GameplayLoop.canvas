@@ -21,10 +21,10 @@
 		{"id":"ff59afa97c751c21","type":"text","text":"+Immaterial Combat Loot","x":-1855,"y":369,"width":250,"height":60},
 		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"},
 		{"id":"b177c2f8e59ef33c","x":250,"y":-522,"width":250,"height":60,"type":"text","text":"Proficiencies"},
-		{"id":"03d739172b6f2ce6","x":-760,"y":-1200,"width":560,"height":280,"color":"3","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nProficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling."},
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":520,"y":58,"width":250,"height":60},
 		{"id":"f87439001a16a249","x":520,"y":-20,"width":250,"height":60,"type":"text","text":"Wood Cutting"},
-		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":880,"y":18,"width":250,"height":60}
+		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":880,"y":18,"width":250,"height":60},
+		{"id":"03d739172b6f2ce6","x":-403,"y":-1240,"width":560,"height":240,"color":"3","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nProficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling."}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
