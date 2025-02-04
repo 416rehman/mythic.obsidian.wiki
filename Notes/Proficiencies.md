@@ -6,4 +6,4 @@
 | Hunting      |     |
 | Fishing      |     |
 | Farming      |     |
-|              |     |
+| Combat       |     |
