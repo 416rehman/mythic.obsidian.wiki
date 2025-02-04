@@ -22,7 +22,7 @@
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":500,"y":18,"width":250,"height":60},
 		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":840,"y":18,"width":250,"height":60},
 		{"id":"b177c2f8e59ef33c","x":250,"y":-522,"width":250,"height":60,"type":"text","text":"Proficiencies"},
-		{"id":"03d739172b6f2ce6","x":-760,"y":-1200,"width":560,"height":360,"type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nExploration Proficiency gives rewards such as attribute increases/decreases and Crafting unlocks\n\nCrafting allows the player to build better and higher quality items."}
+		{"id":"03d739172b6f2ce6","x":-760,"y":-1200,"width":560,"height":280,"color":"3","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nExploration Proficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling."}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
