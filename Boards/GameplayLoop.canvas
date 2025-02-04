@@ -21,7 +21,8 @@
 		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"},
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":500,"y":18,"width":250,"height":60},
 		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":840,"y":18,"width":250,"height":60},
-		{"id":"b177c2f8e59ef33c","x":250,"y":-522,"width":250,"height":60,"type":"text","text":"Proficiencies"}
+		{"id":"b177c2f8e59ef33c","x":250,"y":-522,"width":250,"height":60,"type":"text","text":"Proficiencies"},
+		{"id":"03d739172b6f2ce6","x":-760,"y":-1200,"width":560,"height":120,"type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nExploration Proficiency gives rewards"}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
