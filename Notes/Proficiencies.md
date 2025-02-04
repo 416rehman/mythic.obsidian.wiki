@@ -1,0 +1,5 @@
+Mining Proficiency Table
+
+|     |     |
+| --- | --- |
+|     |     |
