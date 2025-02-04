@@ -9,7 +9,6 @@
 		{"id":"9ba6a053e72c560c","type":"text","text":"Hunting, Fishing, Farming","x":-1855,"y":-520,"width":250,"height":58,"color":"3"},
 		{"id":"7ab55a5c95ed4804","type":"text","text":"Summer","x":-1483,"y":-520,"width":250,"height":60,"color":"3"},
 		{"id":"d621494fac900b8b","type":"text","text":"+Non-Combat Loot","x":-1494,"y":-383,"width":250,"height":60},
-		{"id":"88e702dd39f7182c","type":"text","text":"Island\nGrounded. Cozy, Peaceful,\nlike Stardew + Rust","x":-1091,"y":-408,"width":250,"height":120,"color":"4"},
 		{"id":"d87d90d53eb48048","type":"text","text":"Merchants - Trading","x":-692,"y":-667,"width":250,"height":60},
 		{"id":"17a811e431540703","type":"text","text":"Base Building\n","x":157,"y":18,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"d89b038dfa272576","type":"text","text":"Can be used in main island after being refined","x":-1519,"y":164,"width":250,"height":109,"color":"#121111"},
@@ -20,7 +19,8 @@
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":500,"y":18,"width":250,"height":60},
 		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":840,"y":18,"width":250,"height":60},
 		{"id":"66bc330f236e7e76","x":-2340,"y":-353,"width":250,"height":60,"color":"1","type":"text","text":"Alchemy"},
-		{"id":"e5604ab816fa2593","x":-2340,"y":-413,"width":250,"height":60,"color":"2","type":"text","text":"Cooking"}
+		{"id":"e5604ab816fa2593","x":-2340,"y":-413,"width":250,"height":60,"color":"2","type":"text","text":"Cooking"},
+		{"id":"88e702dd39f7182c","type":"text","text":"Island\nGrounded. Cozy, Peaceful,\nlike Stardew + Rust","x":-1105,"y":-428,"width":250,"height":150,"color":"4"}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
