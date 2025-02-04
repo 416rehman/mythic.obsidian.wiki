@@ -1,5 +1,4 @@
-Proficiency rewards usually include base attribute increases/decreases, passives, and crafting unlocks. However, the player may be able to find a crafting schematic before the proficiency level is reached, which gives them the crafting unlock.
-In such a case, where the player already has unlocked the crafting unlock, increased XP should be given to them instead.
+Proficiency rewards usually include base attribute increases/decreases, passives, and crafting unlocks. If the player already has the crafting unlock, give them XP instead in the same proficiency track.
 
 | *Proficiency* | *Increased By*                        | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  | 13  | 14  | 15  | 16  | 17  | 18  | 19  | 20  | 21  | 22  | 23  | 24  | 25  | 26  | 27  | 28  | 29  | 30  |
 | ------------- | ------------------------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
