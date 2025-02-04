@@ -3,4 +3,7 @@
 | Mining       | -   |
 | Construction |     |
 | Trading      |     |
+| Hunting      |     |
+| Fishing      |     |
+| Farming      |     |
 |              |     |
