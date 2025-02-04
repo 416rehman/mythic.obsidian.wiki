@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"be2f181c5aee601a","type":"group","x":500,"y":-40,"width":290,"height":180,"label":"Untitled group"},
+		{"id":"be2f181c5aee601a","type":"group","x":520,"y":-60,"width":290,"height":180,"label":"Untitled group"},
 		{"id":"9c40fe065c8aa066","type":"group","x":-2360,"y":-433,"width":290,"height":160,"label":"Untitled group"},
 		{"id":"965825ec4c094d27","type":"text","text":"Hunting, Fishing","x":-1855,"y":-258,"width":250,"height":60,"color":"5"},
 		{"id":"2460d67d037052d3","type":"text","text":"Winter","x":-1483,"y":-258,"width":250,"height":60,"color":"5"},
@@ -15,16 +15,16 @@
 		{"id":"6a28d49366ec19d8","type":"text","text":"Exploration","x":-692,"y":23,"width":270,"height":50,"color":"#ffffff"},
 		{"id":"37d911e3fbba7a74","type":"text","text":"Combat","x":-267,"y":369,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"d87d90d53eb48048","type":"text","text":"Merchants - Trading","x":-692,"y":-667,"width":250,"height":60},
-		{"id":"17a811e431540703","type":"text","text":"Base Building\n\nFeatures:\n - Crafting\n - Alchemy\n - Cooking\n - ","x":157,"y":18,"width":250,"height":60,"color":"#ffffff"},
+		{"id":"17a811e431540703","type":"text","text":"Base Building\nFeatures:\n - Crafting\n - Alchemy\n - Cooking\n - Time Skip","x":157,"y":-80,"width":250,"height":220,"color":"#ffffff"},
 		{"id":"d89b038dfa272576","type":"text","text":"Can be used in main island after being refined","x":-1519,"y":164,"width":250,"height":109,"color":"#121111"},
 		{"id":"1942c00f9ddea4f2","type":"text","text":"+Immaterial Resources","x":-1519,"y":369,"width":250,"height":60},
 		{"id":"ff59afa97c751c21","type":"text","text":"+Immaterial Combat Loot","x":-1855,"y":369,"width":250,"height":60},
 		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"},
 		{"id":"b177c2f8e59ef33c","type":"text","text":"Proficiencies","x":250,"y":-522,"width":250,"height":60},
-		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":520,"y":58,"width":250,"height":60},
-		{"id":"f87439001a16a249","type":"text","text":"Wood Cutting","x":520,"y":-20,"width":250,"height":60},
-		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":880,"y":18,"width":250,"height":60},
-		{"id":"03d739172b6f2ce6","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nProficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling.","x":-403,"y":-1240,"width":560,"height":240,"color":"3"}
+		{"id":"03d739172b6f2ce6","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nProficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling.","x":-403,"y":-1240,"width":560,"height":240,"color":"3"},
+		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":540,"y":38,"width":250,"height":60},
+		{"id":"f87439001a16a249","type":"text","text":"Wood Cutting","x":540,"y":-40,"width":250,"height":60},
+		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":920,"y":0,"width":250,"height":60}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
