@@ -30,13 +30,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Untitled.md",
+                "file": "Notes/Proficiencies.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Untitled"
+              "title": "Proficiencies"
             }
           }
         ],
@@ -200,7 +200,7 @@
   "active": "f2cf45c8d255ddcd",
   "lastOpenFiles": [
     "Boards/GameplayLoop.canvas",
-    "Notes/Untitled.md",
+    "Notes/Proficiencies.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_Proficiencies.md",
     "Drawings/_Proficiencies.svg",
