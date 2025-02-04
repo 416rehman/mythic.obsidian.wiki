@@ -18,8 +18,21 @@
               "icon": "excalidraw-icon",
               "title": "_PlayerSystems"
             }
+          },
+          {
+            "id": "977564fce0303273",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_Proficiencies.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_Proficiencies"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -82,8 +95,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -165,6 +177,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-excalidraw-plugin:Create new drawing": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
       "switcher:Open quick switcher": false,
@@ -173,12 +186,14 @@
       "templates:Insert template": true,
       "audio-recorder:Start/stop recording": false,
       "templater-obsidian:Templater": false,
-      "obsidian-git:Open Git source control": false,
-      "obsidian-excalidraw-plugin:Create new drawing": false
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "db2cc49c6fae0609",
+  "active": "977564fce0303273",
   "lastOpenFiles": [
+    "Drawings/_Proficiencies.svg",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_Proficiencies.md",
     "Drawings/_InventoryV2.md",
     "Drawings/_Leveling.svg",
     "Drawings/_LootManager.svg",
@@ -193,7 +208,6 @@
     "Drawings/_ServiceProviders.svg",
     "Notes/Wishlist.md",
     "Drawings/_LootManager.md",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_DamageSystem.md",
     "Drawings/_Enemies.md",
@@ -213,7 +227,6 @@
     "Drawings/_World.svg",
     "Drawings/_Impostor Replacement.md",
     "Drawings/_Impostor Replacement.svg",
-    "Drawings/_Abilities.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",

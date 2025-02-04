@@ -31,6 +31,7 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
+ - [[_Proficiencies]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_ServiceProviders]]

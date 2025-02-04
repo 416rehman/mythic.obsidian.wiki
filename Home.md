@@ -67,6 +67,7 @@ This wiki serves as the Game Design Document for this project.
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
+ - [[_Proficiencies]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_ServiceProviders]]
