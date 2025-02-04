@@ -15,11 +15,11 @@
 		{"id":"9b38356d7a21d6f0","type":"text","text":"Can be used in main island after RealityRift update that grants the player an artifact to use the items in the main world. After using the artifact, it breaks, and lets in otherworldy monsters into the main world.","x":-1854,"y":-38,"width":250,"height":318,"color":"#0f0f0f"},
 		{"id":"1942c00f9ddea4f2","type":"text","text":"+Immaterial Resources","x":-1519,"y":369,"width":250,"height":60},
 		{"id":"ff59afa97c751c21","type":"text","text":"+Immaterial Combat Loot","x":-1855,"y":369,"width":250,"height":60},
-		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":488,"y":-98,"width":250,"height":60},
-		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":488,"y":123,"width":250,"height":60},
 		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"},
 		{"id":"e5604ab816fa2593","x":-2260,"y":-383,"width":250,"height":60,"color":"2","type":"text","text":"Cooking"},
-		{"id":"66bc330f236e7e76","x":-1855,"y":-383,"width":250,"height":60,"color":"1","type":"text","text":"Alchemy"}
+		{"id":"66bc330f236e7e76","x":-1855,"y":-383,"width":250,"height":60,"color":"1","type":"text","text":"Alchemy"},
+		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":500,"y":18,"width":250,"height":60},
+		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":840,"y":18,"width":250,"height":60}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
@@ -43,11 +43,11 @@
 		{"id":"97ce4c90343a9f45","fromNode":"6a28d49366ec19d8","fromSide":"top","toNode":"d87d90d53eb48048","toSide":"bottom"},
 		{"id":"9a5a1cfd5aa774dd","fromNode":"d87d90d53eb48048","fromSide":"right","toNode":"72dca620de28a1b5","toSide":"top"},
 		{"id":"b4d1eed27246aa63","fromNode":"17a811e431540703","fromSide":"right","toNode":"f504fc4203dc8975","toSide":"left"},
-		{"id":"58abe47a07914c66","fromNode":"17a811e431540703","fromSide":"right","toNode":"aec3e6440014916b","toSide":"left"},
 		{"id":"f28af9d43ae91006","fromNode":"9ba6a053e72c560c","fromSide":"left","toNode":"e5604ab816fa2593","toSide":"right"},
 		{"id":"70f6ccea034914f8","fromNode":"965825ec4c094d27","fromSide":"left","toNode":"e5604ab816fa2593","toSide":"right"},
 		{"id":"0997af3917673191","fromNode":"d621494fac900b8b","fromSide":"left","toNode":"66bc330f236e7e76","toSide":"right"},
 		{"id":"7fc961db6d749329","fromNode":"9ba6a053e72c560c","fromSide":"bottom","toNode":"66bc330f236e7e76","toSide":"top"},
-		{"id":"370dc8e5da92c4aa","fromNode":"965825ec4c094d27","fromSide":"top","toNode":"66bc330f236e7e76","toSide":"bottom"}
+		{"id":"370dc8e5da92c4aa","fromNode":"965825ec4c094d27","fromSide":"top","toNode":"66bc330f236e7e76","toSide":"bottom"},
+		{"id":"3bcbdccc9f8724c6","fromNode":"f504fc4203dc8975","fromSide":"right","toNode":"aec3e6440014916b","toSide":"left"}
 	]
 }
