@@ -21,7 +21,7 @@
 		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"},
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":500,"y":18,"width":250,"height":60},
 		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":840,"y":18,"width":250,"height":60},
-		{"id":"b177c2f8e59ef33c","x":157,"y":-637,"width":250,"height":60,"type":"text","text":"Proficiencies"}
+		{"id":"b177c2f8e59ef33c","x":250,"y":-522,"width":250,"height":60,"type":"text","text":"Proficiencies"}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
@@ -50,6 +50,6 @@
 		{"id":"412a21ae05267316","fromNode":"9ba6a053e72c560c","fromSide":"left","toNode":"9c40fe065c8aa066","toSide":"top"},
 		{"id":"831d701d6a18f8de","fromNode":"d621494fac900b8b","fromSide":"left","toNode":"9c40fe065c8aa066","toSide":"right"},
 		{"id":"3556c237933ccfcb","fromNode":"d87d90d53eb48048","fromSide":"left","toNode":"88e702dd39f7182c","toSide":"right"},
-		{"id":"bbbd896c09760884","fromNode":"b177c2f8e59ef33c","fromSide":"left","toNode":"72dca620de28a1b5","toSide":"top"}
+		{"id":"bbbd896c09760884","fromNode":"b177c2f8e59ef33c","fromSide":"left","toNode":"72dca620de28a1b5","toSide":"top","label":"Unlocks crafting schematics"}
 	]
 }
