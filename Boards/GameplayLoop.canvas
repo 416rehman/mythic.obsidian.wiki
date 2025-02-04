@@ -18,8 +18,8 @@
 		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"},
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":500,"y":18,"width":250,"height":60},
 		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":840,"y":18,"width":250,"height":60},
-		{"id":"66bc330f236e7e76","x":-2140,"y":-383,"width":250,"height":60,"color":"1","type":"text","text":"Alchemy"},
-		{"id":"e5604ab816fa2593","x":-2540,"y":-383,"width":250,"height":60,"color":"2","type":"text","text":"Cooking"}
+		{"id":"66bc330f236e7e76","x":-2140,"y":-353,"width":250,"height":60,"color":"1","type":"text","text":"Alchemy"},
+		{"id":"e5604ab816fa2593","x":-2140,"y":-413,"width":250,"height":60,"color":"2","type":"text","text":"Cooking"}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
@@ -46,7 +46,6 @@
 		{"id":"70f6ccea034914f8","fromNode":"965825ec4c094d27","fromSide":"left","toNode":"66bc330f236e7e76","toSide":"bottom"},
 		{"id":"0997af3917673191","fromNode":"d621494fac900b8b","fromSide":"left","toNode":"66bc330f236e7e76","toSide":"right"},
 		{"id":"3bcbdccc9f8724c6","fromNode":"f504fc4203dc8975","fromSide":"right","toNode":"aec3e6440014916b","toSide":"left"},
-		{"id":"8449443d7dd2558d","fromNode":"66bc330f236e7e76","fromSide":"left","toNode":"e5604ab816fa2593","toSide":"right"},
-		{"id":"412a21ae05267316","fromNode":"9ba6a053e72c560c","fromSide":"left","toNode":"66bc330f236e7e76","toSide":"top"}
+		{"id":"412a21ae05267316","fromNode":"9ba6a053e72c560c","fromSide":"left","toNode":"e5604ab816fa2593","toSide":"top"}
 	]
 }
