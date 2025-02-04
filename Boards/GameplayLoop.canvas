@@ -1,5 +1,6 @@
 {
 	"nodes":[
+		{"id":"be2f181c5aee601a","x":480,"y":-80,"width":290,"height":178,"type":"group","label":"Untitled group"},
 		{"id":"9c40fe065c8aa066","type":"group","x":-2360,"y":-433,"width":290,"height":160,"label":"Untitled group"},
 		{"id":"965825ec4c094d27","type":"text","text":"Hunting, Fishing","x":-1855,"y":-258,"width":250,"height":60,"color":"5"},
 		{"id":"2460d67d037052d3","type":"text","text":"Winter","x":-1483,"y":-258,"width":250,"height":60,"color":"5"},
@@ -22,7 +23,8 @@
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":500,"y":18,"width":250,"height":60},
 		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":840,"y":18,"width":250,"height":60},
 		{"id":"b177c2f8e59ef33c","x":250,"y":-522,"width":250,"height":60,"type":"text","text":"Proficiencies"},
-		{"id":"03d739172b6f2ce6","x":-760,"y":-1200,"width":560,"height":280,"color":"3","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nProficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling."}
+		{"id":"03d739172b6f2ce6","x":-760,"y":-1200,"width":560,"height":280,"color":"3","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nProficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling."},
+		{"id":"f87439001a16a249","x":500,"y":-60,"width":250,"height":60,"type":"text","text":"Wood Cutting"}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
@@ -45,7 +47,7 @@
 		{"id":"fc1ba6d89ebde73f","fromNode":"9b38356d7a21d6f0","fromSide":"right","toNode":"88e702dd39f7182c","toSide":"bottom","color":"#0f0f0f"},
 		{"id":"97ce4c90343a9f45","fromNode":"6a28d49366ec19d8","fromSide":"top","toNode":"d87d90d53eb48048","toSide":"bottom"},
 		{"id":"9a5a1cfd5aa774dd","fromNode":"d87d90d53eb48048","fromSide":"right","toNode":"72dca620de28a1b5","toSide":"top"},
-		{"id":"b4d1eed27246aa63","fromNode":"17a811e431540703","fromSide":"right","toNode":"f504fc4203dc8975","toSide":"left"},
+		{"id":"b4d1eed27246aa63","fromNode":"17a811e431540703","fromSide":"right","toNode":"be2f181c5aee601a","toSide":"left"},
 		{"id":"70f6ccea034914f8","fromNode":"965825ec4c094d27","fromSide":"left","toNode":"9c40fe065c8aa066","toSide":"bottom"},
 		{"id":"3bcbdccc9f8724c6","fromNode":"f504fc4203dc8975","fromSide":"right","toNode":"aec3e6440014916b","toSide":"left"},
 		{"id":"412a21ae05267316","fromNode":"9ba6a053e72c560c","fromSide":"left","toNode":"9c40fe065c8aa066","toSide":"top"},
