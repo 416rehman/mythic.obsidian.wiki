@@ -201,7 +201,7 @@
                   "state": {
                     "file": "Notes/Proficiencies.md",
                     "mode": "source",
-                    "source": false,
+                    "source": true,
                     "backlinks": false
                   },
                   "icon": "lucide-file",
