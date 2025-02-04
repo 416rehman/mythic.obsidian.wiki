@@ -68,3 +68,39 @@ Proficiency rewards usually include base attribute increases/decreases, passives
 | 28    | 35% increased ore yield                                                                                            |
 | 29    | 35% faster mining speed                                                                                            |
 | 30    | Master Miner: 15% chance to uncover a hidden vein yielding double ore                                                |
+
+## Construction (Base Building)
+| Level | Reward                                                                                                             |
+|-------|--------------------------------------------------------------------------------------------------------------------|
+| 1     | 5% faster structure placement                                                                                      |
+| 2     | 5% reduction in material cost (basic components)                                                                   |
+| 3     | Unlock: Blueprint for a simple reinforced wall                                                                      |
+| 4     | Increase structure durability by 5%                                                                                 |
+| 5     | 10% faster placement                                                                                               |
+| 6     | 10% reduction in material cost                                                                                     |
+| 7     | Unlock: Blueprint for basic roof truss design                                                                        |
+| 8     | Increase structure durability by 10%                                                                               |
+| 9     | Unlock: 5% chance to instantly place a foundation on flat ground                                                     |
+| 10    | 15% faster placement                                                                                               |
+| 11    | 15% reduction in material cost                                                                                     |
+| 12    | Increase durability by 15%                                                                                           |
+| 13    | Unlock: Blueprint for improved door/window design                                                                    |
+| 14    | 20% faster placement                                                                                               |
+| 15    | 20% reduction in material cost                                                                                     |
+| 16    | Increase durability by 20%                                                                                           |
+| 17    | Unlock: 5% chance to auto-align structure on uneven terrain                                                          |
+| 18    | Unlock: Blueprint for advanced wall design                                                                           |
+| 19    | 25% faster placement                                                                                               |
+| 20    | 25% reduction in material cost                                                                                     |
+| 21    | Increase durability by 25%                                                                                           |
+| 22    | Unlock: Blueprint for a reinforced roof (storm resistant)                                                            |
+| 23    | 30% faster placement                                                                                               |
+| 24    | 30% reduction in material cost                                                                                     |
+| 25    | Increase durability by 30%                                                                                           |
+| 26    | Unlock: 5% chance to auto-repair minor flaws during building                                                         |
+| 27    | Unlock: Blueprint for master-level architectural design                                                              |
+| 28    | 35% faster placement                                                                                               |
+| 29    | 35% reduction in material cost                                                                                     |
+| 30    | Master Builder: Structures gain 50% extra durability and 15% faster placement speed permanently                      |
+
+## Trading (Selling and Buying)
