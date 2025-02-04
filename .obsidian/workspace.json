@@ -18,8 +18,21 @@
               "icon": "excalidraw-icon",
               "title": "_PlayerSystems"
             }
+          },
+          {
+            "id": "8c6dd07dffae63bb",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_Proficiencies.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_Proficiencies"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -176,11 +189,13 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "db2cc49c6fae0609",
+  "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
-    "Drawings/_Proficiencies.md",
     "Drawings/_Proficiencies.svg",
     "Drawings/_PlayerSystems.md",
+    "Drawings/_Proficiencies.md",
+    "Drawings/_Proficiencies.md",
+    "Drawings/_Proficiencies.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Leveling.svg",
     "Drawings/_LootManager.svg",
@@ -212,7 +227,6 @@
     "Notes/Item Composition.md",
     "Drawings/_GameDirector.md",
     "Drawings/_World.svg",
-    "Drawings/_Impostor Replacement.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Untitled",
