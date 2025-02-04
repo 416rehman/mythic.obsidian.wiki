@@ -4,3 +4,4 @@ Mining Proficiency Table
 | ----- | ------ |
 | 1     | -      |
 |       |        |
+
