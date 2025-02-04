@@ -1,7 +1,7 @@
 Proficiency rewards usually include base attribute increases/decreases, passives, and crafting unlocks. If the player already has the crafting unlock, give them XP instead in the same proficiency track.
 
 Balancing Sheet:
-https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82?usp=sharing#scrollTo=bmVIFhux0cnS
+https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82?usp=sharing
 
 ## Woodcutting (Destroying Trees)
 
