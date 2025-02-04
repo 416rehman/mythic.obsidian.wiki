@@ -11,15 +11,17 @@
             "id": "8c6dd07dffae63bb",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Notes/Ability.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
+                "file": "Boards/GameplayLoop.canvas",
+                "viewState": {
+                  "x": 47.7569048803789,
+                  "y": -187.63959741178775,
+                  "zoom": -1.1992964061165823
+                }
               },
-              "icon": "lucide-file",
-              "title": "Ability"
+              "icon": "lucide-layout-dashboard",
+              "title": "GameplayLoop"
             }
           }
         ]
@@ -219,16 +221,16 @@
       }
     ]
   },
-  "active": "f2cf45c8d255ddcd",
+  "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
-    "Notes/Ability.md",
-    "Notes/Proficiencies.md",
-    "Notes/Item Composition.md",
-    "Notes/Inventory.md",
-    "Notes/Item.md",
-    "Boards/GameplayLoop.canvas",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_Proficiencies.md",
+    "Boards/GameplayLoop.canvas",
+    "Notes/Item.md",
+    "Notes/Inventory.md",
+    "Notes/Item Composition.md",
+    "Notes/Proficiencies.md",
+    "Notes/Ability.md",
+    "Drawings/_PlayerSystems.md",
     "Drawings/_Proficiencies.svg",
     "Drawings/_Proficiencies.svg",
     "Drawings/_InventoryV2.md",
@@ -257,7 +259,6 @@
     "Drawings/_Networking.md",
     "Drawings/_Networking.svg",
     "Drawings/_ItemizationShops.md",
-    "Drawings/_Leveling.md",
     "Boards/MVP.canvas",
     "Untitled",
     "_obsidian/_attachments",
