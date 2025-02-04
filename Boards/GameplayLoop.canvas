@@ -13,11 +13,11 @@
 		{"id":"17a811e431540703","type":"text","text":"Base Building\n","x":157,"y":18,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"d89b038dfa272576","type":"text","text":"Can be used in main island after being refined","x":-1519,"y":213,"width":250,"height":60,"color":"#121111"},
 		{"id":"9b38356d7a21d6f0","type":"text","text":"Can be used in main island after RealityRift update that grants the player an artifact to use the items in the main world. After using the artifact, it breaks, and lets in otherworldy monsters into the main world.","x":-1854,"y":48,"width":250,"height":232,"color":"#0f0f0f"},
-		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1091,"y":354,"width":250,"height":90,"color":"1"},
 		{"id":"1942c00f9ddea4f2","type":"text","text":"+Immaterial Resources","x":-1519,"y":369,"width":250,"height":60},
 		{"id":"ff59afa97c751c21","type":"text","text":"+Immaterial Combat Loot","x":-1855,"y":369,"width":250,"height":60},
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":488,"y":-98,"width":250,"height":60},
-		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":488,"y":123,"width":250,"height":60}
+		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":488,"y":123,"width":250,"height":60},
+		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
