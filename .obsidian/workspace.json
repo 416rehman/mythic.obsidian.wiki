@@ -18,8 +18,21 @@
               "icon": "lucide-image",
               "title": "_PlayerSystems"
             }
+          },
+          {
+            "id": "f698ca265fb7c5d7",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_new.excalidraw"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -176,8 +189,11 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "f698ca265fb7c5d7",
   "lastOpenFiles": [
+    "Drawings/_new.excalidraw.svg",
+    "Drawings/_PlayerSystems.svg",
+    "Drawings/_new.excalidraw.md",
     "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
@@ -202,7 +218,6 @@
     "Drawings/_ServiceProviders.svg",
     "Notes/Wishlist.md",
     "Drawings/_LootManager.md",
-    "Drawings/_PlayerSystems.svg",
     "Drawings/_DamageSystem.md",
     "Drawings/_Enemies.md",
     "Drawings/_Gear.md",
@@ -213,7 +228,6 @@
     "Drawings/_PersistenceSubsystem.svg",
     "Drawings/_Networking.md",
     "Drawings/_Networking.svg",
-    "Drawings/_ItemizationShops.md",
     "Boards/MVP.canvas",
     "Untitled",
     "_obsidian/_attachments",
