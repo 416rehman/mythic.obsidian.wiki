@@ -82,8 +82,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -177,7 +176,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "8c6dd07dffae63bb",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
     "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
