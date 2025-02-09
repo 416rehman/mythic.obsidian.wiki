@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_RewardManager.md"
+                "file": "Drawings/_PlayerSystems.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_RewardManager"
+              "title": "_PlayerSystems"
             }
           }
         ],
@@ -191,9 +191,9 @@
   },
   "active": "f698ca265fb7c5d7",
   "lastOpenFiles": [
+    "Drawings/_RewardManager.md",
     "Drawings/_RewardManager.svg",
     "Drawings/_PlayerSystems.svg",
-    "Drawings/_RewardManager.md",
     "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
@@ -227,7 +227,6 @@
     "Drawings/_PersistenceSubsystem.md",
     "Drawings/_PersistenceSubsystem.svg",
     "Drawings/_Networking.md",
-    "Drawings/_Networking.svg",
     "Boards/MVP.canvas",
     "Untitled",
     "_obsidian/_attachments",
