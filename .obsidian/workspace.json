@@ -11,17 +11,12 @@
             "id": "8c6dd07dffae63bb",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "image",
               "state": {
-                "file": "Boards/GameplayLoop.canvas",
-                "viewState": {
-                  "x": -649.254586671156,
-                  "y": -25.95166485015278,
-                  "zoom": -0.865963072783249
-                }
+                "file": "Drawings/_PlayerSystems.svg"
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "GameplayLoop"
+              "icon": "lucide-image",
+              "title": "_PlayerSystems"
             }
           }
         ]
@@ -182,10 +177,10 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
-    "Notes/Proficiencies.md",
     "Boards/GameplayLoop.canvas",
+    "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
     "Notes/Item.md",
     "Notes/Inventory.md",
