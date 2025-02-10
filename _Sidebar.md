@@ -34,7 +34,7 @@
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Proficiencies]]
- - [[_RewardManager]]
+ - [[_RewardSystem]]
  - [[_ServiceProviders]]
  - [[_Skills]]
  - [[_Talents]]

@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_RewardManager.md"
+                "file": "Drawings/_RewardSystem.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_RewardManager"
+              "title": "_RewardSystem"
             }
           }
         ],
@@ -191,9 +191,9 @@
   },
   "active": "f698ca265fb7c5d7",
   "lastOpenFiles": [
-    "Drawings/_RewardManager.svg",
+    "Drawings/_RewardSystem.svg",
     "Drawings/_PlayerSystems.md",
-    "Drawings/_RewardManager.md",
+    "Drawings/_RewardSystem.md",
     "Drawings/_PlayerSystems.svg",
     "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",

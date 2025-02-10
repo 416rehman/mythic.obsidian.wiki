@@ -71,7 +71,7 @@ This wiki serves as the Game Design Document for this project.
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Proficiencies]]
- - [[_RewardManager]]
+ - [[_RewardSystem]]
  - [[_ServiceProviders]]
  - [[_Skills]]
  - [[_Talents]]
