@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_PlayerSystems.md"
+                "file": "Drawings/_RewardManager.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
+              "title": "_RewardManager"
             }
           }
         ],
@@ -189,10 +189,11 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "f698ca265fb7c5d7",
   "lastOpenFiles": [
-    "Drawings/_RewardManager.md",
     "Drawings/_RewardManager.svg",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_RewardManager.md",
     "Drawings/_PlayerSystems.svg",
     "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
@@ -201,7 +202,6 @@
     "Notes/Inventory.md",
     "Notes/Item Composition.md",
     "Notes/Ability.md",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_Proficiencies.svg",
     "Drawings/_Proficiencies.svg",
     "Drawings/_InventoryV2.md",
