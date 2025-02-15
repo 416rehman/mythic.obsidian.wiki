@@ -95,7 +95,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -189,7 +190,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "f698ca265fb7c5d7",
   "lastOpenFiles": [
     "Drawings/_RewardSystem.svg",
     "Drawings/_PlayerSystems.md",
