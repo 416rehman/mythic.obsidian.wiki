@@ -22,9 +22,9 @@
 		{"type":"text","text":"Resource Gathering\n - Wood / Stone etc","id":"5605f7b2a07a4ce0","x":-542,"y":102,"width":250,"height":90,"color":"4"},
 		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":191,"y":77,"width":143,"height":50,"color":"4"},
 		{"type":"text","text":"Inventory Management","id":"2bb0b9738bdba055","x":-336,"y":-96,"width":250,"height":60,"color":"4"},
-		{"type":"text","text":"CRITICAL","id":"d908ca11623a1e63","x":753,"y":-29,"width":250,"height":60,"color":"1"},
-		{"type":"text","text":"Coop Support","id":"97996d9a1dba1cdc","x":1253,"y":-96,"width":250,"height":60,"color":"1"},
-		{"type":"text","text":"Weather Update","id":"683a2505cad045da","x":1253,"y":47,"width":250,"height":60,"color":"1"}
+		{"type":"text","text":"CRITICAL","id":"d908ca11623a1e63","x":503,"y":229,"width":250,"height":60,"color":"1"},
+		{"type":"text","text":"Coop Support","id":"97996d9a1dba1cdc","x":1003,"y":162,"width":250,"height":60,"color":"1"},
+		{"type":"text","text":"Weather Update","id":"683a2505cad045da","x":1003,"y":305,"width":250,"height":60,"color":"1"}
 	],
 	"edges":[
 		{"id":"dbc25ae6664dc1ce","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"fdb2b021b3adad75","toSide":"top"},
