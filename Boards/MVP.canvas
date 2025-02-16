@@ -15,7 +15,6 @@
 		{"type":"text","text":"Movement Update\n- Vaulting\n- Climbing","id":"5c5f2bd4a7dbd715","x":-1242,"y":699,"width":250,"height":118,"color":"2"},
 		{"type":"text","text":"Building Update\n- Build Shelters","id":"3a312f2654a93c53","x":-961,"y":699,"width":250,"height":83,"color":"2"},
 		{"type":"text","text":"Food Update\n- Firecamp / Cooking\n- Food Pickables","id":"5bc4d4a529b78794","x":-667,"y":699,"width":271,"height":118,"color":"2"},
-		{"type":"text","text":"Inventory Management","id":"2bb0b9738bdba055","x":-335,"y":-96,"width":250,"height":60,"color":"4"},
 		{"type":"text","text":"Future Updates","id":"d908ca11623a1e63","x":-335,"y":1319,"width":250,"height":60,"color":"1"},
 		{"type":"text","text":"Coop Support","id":"97996d9a1dba1cdc","x":-585,"y":1481,"width":250,"height":60,"color":"1"},
 		{"type":"text","text":"Phase 1","id":"585100cccbbab8e8","x":-1242,"y":-378,"width":250,"height":60,"color":"4"},
@@ -24,7 +23,8 @@
 		{"type":"text","text":"Weather Update","id":"683a2505cad045da","x":-150,"y":1481,"width":250,"height":60,"color":"1"},
 		{"type":"text","text":"Interactions","id":"fdb2b021b3adad75","x":-792,"y":-96,"width":250,"height":60,"color":"4"},
 		{"type":"text","text":"Resource Gathering\n - Wood / Stone etc","id":"5605f7b2a07a4ce0","x":-542,"y":102,"width":250,"height":90,"color":"4"},
-		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":191,"y":77,"width":143,"height":50,"color":"4"}
+		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":191,"y":77,"width":143,"height":50,"color":"4"},
+		{"type":"text","text":"Inventory Management","id":"2bb0b9738bdba055","x":-336,"y":-96,"width":250,"height":60,"color":"4"}
 	],
 	"edges":[
 		{"id":"dbc25ae6664dc1ce","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"fdb2b021b3adad75","toSide":"top"},
