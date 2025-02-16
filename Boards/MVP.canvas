@@ -1,5 +1,6 @@
 {
 	"nodes":[
+		{"id":"d89b681e051e437a","x":-1240,"y":665,"width":2334,"height":735,"type":"group","label":"Untitled group"},
 		{"type":"text","text":"MVP","id":"aafb112f8b6f1901","x":-336,"y":-378,"width":250,"height":60,"color":"4"},
 		{"type":"text","text":"Player Attributes","id":"0a61d5fb8100c28e","x":137,"y":-96,"width":250,"height":60,"color":"4"},
 		{"type":"text","text":"Gear","id":"d8f3f8fd98814a5c","x":20,"y":77,"width":117,"height":50,"color":"4"},
