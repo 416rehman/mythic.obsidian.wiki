@@ -6,12 +6,11 @@
 		{"type":"text","text":"Affixes","id":"9829b254d087165f","x":387,"y":77,"width":116,"height":50,"color":"4"},
 		{"type":"text","text":"Combat Update\n- Enemies to kill","id":"5610fd8dbace0ba3","x":-335,"y":699,"width":250,"height":93,"color":"2"},
 		{"type":"text","text":"Crafting Update\n - Crafting Bench\n - Furnace","id":"941534d013b847d4","x":-25,"y":699,"width":250,"height":118,"color":"2"},
-		{"type":"text","text":"Dungeons Update","id":"31e7d9c4b7fc1847","x":270,"y":704,"width":250,"height":60,"color":"2"},
 		{"type":"text","text":"Wildlife Update\n- Fishing\n- Hunting","id":"1f23d45bbd83bb36","x":570,"y":704,"width":250,"height":113,"color":"2"},
 		{"type":"text","text":"Merchant Update\n - NPC Shops\n - Buy/Sell","id":"124a96337d9c3bf3","x":-335,"y":848,"width":250,"height":129,"color":"2"},
 		{"type":"text","text":"Quests Update\n","id":"416fe879e2c1d810","x":-335,"y":1023,"width":250,"height":62,"color":"2"},
 		{"type":"text","text":"In-Game Achievements Update","id":"bef10b36ba246d3c","x":-335,"y":1143,"width":250,"height":60,"color":"2"},
-		{"type":"text","text":"Core Feature Updates","id":"2ed3e5a3656a881b","x":-335,"y":365,"width":250,"height":60,"color":"2"},
+		{"type":"text","text":"Feature Updates","id":"2ed3e5a3656a881b","x":-335,"y":365,"width":250,"height":60,"color":"2"},
 		{"type":"text","text":"Movement Update\n- Vaulting\n- Climbing","id":"5c5f2bd4a7dbd715","x":-1242,"y":699,"width":250,"height":118,"color":"2"},
 		{"type":"text","text":"Building Update\n- Build Shelters","id":"3a312f2654a93c53","x":-961,"y":699,"width":250,"height":83,"color":"2"},
 		{"type":"text","text":"Food Update\n- Firecamp / Cooking\n- Food Pickables","id":"5bc4d4a529b78794","x":-667,"y":699,"width":271,"height":118,"color":"2"},
@@ -22,9 +21,7 @@
 		{"type":"text","text":"Resource Gathering\n - Wood / Stone etc","id":"5605f7b2a07a4ce0","x":-542,"y":102,"width":250,"height":90,"color":"4"},
 		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":191,"y":77,"width":143,"height":50,"color":"4"},
 		{"type":"text","text":"Inventory Management","id":"2bb0b9738bdba055","x":-336,"y":-96,"width":250,"height":60,"color":"4"},
-		{"type":"text","text":"CRITICAL","id":"d908ca11623a1e63","x":503,"y":229,"width":250,"height":60,"color":"1"},
-		{"type":"text","text":"Coop Support","id":"97996d9a1dba1cdc","x":1003,"y":162,"width":250,"height":60,"color":"1"},
-		{"type":"text","text":"Weather Update","id":"683a2505cad045da","x":1003,"y":305,"width":250,"height":60,"color":"1"}
+		{"type":"text","text":"Dungeons Update","id":"31e7d9c4b7fc1847","x":-335,"y":1560,"width":250,"height":57,"color":"2"}
 	],
 	"edges":[
 		{"id":"dbc25ae6664dc1ce","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"fdb2b021b3adad75","toSide":"top"},
@@ -37,7 +34,6 @@
 		{"id":"97e538a1227b5b81","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"5610fd8dbace0ba3","toSide":"top"},
 		{"id":"32d285556c10c3c7","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"5610fd8dbace0ba3","toSide":"top"},
 		{"id":"961e1cf56add2a06","fromNode":"5610fd8dbace0ba3","fromSide":"bottom","toNode":"124a96337d9c3bf3","toSide":"top"},
-		{"id":"fab430f2da06543e","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"31e7d9c4b7fc1847","toSide":"top"},
 		{"id":"0a87cecbe44021c7","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"5c5f2bd4a7dbd715","toSide":"top"},
 		{"id":"0f346c0da30b0c79","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"1f23d45bbd83bb36","toSide":"top"},
 		{"id":"09d9ae8592c97ac9","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"2bb0b9738bdba055","toSide":"top"},
@@ -48,7 +44,6 @@
 		{"id":"943819cfc326605f","fromNode":"0a61d5fb8100c28e","fromSide":"bottom","toNode":"a0146345c55fc0bc","toSide":"top"},
 		{"id":"a556567853b7c7c9","fromNode":"2bb0b9738bdba055","fromSide":"bottom","toNode":"5605f7b2a07a4ce0","toSide":"top"},
 		{"id":"b6fd3a7c0eaec332","fromNode":"2bb0b9738bdba055","fromSide":"right","toNode":"d8f3f8fd98814a5c","toSide":"top"},
-		{"id":"5e123ff4aa7d73d4","fromNode":"d908ca11623a1e63","fromSide":"right","toNode":"683a2505cad045da","toSide":"left"},
-		{"id":"875162b1682dec17","fromNode":"97996d9a1dba1cdc","fromSide":"left","toNode":"d908ca11623a1e63","toSide":"right"}
+		{"id":"c8879e4ef0526151","fromNode":"bef10b36ba246d3c","fromSide":"bottom","toNode":"31e7d9c4b7fc1847","toSide":"top"}
 	]
 }
