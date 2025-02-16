@@ -12,7 +12,7 @@
 		{"type":"text","text":"Resource Gathering\n - Wood / Stone etc","id":"5605f7b2a07a4ce0","x":-542,"y":102,"width":250,"height":90,"color":"4"},
 		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":191,"y":77,"width":143,"height":50,"color":"4"},
 		{"type":"text","text":"Inventory Management","id":"2bb0b9738bdba055","x":-336,"y":-96,"width":250,"height":60,"color":"4"},
-		{"type":"text","text":"AI","id":"791bf24e84e2c8b1","x":509,"y":702,"width":250,"height":54,"color":"2"},
+		{"type":"text","text":"WorldSim","id":"791bf24e84e2c8b1","x":509,"y":702,"width":250,"height":54,"color":"2"},
 		{"type":"text","text":"Wildlife Update\n- Fishing\n- Hunting","id":"1f23d45bbd83bb36","x":209,"y":898,"width":250,"height":113,"color":"2"},
 		{"type":"text","text":"Combat Update\n- Enemies to kill","id":"5610fd8dbace0ba3","x":509,"y":908,"width":250,"height":93,"color":"2"},
 		{"type":"text","text":"Merchant Update\n - NPC Shops\n - Buy/Sell","id":"124a96337d9c3bf3","x":824,"y":908,"width":250,"height":129,"color":"2"},
@@ -40,11 +40,11 @@
 		{"id":"a556567853b7c7c9","fromNode":"2bb0b9738bdba055","fromSide":"bottom","toNode":"5605f7b2a07a4ce0","toSide":"top"},
 		{"id":"b6fd3a7c0eaec332","fromNode":"2bb0b9738bdba055","fromSide":"right","toNode":"d8f3f8fd98814a5c","toSide":"top"},
 		{"id":"c8879e4ef0526151","fromNode":"bef10b36ba246d3c","fromSide":"bottom","toNode":"31e7d9c4b7fc1847","toSide":"top"},
+		{"id":"a7d6282b896a20f9","fromNode":"5610fd8dbace0ba3","fromSide":"bottom","toNode":"416fe879e2c1d810","toSide":"top"},
+		{"id":"4addd28194f1dde2","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"0a61d5fb8100c28e","toSide":"top"},
 		{"id":"743275c5d010d74d","fromNode":"791bf24e84e2c8b1","fromSide":"bottom","toNode":"1f23d45bbd83bb36","toSide":"top"},
 		{"id":"2c17ce52f8be453e","fromNode":"791bf24e84e2c8b1","fromSide":"bottom","toNode":"5610fd8dbace0ba3","toSide":"top"},
 		{"id":"96e9873218dfe378","fromNode":"791bf24e84e2c8b1","fromSide":"bottom","toNode":"124a96337d9c3bf3","toSide":"top"},
-		{"id":"b297c23d19735485","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"791bf24e84e2c8b1","toSide":"top"},
-		{"id":"a7d6282b896a20f9","fromNode":"5610fd8dbace0ba3","fromSide":"bottom","toNode":"416fe879e2c1d810","toSide":"top"},
-		{"id":"4addd28194f1dde2","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"0a61d5fb8100c28e","toSide":"top"}
+		{"id":"b297c23d19735485","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"791bf24e84e2c8b1","toSide":"top"}
 	]
 }
