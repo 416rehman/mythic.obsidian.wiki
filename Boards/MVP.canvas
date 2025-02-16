@@ -12,7 +12,7 @@
 		{"type":"text","text":"Resource Gathering\n - Wood / Stone etc","id":"5605f7b2a07a4ce0","x":-542,"y":102,"width":250,"height":90,"color":"4"},
 		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":191,"y":77,"width":143,"height":50,"color":"4"},
 		{"type":"text","text":"Inventory Management","id":"2bb0b9738bdba055","x":-336,"y":-96,"width":250,"height":60,"color":"4"},
-		{"type":"text","text":"WorldSim","id":"791bf24e84e2c8b1","x":509,"y":702,"width":250,"height":54,"color":"2"},
+		{"type":"text","text":"WorldSimSystem","id":"791bf24e84e2c8b1","x":509,"y":702,"width":250,"height":54,"color":"2"},
 		{"type":"text","text":"Wildlife Update\n- Fishing\n- Hunting","id":"1f23d45bbd83bb36","x":209,"y":898,"width":250,"height":113,"color":"2"},
 		{"type":"text","text":"Combat Update\n- Enemies to kill","id":"5610fd8dbace0ba3","x":509,"y":908,"width":250,"height":93,"color":"2"},
 		{"type":"text","text":"Merchant Update\n - NPC Shops\n - Buy/Sell","id":"124a96337d9c3bf3","x":824,"y":908,"width":250,"height":129,"color":"2"},
