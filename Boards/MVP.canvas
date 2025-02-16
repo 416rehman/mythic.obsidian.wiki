@@ -2,8 +2,7 @@
 	"nodes":[
 		{"type":"text","text":"MVP","id":"aafb112f8b6f1901","x":-336,"y":-378,"width":250,"height":60,"color":"4"},
 		{"type":"text","text":"Player Attributes","id":"0a61d5fb8100c28e","x":137,"y":-96,"width":250,"height":60,"color":"4"},
-		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":202,"y":77,"width":121,"height":50,"color":"4"},
-		{"type":"text","text":"Gear","id":"d8f3f8fd98814a5c","x":41,"y":77,"width":96,"height":50,"color":"4"},
+		{"type":"text","text":"Gear","id":"d8f3f8fd98814a5c","x":20,"y":77,"width":117,"height":50,"color":"4"},
 		{"type":"text","text":"Affixes","id":"9829b254d087165f","x":387,"y":77,"width":116,"height":50,"color":"4"},
 		{"type":"text","text":"Combat Update\n- Enemies to kill","id":"5610fd8dbace0ba3","x":-335,"y":699,"width":250,"height":93,"color":"2"},
 		{"type":"text","text":"Crafting Update\n - Crafting Bench\n - Furnace","id":"941534d013b847d4","x":-25,"y":699,"width":250,"height":118,"color":"2"},
@@ -24,7 +23,8 @@
 		{"type":"text","text":"Phase 3","id":"05093036dabedd1d","x":-1242,"y":-258,"width":250,"height":60,"color":"1"},
 		{"type":"text","text":"Weather Update","id":"683a2505cad045da","x":-150,"y":1481,"width":250,"height":60,"color":"1"},
 		{"type":"text","text":"Interactions","id":"fdb2b021b3adad75","x":-792,"y":-96,"width":250,"height":60,"color":"4"},
-		{"type":"text","text":"Resource Gathering\n - Wood / Stone etc","id":"5605f7b2a07a4ce0","x":-542,"y":102,"width":250,"height":90,"color":"4"}
+		{"type":"text","text":"Resource Gathering\n - Wood / Stone etc","id":"5605f7b2a07a4ce0","x":-542,"y":102,"width":250,"height":90,"color":"4"},
+		{"type":"text","text":"Abilities","id":"a0146345c55fc0bc","x":191,"y":77,"width":143,"height":50,"color":"4"}
 	],
 	"edges":[
 		{"id":"dbc25ae6664dc1ce","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"fdb2b021b3adad75","toSide":"top"},

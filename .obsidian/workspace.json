@@ -25,15 +25,15 @@
             "state": {
               "type": "canvas",
               "state": {
-                "file": "Boards/GameplayLoop.canvas",
+                "file": "Boards/MVP.canvas",
                 "viewState": {
-                  "x": -78.92318829488428,
-                  "y": -34.380535904976796,
-                  "zoom": -0.6443423834218305
+                  "x": -119.64367206215071,
+                  "y": 896.0565850107968,
+                  "zoom": -0.8124637306064704
                 }
               },
               "icon": "lucide-layout-dashboard",
-              "title": "GameplayLoop"
+              "title": "MVP"
             }
           }
         ],
@@ -196,11 +196,11 @@
   },
   "active": "f698ca265fb7c5d7",
   "lastOpenFiles": [
+    "Boards/GameplayLoop.canvas",
     "Drawings/_RewardSystem.md",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_RewardSystem.svg",
     "Drawings/_PlayerSystems.md",
-    "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
     "Notes/Item.md",
