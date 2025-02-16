@@ -23,7 +23,9 @@
 		{"type":"text","text":"Movement Update\n- Vaulting\n- Climbing","id":"5c5f2bd4a7dbd715","x":-1220,"y":685,"width":250,"height":118,"color":"2"},
 		{"type":"text","text":"Quests Update\n","id":"416fe879e2c1d810","x":509,"y":1037,"width":250,"height":62,"color":"2"},
 		{"type":"text","text":"Stats Update","id":"bef10b36ba246d3c","x":509,"y":1140,"width":250,"height":60,"color":"2"},
-		{"type":"text","text":"Dungeons Update","id":"31e7d9c4b7fc1847","x":509,"y":1300,"width":250,"height":60,"color":"1"}
+		{"type":"text","text":"Dungeons Update","id":"31e7d9c4b7fc1847","x":509,"y":1300,"width":250,"height":60,"color":"1"},
+		{"id":"c3908e564c7fd243","type":"text","text":"UI","x":-41,"y":1478,"width":250,"height":60,"color":"5"},
+		{"id":"ee2ea8f7d223f981","x":-345,"y":1478,"width":250,"height":60,"color":"5","type":"text","text":"World Building"}
 	],
 	"edges":[
 		{"id":"dbc25ae6664dc1ce","fromNode":"aafb112f8b6f1901","fromSide":"bottom","toNode":"fdb2b021b3adad75","toSide":"top"},
@@ -46,6 +48,8 @@
 		{"id":"743275c5d010d74d","fromNode":"791bf24e84e2c8b1","fromSide":"bottom","toNode":"1f23d45bbd83bb36","toSide":"top"},
 		{"id":"2c17ce52f8be453e","fromNode":"791bf24e84e2c8b1","fromSide":"bottom","toNode":"5610fd8dbace0ba3","toSide":"top"},
 		{"id":"96e9873218dfe378","fromNode":"791bf24e84e2c8b1","fromSide":"bottom","toNode":"124a96337d9c3bf3","toSide":"top"},
-		{"id":"b297c23d19735485","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"791bf24e84e2c8b1","toSide":"top"}
+		{"id":"b297c23d19735485","fromNode":"2ed3e5a3656a881b","fromSide":"bottom","toNode":"791bf24e84e2c8b1","toSide":"top"},
+		{"id":"2a27230c799d7f82","fromNode":"d89b681e051e437a","fromSide":"bottom","toNode":"ee2ea8f7d223f981","toSide":"top"},
+		{"id":"03370fcb5793c207","fromNode":"d89b681e051e437a","fromSide":"bottom","toNode":"c3908e564c7fd243","toSide":"top"}
 	]
 }
