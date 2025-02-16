@@ -23,12 +23,17 @@
             "id": "f698ca265fb7c5d7",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "canvas",
               "state": {
-                "file": "Drawings/_RewardSystem.md"
+                "file": "Boards/GameplayLoop.canvas",
+                "viewState": {
+                  "x": -78.92318829488428,
+                  "y": -34.380535904976796,
+                  "zoom": -0.6443423834218305
+                }
               },
-              "icon": "excalidraw-icon",
-              "title": "_RewardSystem"
+              "icon": "lucide-layout-dashboard",
+              "title": "GameplayLoop"
             }
           }
         ],
@@ -95,8 +100,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -192,10 +196,10 @@
   },
   "active": "f698ca265fb7c5d7",
   "lastOpenFiles": [
-    "Drawings/_RewardSystem.svg",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_RewardSystem.md",
     "Drawings/_PlayerSystems.svg",
+    "Drawings/_RewardSystem.svg",
+    "Drawings/_PlayerSystems.md",
     "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
