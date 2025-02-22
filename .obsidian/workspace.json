@@ -11,12 +11,12 @@
             "id": "8c6dd07dffae63bb",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "excalidraw",
               "state": {
-                "file": "Drawings/_PlayerSystems.svg"
+                "file": "Drawings/_RewardSystem.md"
               },
-              "icon": "lucide-image",
-              "title": "_PlayerSystems"
+              "icon": "excalidraw-icon",
+              "title": "_RewardSystem"
             }
           },
           {
@@ -36,8 +36,7 @@
               "title": "MVP"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -195,12 +194,13 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "f698ca265fb7c5d7",
+  "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
+    "Drawings/_RewardSystem.svg",
+    "Drawings/_PlayerSystems.svg",
+    "Boards/MVP.canvas",
     "Boards/GameplayLoop.canvas",
     "Drawings/_RewardSystem.md",
-    "Drawings/_PlayerSystems.svg",
-    "Drawings/_RewardSystem.svg",
     "Drawings/_PlayerSystems.md",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
@@ -233,7 +233,6 @@
     "Drawings/_PersistenceSubsystem.md",
     "Drawings/_PersistenceSubsystem.svg",
     "Drawings/_Networking.md",
-    "Boards/MVP.canvas",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
