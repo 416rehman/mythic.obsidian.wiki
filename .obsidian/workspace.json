@@ -11,12 +11,12 @@
             "id": "8c6dd07dffae63bb",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "image",
               "state": {
-                "file": "Drawings/_RewardSystem.md"
+                "file": "Drawings/_PlayerSystems.svg"
               },
-              "icon": "excalidraw-icon",
-              "title": "_RewardSystem"
+              "icon": "lucide-image",
+              "title": "_PlayerSystems"
             }
           },
           {
@@ -111,8 +111,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
