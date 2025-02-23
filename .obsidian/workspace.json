@@ -20,6 +20,18 @@
             }
           },
           {
+            "id": "70a410eee18b0125",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.8.7"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.8.7"
+            }
+          },
+          {
             "id": "f698ca265fb7c5d7",
             "type": "leaf",
             "state": {
@@ -36,7 +48,8 @@
               "title": "MVP"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -194,7 +207,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "8c6dd07dffae63bb",
+  "active": "a9e4987c24bf905d",
   "lastOpenFiles": [
     "Drawings/_RewardSystem.svg",
     "Drawings/_PlayerSystems.svg",
