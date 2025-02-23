@@ -48,8 +48,7 @@
               "title": "MVP"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -207,7 +206,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "a9e4987c24bf905d",
+  "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
     "Drawings/_RewardSystem.svg",
     "Drawings/_PlayerSystems.svg",
