@@ -13,10 +13,22 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_PlayerSystems.md"
+                "file": "Drawings/_ServiceProviders.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
+              "title": "_ServiceProviders"
+            }
+          },
+          {
+            "id": "774f57ee7a6dacd5",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_Crafting.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_Crafting"
             }
           },
           {
@@ -48,7 +60,8 @@
               "title": "MVP"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -111,8 +124,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -206,8 +218,11 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "8c6dd07dffae63bb",
+  "active": "774f57ee7a6dacd5",
   "lastOpenFiles": [
+    "Drawings/_Crafting.svg",
+    "Drawings/_ServiceProviders.md",
+    "Drawings/_Crafting.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_RewardSystem.md",
@@ -225,7 +240,6 @@
     "Drawings/_InventoryV2.md",
     "Drawings/_Leveling.svg",
     "Drawings/_LootManager.svg",
-    "Drawings/_ServiceProviders.md",
     "Drawings/_World.md",
     "Drawings/_Weather.md",
     "Drawings/_Weather.svg",
@@ -244,7 +258,6 @@
     "Drawings/_Inventory.md",
     "Drawings/_PersistenceSubsystem.md",
     "Drawings/_PersistenceSubsystem.svg",
-    "Drawings/_Networking.md",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"

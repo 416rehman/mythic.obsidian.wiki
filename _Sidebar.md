@@ -31,6 +31,7 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
+ - [[_Crafting]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Proficiencies]]
