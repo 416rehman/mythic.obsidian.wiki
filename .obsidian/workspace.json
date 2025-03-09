@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Crafting.md"
+                "file": "Drawings/_ItemizationCrafting.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Crafting"
+              "title": "_ItemizationCrafting"
             }
           },
           {
@@ -220,9 +220,9 @@
   },
   "active": "774f57ee7a6dacd5",
   "lastOpenFiles": [
+    "Drawings/_Crafting.md",
     "Drawings/_Crafting.svg",
     "Drawings/_ServiceProviders.md",
-    "Drawings/_Crafting.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_RewardSystem.md",
@@ -257,7 +257,6 @@
     "Drawings/_ItemComposition.md",
     "Drawings/_Inventory.md",
     "Drawings/_PersistenceSubsystem.md",
-    "Drawings/_PersistenceSubsystem.svg",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
