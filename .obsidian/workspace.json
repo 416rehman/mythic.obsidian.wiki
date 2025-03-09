@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemizationCrafting.md"
+                "file": "Drawings/_Crafting.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ItemizationCrafting"
+              "title": "_Crafting"
             }
           },
           {
@@ -220,6 +220,15 @@
   },
   "active": "774f57ee7a6dacd5",
   "lastOpenFiles": [
+    "Drawings/_ItemizationShops.md",
+    "Drawings/_ItemizationMining.md",
+    "Drawings/_ItemizationMachines.md",
+    "Drawings/_ItemizationHarvesting.md",
+    "Drawings/_ItemizationGear.md",
+    "Drawings/_ItemizationAlchemy.md",
+    "Drawings/_ItemizationArtifacts.md",
+    "Drawings/_ItemizationCooking.md",
+    "Drawings/_ItemizationCrafting.md",
     "Drawings/_Crafting.md",
     "Drawings/_Crafting.svg",
     "Drawings/_ServiceProviders.md",
@@ -249,14 +258,6 @@
     "Drawings/_Skills.md",
     "Drawings/_ServiceProviders.svg",
     "Notes/Wishlist.md",
-    "Drawings/_LootManager.md",
-    "Drawings/_DamageSystem.md",
-    "Drawings/_Enemies.md",
-    "Drawings/_Gear.md",
-    "Drawings/_GearItem.md",
-    "Drawings/_ItemComposition.md",
-    "Drawings/_Inventory.md",
-    "Drawings/_PersistenceSubsystem.md",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
