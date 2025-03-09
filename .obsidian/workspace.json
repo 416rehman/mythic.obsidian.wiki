@@ -11,11 +11,11 @@
             "id": "8c6dd07dffae63bb",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "excalidraw",
               "state": {
-                "file": "Drawings/_PlayerSystems.svg"
+                "file": "Drawings/_PlayerSystems.md"
               },
-              "icon": "lucide-image",
+              "icon": "excalidraw-icon",
               "title": "_PlayerSystems"
             }
           },
@@ -111,7 +111,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -207,12 +208,12 @@
   },
   "active": "8c6dd07dffae63bb",
   "lastOpenFiles": [
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_PlayerSystems.svg",
     "Drawings/_RewardSystem.md",
     "Drawings/_RewardSystem.svg",
-    "Drawings/_PlayerSystems.svg",
     "Boards/MVP.canvas",
     "Boards/GameplayLoop.canvas",
-    "Drawings/_PlayerSystems.md",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
     "Notes/Item.md",
