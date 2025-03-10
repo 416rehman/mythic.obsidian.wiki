@@ -35,12 +35,12 @@
             "id": "fe7dc45af0452db7",
             "type": "leaf",
             "state": {
-              "type": "release-notes",
+              "type": "excalidraw",
               "state": {
-                "currentVersion": "1.8.9"
+                "file": "Drawings/_ItemizationShops.md"
               },
-              "icon": "lucide-book-up",
-              "title": "Release Notes 1.8.9"
+              "icon": "excalidraw-icon",
+              "title": "_ItemizationShops"
             }
           },
           {
@@ -73,7 +73,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -136,8 +136,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -231,20 +230,23 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "10081cb0c0371ff3",
+  "active": "774f57ee7a6dacd5",
   "lastOpenFiles": [
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationHarvesting.md",
     "Drawings/_ItemizationGear.md",
+    "Drawings/_ItemizationCrafting.md",
+    "Drawings/_ItemizationCrafting.svg",
+    "Drawings/_ItemizationExploration.md",
+    "Drawings/_ItemizationCooking.svg",
+    "Drawings/_Crafting.md",
+    "Drawings/_ServiceProviders.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationCooking.md",
-    "Drawings/_ItemizationCrafting.md",
-    "Drawings/_Crafting.md",
     "Drawings/_Crafting.svg",
-    "Drawings/_ServiceProviders.md",
     "Drawings/_PlayerSystems.md",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_RewardSystem.md",
@@ -267,10 +269,6 @@
     "Drawings/_Weather.svg",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_Talents.md",
-    "Drawings/_Skills.svg",
-    "Drawings/_Skills.md",
-    "Drawings/_ServiceProviders.svg",
-    "Notes/Wishlist.md",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
