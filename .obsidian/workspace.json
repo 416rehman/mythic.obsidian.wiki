@@ -25,10 +25,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_Crafting.md"
+                "file": "Drawings/_DamageSystem.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_Crafting"
+              "title": "_DamageSystem"
             }
           },
           {
@@ -136,8 +136,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -233,6 +232,9 @@
   },
   "active": "774f57ee7a6dacd5",
   "lastOpenFiles": [
+    "Drawings/_RewardSystem.svg",
+    "Drawings/_RewardSystem.md",
+    "Drawings/_ServiceProviders.md",
     "Drawings/_Crafting.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
@@ -243,15 +245,12 @@
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationCooking.svg",
-    "Drawings/_ServiceProviders.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationCooking.md",
     "Drawings/_Crafting.svg",
     "Drawings/_PlayerSystems.md",
     "Drawings/_PlayerSystems.svg",
-    "Drawings/_RewardSystem.md",
-    "Drawings/_RewardSystem.svg",
     "Boards/MVP.canvas",
     "Boards/GameplayLoop.canvas",
     "Notes/Proficiencies.md",
