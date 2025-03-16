@@ -136,7 +136,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -232,6 +233,7 @@
   },
   "active": "774f57ee7a6dacd5",
   "lastOpenFiles": [
+    "Drawings/_Crafting.md",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMachines.md",
@@ -241,7 +243,6 @@
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationCooking.svg",
-    "Drawings/_Crafting.md",
     "Drawings/_ServiceProviders.md",
     "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationArtifacts.md",
