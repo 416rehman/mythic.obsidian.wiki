@@ -136,7 +136,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -232,6 +233,7 @@
   },
   "active": "774f57ee7a6dacd5",
   "lastOpenFiles": [
+    "Drawings/_DamageSystem.md",
     "Drawings/_RewardSystem.svg",
     "Drawings/_RewardSystem.md",
     "Drawings/_ServiceProviders.md",
