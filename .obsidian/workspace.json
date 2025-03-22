@@ -82,7 +82,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -178,8 +179,8 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
-    "Drawings/_ItemActivationFlow.svg",
     "Drawings/_ItemActivationFlow.md",
+    "Drawings/_ItemActivationFlow.svg",
     "Drawings/_DamageSystem.md",
     "Drawings/_RewardSystem.svg",
     "Drawings/_RewardSystem.md",
@@ -215,7 +216,6 @@
     "Drawings/_LootManager.svg",
     "Drawings/_World.md",
     "Drawings/_Weather.md",
-    "Drawings/_Weather.svg",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
