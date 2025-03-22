@@ -32,6 +32,7 @@
  - [[_Leveling]]
  - [[_LootManager]]
  - [[_Networking]]
+ - [[_ItemActivationFlow]]
  - [[_PersistenceSubsystem]]
  - [[_PlayerSystems]]
  - [[_Proficiencies]]
