@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemActivationFlow.md"
+                "file": "Drawings/_AI.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ItemActivationFlow"
+              "title": "_AI"
             }
           }
         ]
@@ -82,8 +82,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -179,6 +178,7 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
+    "Drawings/_AI.svg",
     "Drawings/_ItemActivationFlow.md",
     "Drawings/_ItemActivationFlow.svg",
     "Drawings/_DamageSystem.md",
