@@ -192,6 +192,8 @@
   },
   "active": "6d9043460f4b5175",
   "lastOpenFiles": [
+    "Notes/Regions.md",
+    "Drawings/_AI.md",
     "Drawings/_AI.svg",
     "Drawings/_ItemActivationFlow.md",
     "Drawings/_ItemActivationFlow.svg",
@@ -227,9 +229,7 @@
     "Drawings/_Proficiencies.svg",
     "Drawings/_InventoryV2.md",
     "Drawings/_Leveling.svg",
-    "Drawings/_LootManager.svg",
     "Drawings/_World.md",
-    "Drawings/_Weather.md",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
