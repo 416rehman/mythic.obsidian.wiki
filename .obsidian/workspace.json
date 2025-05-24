@@ -23,12 +23,12 @@
             "id": "6d9043460f4b5175",
             "type": "leaf",
             "state": {
-              "type": "release-notes",
+              "type": "excalidraw",
               "state": {
-                "currentVersion": "1.8.10"
+                "file": "Drawings/_AI.md"
               },
-              "icon": "lucide-book-up",
-              "title": "Release Notes 1.8.10"
+              "icon": "excalidraw-icon",
+              "title": "_AI"
             }
           }
         ],
@@ -95,8 +95,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -187,10 +186,11 @@
       "audio-recorder:Start/stop recording": false,
       "templater-obsidian:Templater": false,
       "obsidian-git:Open Git source control": false,
-      "obsidian-excalidraw-plugin:Create new drawing": false
+      "obsidian-excalidraw-plugin:Create new drawing": false,
+      "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "f55d58a8e4d1ab26",
+  "active": "6d9043460f4b5175",
   "lastOpenFiles": [
     "Drawings/_AI.svg",
     "Drawings/_ItemActivationFlow.md",
