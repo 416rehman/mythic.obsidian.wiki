@@ -18,8 +18,21 @@
               "icon": "excalidraw-icon",
               "title": "_AI"
             }
+          },
+          {
+            "id": "6d9043460f4b5175",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.8.10"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.8.10"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -82,7 +95,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -176,7 +190,7 @@
       "obsidian-excalidraw-plugin:Create new drawing": false
     }
   },
-  "active": "35825ab437fe249f",
+  "active": "f55d58a8e4d1ab26",
   "lastOpenFiles": [
     "Drawings/_AI.svg",
     "Drawings/_ItemActivationFlow.md",
