@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemActivationFlow.md"
+                "file": "Drawings/_ItemComposition.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ItemActivationFlow"
+              "title": "_ItemComposition"
             }
           }
         ]
@@ -179,12 +179,12 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
+    "Drawings/_ItemActivationFlow.md",
     "Drawings/_ItemComposition.md",
     "Drawings/_AI.md",
     "Notes/NPC.md",
     "Notes/Regions.md",
     "Drawings/_AI.svg",
-    "Drawings/_ItemActivationFlow.md",
     "Drawings/_ItemActivationFlow.svg",
     "Drawings/_DamageSystem.md",
     "Drawings/_RewardSystem.svg",
