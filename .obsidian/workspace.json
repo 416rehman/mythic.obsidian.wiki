@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_AI.md"
+                "file": "Drawings/_ItemActivationFlow.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_AI"
+              "title": "_ItemActivationFlow"
             }
           }
         ]
@@ -179,8 +179,9 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
-    "Notes/NPC.md",
+    "Drawings/_ItemComposition.md",
     "Drawings/_AI.md",
+    "Notes/NPC.md",
     "Notes/Regions.md",
     "Drawings/_AI.svg",
     "Drawings/_ItemActivationFlow.md",
@@ -215,7 +216,6 @@
     "Notes/Ability.md",
     "Drawings/_Proficiencies.svg",
     "Drawings/_Proficiencies.svg",
-    "Drawings/_InventoryV2.md",
     "Drawings/_Leveling.svg",
     "Untitled",
     "_obsidian/_attachments",
