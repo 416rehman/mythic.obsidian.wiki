@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemComposition.md"
+                "file": "Drawings/_ItemActivationFlow.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ItemComposition"
+              "title": "_ItemActivationFlow"
             }
           }
         ]
@@ -179,8 +179,8 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
-    "Drawings/_ItemActivationFlow.md",
     "Drawings/_ItemComposition.md",
+    "Drawings/_ItemActivationFlow.md",
     "Drawings/_AI.md",
     "Notes/NPC.md",
     "Notes/Regions.md",
