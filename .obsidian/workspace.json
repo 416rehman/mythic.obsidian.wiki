@@ -82,7 +82,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -178,6 +179,7 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
+    "Drawings/_ItemComposition.md",
     "Notes/Item.md",
     "Notes/Item Composition.md",
     "Notes/Level.md",
@@ -191,7 +193,6 @@
     "Drawings/_Leveling.md",
     "Drawings/_ItemizationMachines.md",
     "Drawings/_ItemizationMachines.svg",
-    "Drawings/_ItemComposition.md",
     "Drawings/_Affixes.md",
     "Drawings/_Affixes.svg",
     "Drawings/_Crafting.md",
