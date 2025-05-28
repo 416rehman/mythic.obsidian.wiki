@@ -15,6 +15,8 @@ Part of a gear item such as swords, helmets, etc. An example would be an axe cal
 ## Containers
 Items that hold other items, once placed, they cannot be picked up back to the inventory (they can be moved). for example the players backpack is a container (if the player dies, they lose their backpack and everything in it), and storage boxes in the world can be containers too. 
 
+**NOTE:** Containers have owners to track who owns the items in the containers.
+
 ## Resources
 Items that are mainly mined by the player such as wood, stone, etc. If the player puts items in a container that they own, they can use/access these resources from anywhere in the game, for example if a player chops down 25 wood, they put it in their backpack, and now they bring it to their house, and transfer all of the wood from their backpack to a storage box in their house, now if the player goes to the town and tries to sell wood to an NPC, they can sell the wood in the storage box that is in their house, without having that wood in their backpack. 
 
