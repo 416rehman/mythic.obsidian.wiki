@@ -28,5 +28,7 @@ Player can equip items to the hotbar in order to use them in-game, such as the p
 ## Schematics
 Schematics can be learned by a player to unlock a new crafting item. For example: In the crafting menu, there might be a Gold Pickaxe that the player cannot craft because it is locked. So if the player gets a "Gold Pickaxe Schematic", they can learn it, once learnt, they can now craft this item in their crafting menu, considering they have all the required resources/items. Schematics can also be called "Recipes" when they teach the player something they can COOK instead of CRAFTING.
 
+**NOTE:** Learned schematics are tracked by adding `Gameplay Tags` to player's ASC, i.e. IronAxeSchematic's `OnUse` adds `Schematic.IronAxe` to player's ASC.
+
 ## GameChanger Quest
 Quests that introduce a brand new gameplay feature to the player such as the Battlecry, Abilities, and Perks systems. The quest for them is usually given by a specific type of NPC.
