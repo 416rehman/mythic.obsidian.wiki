@@ -20,7 +20,7 @@ Items that hold other items, once placed, they cannot be picked up back to the i
 ## Resources
 Items that are mainly mined by the player such as wood, stone, etc. If the player puts items in a container that they own, they can use/access these resources from anywhere in the game, for example if a player chops down 25 wood, they put it in their backpack, and now they bring it to their house, and transfer all of the wood from their backpack to a storage box in their house, now if the player goes to the town and tries to sell wood to an NPC, they can sell the wood in the storage box that is in their house, without having that wood in their backpack. 
 
-**NOTE:** Proposed approach is to 
+**NOTE:** Proposed approach is to aggregate quantities of "resources"
 
 ## Hotbar
 Player can equip items to the hotbar in order to use them in-game, such as the player adding a sword to the hotbar to attack the enemies with, and a potion that they can drink to heal. Part of the inventory, if the player dies, they lose these. 
