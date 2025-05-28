@@ -11,12 +11,15 @@
             "id": "35825ab437fe249f",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_AI.md"
+                "file": "Notes/Glossary.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
               },
-              "icon": "excalidraw-icon",
-              "title": "_AI"
+              "icon": "lucide-file",
+              "title": "Glossary"
             }
           }
         ]
@@ -178,16 +181,18 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
-    "Notes/NPC.md",
+    "Notes/Item Composition.md",
+    "Notes/Proficiencies.md",
+    "Drawings/_Proficiencies.md",
+    "Drawings/_Proficiencies.svg",
+    "Drawings/_PlayerSystems.svg",
     "Drawings/_AI.md",
+    "Notes/NPC.md",
     "Drawings/_ItemComposition.md",
     "Notes/Item.md",
-    "Notes/Item Composition.md",
     "Notes/Level.md",
-    "Notes/Proficiencies.md",
     "Drawings/_Talents.md",
     "Drawings/_PlayerSystems.md",
-    "Drawings/_PlayerSystems.svg",
     "Drawings/_Networking.md",
     "Drawings/_LootManager.md",
     "Drawings/_Leveling.md",
@@ -209,11 +214,8 @@
     "Drawings/_DamageSystem.md",
     "Drawings/_RewardSystem.svg",
     "Drawings/_RewardSystem.md",
-    "Drawings/_ServiceProviders.md",
-    "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_ItemizationCooking.svg",
-    "Drawings/_Crafting.svg",
     "Boards/MVP.canvas",
     "Boards/GameplayLoop.canvas",
     "Untitled",
