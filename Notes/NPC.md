@@ -1,6 +1,11 @@
 #gameplay 
 Any NPC in the game is killable. However, to avoid disrupting the narrative of the game, some NPCs can be marked as important, usually the ones involved in quests, shopkeepers, etc. If a player kills an important NPC, a grave will be generated for them in the town's graveyard. When the time comes for the player to do a quest involving that killed NPC, the player will have to revive that NPC first by doing black-magic at the gravesite.
 
+NPCs are created using an `NPCDefinition` Data Asset, where the designer can specify:
+ - Name: of the [[NPC]]
+ - Visuals: AnimBP, Mesh, Dialogue, etc.
+ - 
+
 ## Game Changer Quests
 Game Changer quests introduce a new gameplay system to the player. We use this to gradually introduce the player to new systems without overwhelming them at the beginning.
 
