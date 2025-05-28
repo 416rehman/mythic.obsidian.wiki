@@ -11,12 +11,15 @@
             "id": "35825ab437fe249f",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_Proficiencies.md"
+                "file": "Notes/Glossary.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
               },
-              "icon": "excalidraw-icon",
-              "title": "_Proficiencies"
+              "icon": "lucide-file",
+              "title": "Glossary"
             }
           }
         ]
@@ -178,11 +181,11 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
-    "Notes/NPC.md",
     "Notes/Proficiencies.md",
+    "Drawings/_Proficiencies.md",
+    "Notes/NPC.md",
     "Notes/Glossary.md",
     "Notes/Item Composition.md",
-    "Drawings/_Proficiencies.md",
     "Drawings/_Proficiencies.svg",
     "Drawings/_PlayerSystems.svg",
     "Drawings/_AI.md",
