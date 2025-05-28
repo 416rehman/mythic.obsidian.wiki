@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_ItemComposition.md"
+                "file": "Drawings/_AI.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_ItemComposition"
+              "title": "_AI"
             }
           }
         ]
@@ -82,8 +82,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -179,11 +178,12 @@
   },
   "active": "35825ab437fe249f",
   "lastOpenFiles": [
+    "Notes/NPC.md",
+    "Drawings/_AI.md",
     "Drawings/_ItemComposition.md",
     "Notes/Item.md",
     "Notes/Item Composition.md",
     "Notes/Level.md",
-    "Notes/NPC.md",
     "Notes/Proficiencies.md",
     "Drawings/_Talents.md",
     "Drawings/_PlayerSystems.md",
@@ -203,7 +203,6 @@
     "Drawings/_Inventory.md",
     "Drawings/_InventoryV2.md",
     "Drawings/_ItemActivationFlow.md",
-    "Drawings/_AI.md",
     "Notes/Regions.md",
     "Drawings/_AI.svg",
     "Drawings/_ItemActivationFlow.svg",
