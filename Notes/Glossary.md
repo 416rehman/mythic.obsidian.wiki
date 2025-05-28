@@ -35,3 +35,6 @@ Quests that introduce a brand new gameplay feature to the player such as the Bat
 
 ## Proficiencies
 There is no leveling in the game for the player, instead there are 12 Proficiencies: Woodcutting, Mining, Construction, Trading, Hunting, Fishing, Farming, Harvesting, Combat, Crafting, Alchemy, and Cooking. Each proficiency has 30 levels, with level-based and milestone-based rewards that unlock new tools, recipes, talents, zones, or systems. Proficiencies are a core part of progression and specialization.
+
+## Contract System
+
