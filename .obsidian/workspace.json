@@ -18,8 +18,21 @@
               "icon": "excalidraw-icon",
               "title": "_AI"
             }
+          },
+          {
+            "id": "b94ef27da03cba5d",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Drawings/_new.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "_new.excalidraw"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -164,6 +177,7 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "obsidian-excalidraw-plugin:New drawing": false,
       "graph:Open graph view": false,
       "canvas:Create new canvas": false,
       "switcher:Open quick switcher": false,
@@ -172,14 +186,14 @@
       "templates:Insert template": true,
       "audio-recorder:Start/stop recording": false,
       "templater-obsidian:Templater": false,
-      "obsidian-git:Open Git source control": false,
-      "obsidian-excalidraw-plugin:New drawing": false
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "b94ef27da03cba5d",
   "lastOpenFiles": [
-    "Notes/NPC.md",
     "Drawings/_AI.md",
+    "Drawings/_new.excalidraw.md",
+    "Notes/NPC.md",
     "Notes/Glossary.md",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
@@ -211,7 +225,6 @@
     "Drawings/_ItemActivationFlow.svg",
     "Drawings/_DamageSystem.md",
     "Drawings/_RewardSystem.svg",
-    "Drawings/_RewardSystem.md",
     "Drawings/_ItemizationCrafting.svg",
     "Drawings/_ItemizationCooking.svg",
     "Boards/MVP.canvas",
