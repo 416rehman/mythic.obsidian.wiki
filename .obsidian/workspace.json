@@ -82,7 +82,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -176,10 +177,10 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "35825ab437fe249f",
+  "active": "2af865024dc22f80",
   "lastOpenFiles": [
-    "Notes/NPC.md",
     "Drawings/_AI.md",
+    "Notes/NPC.md",
     "Notes/Glossary.md",
     "Notes/Proficiencies.md",
     "Drawings/_Proficiencies.md",
