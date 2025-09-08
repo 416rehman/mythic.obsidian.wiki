@@ -35,12 +35,12 @@
             "id": "0435525f0fac5b05",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "excalidraw",
               "state": {
-                "file": "Drawings/_RewardSystem.svg"
+                "file": "Drawings/_Resources.md"
               },
-              "icon": "lucide-image",
-              "title": "_RewardSystem"
+              "icon": "excalidraw-icon",
+              "title": "_Resources"
             }
           }
         ],
@@ -107,8 +107,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -203,23 +202,31 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "0435525f0fac5b05",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
-    "Drawings/_new.excalidraw.svg",
+    "Drawings/_Resources.svg",
+    "Drawings/_PersistenceSubsystem.svg",
+    "Drawings/_PlayerSystems.md",
+    "Drawings/_PlayerSystems.svg",
+    "Drawings/_Proficiencies.svg",
+    "Drawings/_Proficiencies.md",
+    "Drawings/_RewardSystem.svg",
+    "Drawings/_ServiceProviders.md",
+    "Drawings/_Skills.svg",
+    "Drawings/_Talents.md",
+    "Drawings/_WeaponCrafting.md",
+    "Drawings/_DamageSystem.md",
+    "Drawings/_ItemizationMining.svg",
+    "Drawings/_PersistenceSubsystem.md",
     "Drawings/_AI.md",
-    "Drawings/_new.excalidraw.md",
+    "Drawings/_Resources.md",
     "Notes/NPC.md",
     "Notes/Glossary.md",
     "Notes/Proficiencies.md",
-    "Drawings/_Proficiencies.md",
     "Notes/Item Composition.md",
-    "Drawings/_Proficiencies.svg",
-    "Drawings/_PlayerSystems.svg",
     "Drawings/_ItemComposition.md",
     "Notes/Item.md",
     "Notes/Level.md",
-    "Drawings/_Talents.md",
-    "Drawings/_PlayerSystems.md",
     "Drawings/_Networking.md",
     "Drawings/_LootManager.md",
     "Drawings/_Leveling.md",
@@ -232,15 +239,6 @@
     "Drawings/_GearAndGAS.md",
     "Drawings/_GearItem.svg",
     "Drawings/_Interaction.md",
-    "Drawings/_Inventory.md",
-    "Drawings/_InventoryV2.md",
-    "Drawings/_ItemActivationFlow.md",
-    "Notes/Regions.md",
-    "Drawings/_AI.svg",
-    "Drawings/_ItemActivationFlow.svg",
-    "Drawings/_RewardSystem.svg",
-    "Drawings/_ItemizationCrafting.svg",
-    "Drawings/_ItemizationCooking.svg",
     "Boards/MVP.canvas",
     "Boards/GameplayLoop.canvas",
     "Untitled",

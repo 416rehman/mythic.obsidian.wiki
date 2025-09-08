@@ -4,7 +4,7 @@ tags:
   - excalidraw
 ---
 
-![[_new.excalidraw.svg]]
+![[_Resources.svg]]
 
 # Excalidraw Data
 
