@@ -35,12 +35,12 @@
             "id": "0435525f0fac5b05",
             "type": "leaf",
             "state": {
-              "type": "release-notes",
+              "type": "image",
               "state": {
-                "currentVersion": "1.9.12"
+                "file": "Drawings/_RewardSystem.svg"
               },
-              "icon": "lucide-book-up",
-              "title": "Release Notes 1.9.12"
+              "icon": "lucide-image",
+              "title": "_RewardSystem"
             }
           }
         ],
@@ -202,7 +202,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "0435525f0fac5b05",
   "lastOpenFiles": [
     "Drawings/_new.excalidraw.svg",
     "Drawings/_AI.md",
