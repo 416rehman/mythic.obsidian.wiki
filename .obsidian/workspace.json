@@ -107,7 +107,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -202,8 +203,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "0435525f0fac5b05",
   "lastOpenFiles": [
+    "Drawings/_Resources.md",
     "Drawings/_Resources.svg",
     "Drawings/_PersistenceSubsystem.svg",
     "Drawings/_PlayerSystems.md",
@@ -219,7 +221,6 @@
     "Drawings/_ItemizationMining.svg",
     "Drawings/_PersistenceSubsystem.md",
     "Drawings/_AI.md",
-    "Drawings/_Resources.md",
     "Notes/NPC.md",
     "Notes/Glossary.md",
     "Notes/Proficiencies.md",
