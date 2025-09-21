@@ -4,47 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "df1590faa5de19a1",
+        "id": "fbe3bdf6d65174e7",
         "type": "tabs",
         "children": [
           {
-            "id": "35825ab437fe249f",
+            "id": "0bc6f43fb2e2e239",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_AI.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_AI"
-            }
-          },
-          {
-            "id": "b94ef27da03cba5d",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_new.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_new.excalidraw"
-            }
-          },
-          {
-            "id": "0435525f0fac5b05",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_Resources.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_Resources"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -203,7 +176,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "0435525f0fac5b05",
+  "active": "0bc6f43fb2e2e239",
   "lastOpenFiles": [
     "Drawings/_Resources.md",
     "Drawings/_Resources.svg",
