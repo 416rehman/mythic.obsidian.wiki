@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "fbe3bdf6d65174e7",
+        "id": "da496d39fc24ddca",
         "type": "tabs",
         "children": [
           {
-            "id": "0bc6f43fb2e2e239",
+            "id": "44b3190b01a8aa31",
             "type": "leaf",
             "state": {
               "type": "empty",
@@ -80,8 +80,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -176,8 +175,14 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "0bc6f43fb2e2e239",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
+    "Notes/Untitled 5.base",
+    "Notes/Untitled 4.base",
+    "Notes/Untitled 3.base",
+    "Notes/Untitled 2.base",
+    "Notes/Untitled 1.base",
+    "Notes/Untitled.base",
     "Drawings/_Resources.md",
     "Drawings/_Resources.svg",
     "Drawings/_PersistenceSubsystem.svg",
