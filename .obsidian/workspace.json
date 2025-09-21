@@ -11,17 +11,12 @@
             "id": "44b3190b01a8aa31",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "excalidraw",
               "state": {
-                "file": "Boards/MVP.canvas",
-                "viewState": {
-                  "x": 90.70127683898733,
-                  "y": 957.8266255545791,
-                  "zoom": -0.47687324681393733
-                }
+                "file": "Drawings/_AI.md"
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "MVP"
+              "icon": "excalidraw-icon",
+              "title": "_AI"
             }
           }
         ]
@@ -184,8 +179,12 @@
   },
   "active": "44b3190b01a8aa31",
   "lastOpenFiles": [
-    "Boards/GameplayLoop.canvas",
+    "Notes/NPC.md",
+    "Drawings/_AI.md",
+    "Drawings/_ServiceProviders.md",
     "Boards/MVP.canvas",
+    "Boards/GameplayLoop.canvas",
+    "Boards/_Kanboard.md",
     "Notes/Untitled.base",
     "Notes/Untitled 1.base",
     "Notes/Untitled 5.base",
@@ -200,15 +199,12 @@
     "Drawings/_Proficiencies.svg",
     "Drawings/_Proficiencies.md",
     "Drawings/_RewardSystem.svg",
-    "Drawings/_ServiceProviders.md",
     "Drawings/_Skills.svg",
     "Drawings/_Talents.md",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_DamageSystem.md",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_PersistenceSubsystem.md",
-    "Drawings/_AI.md",
-    "Notes/NPC.md",
     "Notes/Glossary.md",
     "Notes/Proficiencies.md",
     "Notes/Item Composition.md",
@@ -226,7 +222,6 @@
     "Drawings/_Combat.md",
     "Drawings/_GearAndGAS.md",
     "Drawings/_GearItem.svg",
-    "Drawings/_Interaction.md",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
