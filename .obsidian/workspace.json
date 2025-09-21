@@ -11,10 +11,17 @@
             "id": "44b3190b01a8aa31",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "type": "canvas",
+              "state": {
+                "file": "Boards/MVP.canvas",
+                "viewState": {
+                  "x": 90.70127683898733,
+                  "y": 957.8266255545791,
+                  "zoom": -0.47687324681393733
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "MVP"
             }
           }
         ]
@@ -175,14 +182,16 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "44b3190b01a8aa31",
   "lastOpenFiles": [
+    "Boards/GameplayLoop.canvas",
+    "Boards/MVP.canvas",
+    "Notes/Untitled.base",
     "Notes/Untitled 1.base",
     "Notes/Untitled 5.base",
     "Notes/Untitled 4.base",
     "Notes/Untitled 3.base",
     "Notes/Untitled 2.base",
-    "Notes/Untitled.base",
     "Drawings/_Resources.md",
     "Drawings/_Resources.svg",
     "Drawings/_PersistenceSubsystem.svg",
@@ -218,8 +227,6 @@
     "Drawings/_GearAndGAS.md",
     "Drawings/_GearItem.svg",
     "Drawings/_Interaction.md",
-    "Boards/MVP.canvas",
-    "Boards/GameplayLoop.canvas",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
