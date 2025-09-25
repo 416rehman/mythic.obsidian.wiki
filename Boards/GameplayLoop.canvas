@@ -1,6 +1,6 @@
 {
 	"nodes":[
-		{"id":"be2f181c5aee601a","type":"group","x":520,"y":-60,"width":280,"height":180,"label":"Untitled group"},
+		{"id":"be2f181c5aee601a","type":"group","x":520,"y":-60,"width":300,"height":180,"label":"Untitled group"},
 		{"id":"9c40fe065c8aa066","type":"group","x":-2360,"y":-433,"width":290,"height":160,"label":"Untitled group"},
 		{"id":"965825ec4c094d27","type":"text","text":"Hunting, Fishing","x":-1855,"y":-258,"width":250,"height":60,"color":"5"},
 		{"id":"2460d67d037052d3","type":"text","text":"Winter","x":-1483,"y":-258,"width":250,"height":60,"color":"5"},
