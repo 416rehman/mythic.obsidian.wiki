@@ -4,19 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "da496d39fc24ddca",
+        "id": "bd6bb1a43d3dd588",
         "type": "tabs",
         "children": [
           {
-            "id": "44b3190b01a8aa31",
+            "id": "ba0dc8e6f9477930",
             "type": "leaf",
             "state": {
-              "type": "kanban",
+              "type": "canvas",
               "state": {
-                "file": "Boards/_Kanboard.md"
+                "file": "Boards/GameplayLoop.canvas",
+                "viewState": {
+                  "x": -933.2633257591872,
+                  "y": 145.08195870218918,
+                  "zoom": -0.31100905008849716
+                }
               },
-              "icon": "lucide-trello",
-              "title": "_Kanboard"
+              "icon": "lucide-layout-dashboard",
+              "title": "GameplayLoop"
             }
           }
         ]
@@ -177,9 +182,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "44b3190b01a8aa31",
+  "active": "ba0dc8e6f9477930",
   "lastOpenFiles": [
+    "Boards/MVP.canvas",
     "Boards/GameplayLoop.canvas",
+    "Boards/_Kanboard.md",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHarvesting.svg",
@@ -204,8 +211,6 @@
     "Drawings/_AI.md",
     "Notes/NPC.md",
     "Drawings/_ServiceProviders.md",
-    "Boards/MVP.canvas",
-    "Boards/_Kanboard.md",
     "Notes/Untitled.base",
     "Notes/Untitled 1.base",
     "Notes/Untitled 5.base",
