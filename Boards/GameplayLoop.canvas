@@ -14,13 +14,13 @@
 		{"id":"6a28d49366ec19d8","type":"text","text":"Exploration","x":-692,"y":23,"width":270,"height":50,"color":"#ffffff"},
 		{"id":"37d911e3fbba7a74","type":"text","text":"Combat","x":-267,"y":369,"width":250,"height":60,"color":"#ffffff"},
 		{"id":"d87d90d53eb48048","type":"text","text":"Merchants - Trading","x":-692,"y":-667,"width":250,"height":60},
-		{"id":"17a811e431540703","type":"text","text":"Base Building\nFeatures:\n - Crafting\n - Alchemy\n - Cooking\n - Time Skip","x":157,"y":-80,"width":250,"height":220,"color":"#ffffff"},
 		{"id":"f724736664b36c7b","type":"text","text":"Cave / Dungeons\nCombat focused, Abilities, Weapons, like Diablo.","x":-1120,"y":346,"width":279,"height":106,"color":"1"},
 		{"id":"b177c2f8e59ef33c","type":"text","text":"Proficiencies","x":250,"y":-522,"width":250,"height":60},
 		{"id":"03d739172b6f2ce6","type":"text","text":"Exploration (Mining, harvesting, woodcutting, hunting, fishing, farming, etc) increases player proficiency.\n\nProficiency gives rewards such as attribute increases/decreases and Crafting unlocks.\n\nCrafting allows the player to build better and higher quality items for use or selling.","x":-403,"y":-1240,"width":560,"height":240,"color":"3"},
 		{"id":"f504fc4203dc8975","type":"text","text":"Mining","x":540,"y":38,"width":250,"height":60},
 		{"id":"f87439001a16a249","type":"text","text":"Wood Cutting","x":540,"y":-40,"width":250,"height":60},
-		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":920,"y":0,"width":250,"height":60}
+		{"id":"aec3e6440014916b","type":"text","text":"Construction","x":920,"y":0,"width":250,"height":60},
+		{"id":"17a811e431540703","type":"text","text":"Base Building\nFeatures:\n - Crafting\n - Alchemy\n - Cooking\n - Time Skip","x":180,"y":-80,"width":250,"height":220,"color":"#ffffff"}
 	],
 	"edges":[
 		{"id":"f470d724fb30df41","fromNode":"72dca620de28a1b5","fromSide":"right","toNode":"17a811e431540703","toSide":"top","color":"#ffffff"},
