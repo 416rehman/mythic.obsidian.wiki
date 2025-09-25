@@ -11,12 +11,12 @@
             "id": "44b3190b01a8aa31",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "kanban",
               "state": {
-                "file": "Drawings/_ItemizationMining.md"
+                "file": "Boards/_Kanboard.md"
               },
-              "icon": "excalidraw-icon",
-              "title": "_ItemizationMining"
+              "icon": "lucide-trello",
+              "title": "_Kanboard"
             }
           }
         ]
@@ -82,8 +82,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -180,6 +179,7 @@
   },
   "active": "44b3190b01a8aa31",
   "lastOpenFiles": [
+    "Boards/GameplayLoop.canvas",
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHarvesting.svg",
@@ -205,7 +205,6 @@
     "Notes/NPC.md",
     "Drawings/_ServiceProviders.md",
     "Boards/MVP.canvas",
-    "Boards/GameplayLoop.canvas",
     "Boards/_Kanboard.md",
     "Notes/Untitled.base",
     "Notes/Untitled 1.base",
