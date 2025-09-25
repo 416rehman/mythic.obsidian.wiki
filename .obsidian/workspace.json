@@ -13,10 +13,10 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Drawings/_AI.md"
+                "file": "Drawings/_ItemizationMining.md"
               },
               "icon": "excalidraw-icon",
-              "title": "_AI"
+              "title": "_ItemizationMining"
             }
           }
         ]
@@ -82,7 +82,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -179,8 +180,29 @@
   },
   "active": "44b3190b01a8aa31",
   "lastOpenFiles": [
-    "Notes/NPC.md",
+    "Drawings/_ItemizationMining.md",
+    "Drawings/_ItemizationMining.svg",
+    "Drawings/_ItemizationHarvesting.svg",
+    "Drawings/_ItemizationAlchemy.md",
+    "Drawings/_ItemizationHunting.md",
+    "Drawings/_ItemizationFishing.svg",
+    "Drawings/_ItemizationGear.svg",
+    "Drawings/_ItemizationShops.md",
+    "Drawings/_ItemizationMachines.md",
+    "Drawings/_ItemizationHarvesting.md",
+    "Drawings/_PlayerSystems.svg",
+    "Drawings/_ItemizationGear.md",
+    "Drawings/_ItemizationFishing.md",
+    "Drawings/_ItemizationExploration.md",
+    "Drawings/_ItemizationCrafting.md",
+    "Drawings/_ItemizationCooking.svg",
+    "Drawings/_ItemizationCooking.md",
+    "Drawings/_ItemizationArtifacts.md",
+    "Drawings/_ItemizationArtifacts.svg",
+    "Drawings/_InventoryV2.md",
+    "Drawings/_Inventory.svg",
     "Drawings/_AI.md",
+    "Notes/NPC.md",
     "Drawings/_ServiceProviders.md",
     "Boards/MVP.canvas",
     "Boards/GameplayLoop.canvas",
@@ -195,33 +217,12 @@
     "Drawings/_Resources.svg",
     "Drawings/_PersistenceSubsystem.svg",
     "Drawings/_PlayerSystems.md",
-    "Drawings/_PlayerSystems.svg",
-    "Drawings/_Proficiencies.svg",
     "Drawings/_Proficiencies.md",
-    "Drawings/_RewardSystem.svg",
-    "Drawings/_Skills.svg",
     "Drawings/_Talents.md",
     "Drawings/_WeaponCrafting.md",
     "Drawings/_DamageSystem.md",
-    "Drawings/_ItemizationMining.svg",
     "Drawings/_PersistenceSubsystem.md",
     "Notes/Glossary.md",
-    "Notes/Proficiencies.md",
-    "Notes/Item Composition.md",
-    "Drawings/_ItemComposition.md",
-    "Notes/Item.md",
-    "Notes/Level.md",
-    "Drawings/_Networking.md",
-    "Drawings/_LootManager.md",
-    "Drawings/_Leveling.md",
-    "Drawings/_ItemizationMachines.md",
-    "Drawings/_ItemizationMachines.svg",
-    "Drawings/_Affixes.md",
-    "Drawings/_Affixes.svg",
-    "Drawings/_Crafting.md",
-    "Drawings/_Combat.md",
-    "Drawings/_GearAndGAS.md",
-    "Drawings/_GearItem.svg",
     "Untitled",
     "_obsidian/_attachments",
     "Notes/Technical"
