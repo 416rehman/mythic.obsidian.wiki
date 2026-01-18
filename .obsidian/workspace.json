@@ -26,12 +26,15 @@
             "id": "0ec05d8d65e88d77",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "markdown",
               "state": {
-                "file": "Drawings/_DamageSystem.md"
+                "file": "Notes/Ability.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
               },
-              "icon": "excalidraw-icon",
-              "title": "_DamageSystem"
+              "icon": "lucide-file",
+              "title": "Ability"
             }
           }
         ],
@@ -98,8 +101,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
