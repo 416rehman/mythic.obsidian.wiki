@@ -26,12 +26,12 @@
             "id": "0ec05d8d65e88d77",
             "type": "leaf",
             "state": {
-              "type": "release-notes",
+              "type": "excalidraw",
               "state": {
-                "currentVersion": "1.10.6"
+                "file": "Drawings/_DamageSystem.md"
               },
-              "icon": "lucide-book-up",
-              "title": "Release Notes 1.10.6"
+              "icon": "excalidraw-icon",
+              "title": "_DamageSystem"
             }
           }
         ],
@@ -98,7 +98,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -193,8 +194,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5fcdbb56e3414699",
+  "active": "0ec05d8d65e88d77",
   "lastOpenFiles": [
+    "Drawings/_DamageSystem.md",
+    "Drawings/_Combat.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Boards/_Kanboard.md",
@@ -235,7 +238,6 @@
     "Drawings/_Proficiencies.md",
     "Drawings/_Talents.md",
     "Drawings/_WeaponCrafting.md",
-    "Drawings/_DamageSystem.md",
     "Drawings/_PersistenceSubsystem.md",
     "Notes/Glossary.md",
     "Untitled",
