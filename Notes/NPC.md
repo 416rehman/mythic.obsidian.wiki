@@ -1,101 +1,239 @@
-#gameplay 
-Any NPC in the game is killable. However, to avoid disrupting the narrative of the game, some NPCs can be marked as important, usually the ones involved in quests, shopkeepers, etc. If a player kills an important NPC, a grave will be generated for them in the town's graveyard. When the time comes for the player to do a quest involving that killed NPC, the player will have to revive that NPC first by doing black-magic at the gravesite.
+#gameplay
 
-NPCs are created using an `NPCDefinition` Data Asset, where the designer can specify:
- - Name: of the [[NPC]]
- - Visuals: AnimBP, Mesh, Dialogue, etc.
- - 
+# NPC
 
-## Game Changer Quests
-Game Changer quests introduce a new gameplay system to the player. We use this to gradually introduce the player to new systems without overwhelming them at the beginning.
+The goal is a town that stays alive whether or not you are looking at it, at GTA/Watch Dogs
+crowd scale, with Witcher-grade individuals when it matters. You cannot afford a brain per
+body. So the system spends detail where the player is and almost nothing everywhere else.
 
-#### Game Changer NPCs
-To unlock new game changing features, a quest is given by a game changer NPC. They can either be Wizards (Battlecry), Warriors (Abilities), and Archaelogists(Perks).
-
-#### Warriors - [[Ability]] 
-These NPCs give quests related to the **Abilities** feature, where the player can learn new abilities to use in combat. The player unlocks the Abilities feature by completing a quest given by a warrior. Upon completion, the player is rewarded with a beginner ability scroll to use. Subsequent abilities can be unlocked by leveling up or by completing more quests given by other warriors.
-
-#### Archaeologists - [[Rune]] 
-These NPCs give quests related to the **Runes** feature, where the player can learn new perks to enhance their gameplay. The player unlocks the Perks feature by completing a quest given by an archaeologist. Upon completion, the player is rewarded with a beginner perk to use. Subsequent perks can be unlocked by leveling up or by completing more quests given by other archaeologists.
-
-#### Wizards - [[Battlecry]] 
-These NPCs give quests related to the **Battlecry** feature, where the player can learn new spell words to use for their battle cry. The player unlocks the Battlecry feature by completing a quest given by a wizard. Upon completion, the player is rewarded with a beginner set of spell words to use for their battle cry. Subsequent spell words can be unlocked by leveling up or by completing more quests given by other wizards.
-
-### Summary
-In summary, the game changer quests are given by NPCs known as Wizards, Warriors, and Archaeologists. These quests are major quests that change the gameplay by providing new features to the player, such as the Battlecry, Abilities and Perks systems respectively. The player unlocks these features by completing a quest given by the corresponding NPC. Upon completion, the player is rewarded with a beginner item to use and they can unlock subsequent items by leveling up or by completing more quests from the same type of NPC.
-
-All NPCs can be killed. Important NPCs get a grave on death, and can be revived by the player.
-
-
+This note says what exists and what is still design. See [[Enemies]] for combat-side enemy
+design, and the `_AI` / `_Enemies` drawings for the original sketches.
 
 ---
 
-## NPC Identity: Kind / Tier / Bestiary — IMPLEMENTED (2026-08-16)
+## 1. The four tiers
 
-Every NPC publishes its identity onto its own ASC as **loose gameplay tags** at combat init
-(`AMythicNPCCharacter::PublishIdentityTags`). Loose tags are server-local, so this costs **zero replication
-bandwidth** — every consumer reads them server-side on death. They are stripped on pool return and re-published on
-the next spawn, so pooled reuse never leaks identity between lives.
+This is the whole performance answer. Every NPC sits at one of four tiers and moves between
+them at runtime.
 
-Three designer-facing fields on the NPC Blueprint drive it:
-
-| Field | Category | Default | Effect |
+| Tier | Name | What it is | Cost |
 |---|---|---|---|
-| `CreatureKind` | `AI.Kind.*` | `AI.Kind.Humanoid` | `Creature` ⇒ corpse is **skinnable**, feeds pelt quality + hunt pressure. `Humanoid` ⇒ not skinnable. |
-| `EnemyTier` | `AI.Tier.*` | `AI.Tier.Normal` | Normal / Superior / Elite / Champion / Boss. Scales health, damage and kill-XP; keys **loot** drop count, rarity and boss floors; drives corpse decay rate and boss CC-immunity config. |
-| `CodexBestiaryKey` | `Codex.Bestiary.*` | *(empty)* | **Optional override.** When empty the kill hook derives the key from `NPC.Type.X` → `Codex.Bestiary.Humanoid.X`, falling back to the coarse `AI.Kind.*` generic. Only set it to pin a specific species entry. |
+| 0 | **Ambient** | Crowd. No personality, no pressure, no brain. | Almost nothing |
+| 1 | **Reactive** | Has personality and pressure. Reacts to nearby events. | Small |
+| 2 | **Cognitive** | A real actor with a brain. Forms beliefs, picks goals. | Real |
+| 3 | **Persistent** | Cognitive plus memory and a saved record. Dies for good. | Real |
 
-**This single stamp activates five systems** that were previously built but dormant: skinning, the bestiary/codex,
-enemy-tier loot scaling, corpse tier-decay, and pelt-quality / hunt-pressure / apex-hunt kill credit.
+Tier 0 and 1 are MASS entities — data in arrays. No actor, no mesh, no tick. Tier 2 and 3
+are spawned pawns.
 
-### Difficulty scaling
-Enemy stats are multiplied once per life at combat init by a single infinite multiplicative GE combining:
-- **party size** (each extra co-op member adds a health/damage fraction),
-- **world tier**, and
-- **enemy tier**.
+**Promotion is automatic.** Each entity carries a significance score built from proximity to
+players, how many events it is caught up in, and how emotionally loaded it is. Cross the
+threshold and it hydrates or spawns a body. Drop below and it collapses back down.
 
-Solo at world tier 0 against a Normal enemy is exactly ×1 — the baseline is untouched. The GE grants a cleanup tag
-so it is stripped on pool return and can never accumulate across reuse.
+Two rules keep it honest:
 
-### Bestiary credit
-Codex intel is **killer-only** by design — unlike XP and objective credit, which are shared across the party by
-proximity. Studying a creature is earned by the player who lands the killing blow.
+- **Hard cap of 30 cognitive actors at once.** The promoter refuses to exceed it, so the cost
+  of thinking NPCs is bounded no matter what happens in the world.
+- **Proximity forces a body.** A quiet villager next to you scores low on drama and would never
+  promote on story alone, so being near a player forces embodiment on its own. Without this the
+  streets were empty.
+
+Promotions, rescores, pressure evaluations, witness checks and rumour spread each have a
+per-frame cap. Nothing does all its work in one frame.
+
+**Why this matters for design.** Detail is a resource the world spends on the player. An NPC you
+have never met is a few bytes. Rob him and he becomes a person with opinions.
 
 ---
 
-## Elite Affixes — IMPLEMENTED (2026-08-16)
+## 2. What an NPC is made of
 
-Above Normal tier, enemies roll **elite affixes** — modifiers that change how a fight is *fought*, not just how big
-the numbers are (Molten, Shielded, Frozen, Vortex, …).
+At Tier 0–1 an NPC is a handful of data fragments, not an object:
 
-### Budget
-Affixes are bought from a budget, so a monster is a package rather than a pile:
+- **Identity** — name generated from a seed hash, so no strings are stored for a crowd.
+- **Schedule** — current phase, home cell, work cell.
+- **Significance** — the tier score.
+- **Personality** — how they vent pressure.
+- **Psychodynamic** — accumulated pressure, current fight target, a despair flag.
+- **Social** — who they know.
+- **Creature** — species data, animals only.
 
-| Tier | Base budget |
+The name is only rebuilt from the seed when someone gets promoted. Nobody in the crowd has a
+name in memory until they matter.
+
+At Tier 2–3 they get an actor, a brain, and everything below.
+
+---
+
+## 3. Pressure — how a mood becomes a decision
+
+An NPC has no single "mood" slider. It accumulates **pressure** on six channels:
+
+**Threat · Injustice · Grief · Shame · Desire · Wrath**
+
+Pressure comes from things that actually happen near them, and it has to come out.
+Personality decides *how*, by weighting eight **vent channels**:
+
+**Fight · Flee · Enforce · Report · Exploit · Tend · Rally · Submit**
+
+Two NPCs watch the same murder and take the same Injustice pressure. One runs for a guard.
+One rallies a mob. One quietly loots the shop while everyone is distracted. That difference is
+a few floats, not a script.
+
+If pressure builds and never vents, the NPC **despairs**: drops its goals, becomes easy to
+recruit, and feeds faction collapse. A visible failure state, on purpose.
+
+This replaces the drawing's "Likeness 0–1, at 0 switch to combat". Same idea, more shape: six
+sources and eight outlets instead of one number.
+
+---
+
+## 4. The brain (Tier 2–3)
+
+Cognitive NPCs run a **belief–desire–intention** loop about once a second, staggered across
+actors and run off the game thread.
+
+**Beliefs — what they think is true.** Each has a confidence that decays over time and a hop
+count for how far it travelled. A belief is not a fact:
+
+- NPCs read the world's event history **with personality bias**, so two witnesses form
+  different beliefs about the same event.
+- Confidence drops per hop, so rumour degrades as it spreads.
+- **Beliefs can be wrong.** Deliberately. A world where everyone instantly knows the truth has
+  no politics in it.
+- Capped at 16 each. The weakest gets evicted.
+
+**Desires — what they want.** Every think tick scores all of these and takes the best:
+
+Survive · Defend · Avenge · Patrol · Trade · Socialize · JoinPlayer · Flee · Rest · Exploit ·
+Rally · Report · FollowSchedule
+
+Routine desires are capped below crisis desires, so an NPC always drops its schedule when
+something real happens, then goes back to it.
+
+Two things worth calling out:
+
+- **JoinPlayer is a desire, not a menu.** Companions come out of relationship and moral
+  alignment. There is no recruit prompt.
+- **Spies work structurally.** A brain can hold a true faction different from its public one.
+  Nothing else in the system needs to know.
+
+---
+
+## 5. Relationships
+
+From the `_AI` drawing, and mostly built:
+
+- **Affiliation** — how factions feel about each other, 0–1. Per-NPC overrides on the definition.
+- **Friend or foe** — a second 0–1 map. 1 means no reaction to meeting that faction, 0 means
+  always fight or flee, 0.2 means an 80% chance to react.
+- **Traits** — long-term personality, as tags.
+- **Family** — NPCs belong to a family definition.
+
+The drawing's warning still holds: **add a faction and every NPC needs an entry for it.**
+Missing entries should default to hostile and flee, so an unconfigured faction is treated with
+suspicion rather than silently befriended.
+
+**Still to build:** one per-player standing number. The drawing wants "player annoys NPC →
+standing drops, scaled by Friendliness → at zero, fight or flight, biased by Aggression". The
+parts exist scattered — social verbs with Warm/Cold/Angered/CallGuards reactions, acquaintance
+warmth from trading and talking, faction reputation, crime notoriety — but no single named
+value ties them together. That is the next job here.
+
+---
+
+## 6. Routines and activities
+
+Schedules are a data fragment with a phase, a home cell and a work cell. Cheap enough to run
+for a whole town.
+
+Activities are data. Each declares which roles can run it, what time of day, which schedule
+phase, what target it needs, and a weight.
+
+The drawing's split is right and should stay:
+
+- **Meaningless activities** — play an animation, change nothing. Reading, leaning, idle talk.
+  Cheap, and most of a crowd should be doing these.
+- **Meaningful activities** — actually change the NPC or the world. Cooking eats ingredients and
+  makes food. Fishing depletes a spot. Sleeping restores.
+
+Meaningful ones need real props, so they are gated on place: fish near water, cook at a stove,
+sleep in a bed. That gating is what makes a town read as a town instead of a set of loops.
+
+---
+
+## 7. Creatures
+
+Animals use the same tiers with a different fragment. Species data drives pack behaviour,
+territorial defence and herd flee-contagion.
+
+The food chain from the drawing is the design: carnivores eat omnivores and herbivores,
+herbivores graze, predators prefer other species. Related systems already run — corpses draw
+scavengers, over-hunting raises regional pressure, spoor lets you track a wounded animal.
+
+Species are tagged `Animal.Carnivore.Wolf`, `Animal.Herbivore.Sheep` and so on, and those tags
+feed the same affiliation and friend-or-foe maps as people. "Wolves hunt sheep" is the same
+rule as "bandits raid villagers", not a special case.
+
+---
+
+## 8. Enemies
+
+Full detail in [[Enemies]]. What is live:
+
+- **Five tiers** — Normal, Superior, Elite, Champion, Boss — set per Blueprint.
+- **Scaling is multiplicative**: party size × world tier × enemy tier, applied once per life.
+  Solo, world tier 0, Normal enemy is exactly ×1.
+- **Elite affixes** above Normal, bought from a budget that widens with regional danger. The
+  same Champion is nastier on the frontier than beside a capital.
+- **Kind and bestiary tags** decide whether a corpse can be skinned and which codex entry fills in.
+
+Nothing scales to player progression. See [[Regions]] for why.
+
+---
+
+## 9. Death
+
+- **Anyone can be killed.**
+- **Tier 0–1 deaths are not tracked.** Population drops, the spawner refills. These are crowd;
+  remembering them would cost memory for nothing.
+- **Tier 2–3 deaths are permanent.** No respawn. Saved so a reload cannot undo it. Their social
+  links are cut, which pushes Grief onto everyone connected, which can become Wrath, which can
+  become someone hunting you.
+
+**Important NPCs** — quest givers, shopkeepers — get a grave instead of vanishing. If a quest
+later needs them you have to raise them yourself with black magic at the gravesite. Killing
+someone important is allowed and costs you something. That is the point.
+
+---
+
+## 10. Game changer quests
+
+Some quests hand the player a whole system instead of a reward, so a new player is not shown
+everything at once.
+
+| Who | Unlocks |
 |---|---|
-| Normal / Superior | **0** — trash is never affixed |
-| Elite | 2 |
-| Champion | 4 |
-| Boss | 6 |
+| Warriors | [[Ability]] — Q/E actives |
+| Wizards | [[Battlecry]] — witchcraft and incantations |
+| Archaeologists | [[Rune]] |
 
-**Region danger adds +1 per tier step** (Safe → Extreme). The same Champion is meaningfully scarier out on the
-frontier than one standing beside a capital — the world's danger map and its monsters are the same system.
+Each gives a beginner version. More come from levelling or from other NPCs of the same type.
 
-### Selection rules
-- Only affixes meeting **both** a `MinTierInt` and a `MinDanger` gate are eligible.
-- Picks are shuffled with a seeded stream, then taken greedily while they fit the budget.
-- **Incompatible pairs are never co-selected** (symmetric — either direction blocks the pair), and no affix repeats.
-- The summed cost never exceeds the budget.
+*Corrected: the old note said archaeologists unlock Perks. They unlock Runes. [[Perk]] slots
+come from player level, not from a quest.*
 
-The roll is **deterministic per spawn** (seeded from identity + spawn location + tier + danger), so a nasty roll is
-reproducible and debuggable — but it still varies across reuses of a pooled enemy, so you don't fight the same
-Molten wolf all session.
+---
 
-### Content
-An authored `UMonsterAffixPool` can override the set, but the **code-default pool works with zero content** — elites
-are live out of the box.
+## 11. What is missing
 
-> **Implementation note:** granted affixes are stripped by handle on pool return. Cancelling abilities is not enough —
-> the granted *specs* must be cleared, or a recycled enemy accumulates affixes every reuse.
+- **One per-player standing number**, with the Friendliness and Aggression inputs from the drawing.
+- **Meaningful activities are thin.** The framework and gating exist; the library of actual
+  activities is small, and that library is most of what sells a living town.
+- **Crowd density.** The tier system supports far more ambient bodies than are currently placed.
+- **Barks** tied to social verbs and vent channels, so venting is audible.
 
-See also: [[Affixes]] (item affixes are a separate system), [[Regions]] for danger tiers.
+## Related
+
+[[Enemies]] · [[Regions]] · [[Level]] · [[Ability]] · [[Battlecry]] · [[Rune]] · [[Perk]] ·
+[[Crime and Reputation]] · [[Governments]]
