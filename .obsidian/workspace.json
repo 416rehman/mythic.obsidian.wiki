@@ -83,12 +83,15 @@
             "id": "5188c644b6c24194",
             "type": "leaf",
             "state": {
-              "type": "release-notes",
+              "type": "markdown",
               "state": {
-                "currentVersion": "1.13.7"
+                "file": "Notes/Crime and Reputation.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": false
               },
-              "icon": "lucide-book-up",
-              "title": "Release Notes 1.13.7"
+              "icon": "lucide-file",
+              "title": "Crime and Reputation"
             }
           }
         ],
@@ -157,8 +160,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -253,7 +255,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "7826f8bea121c93e",
+  "active": "5188c644b6c24194",
   "lastOpenFiles": [
     "Drawings/_ItemizationExploration.md",
     "Notes/Regions.md",
