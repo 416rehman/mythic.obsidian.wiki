@@ -1,4 +1,4 @@
-﻿#gameplay
+#gameplay
 
 # Talent
 
