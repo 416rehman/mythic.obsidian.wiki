@@ -164,3 +164,28 @@ ability, not an effect, and more importantly a flat stat bonus is what affixes a
 designs are better as guaranteed core affixes on the weapon.
 
 ## Related
+
+---
+
+## Talents were switched off by a potion (fixed 2026-08-17)
+
+Every session logged "Failed to load talent pool", and talents never rolled.
+
+The pool was fine. `TalentPool_Default` holds about twenty talents, and all eight weapons that can roll one point
+at it correctly.
+
+The problem was the **healing potion**. It carried four fragments — affixes, talent, attack and consumable — when
+only the consumable one belongs on a potion. The other three were copied from whatever weapon it was duplicated
+from, and its talent fragment had **no pool set**. Loading a null pool is what produced the error.
+
+The potion now carries only its consumable behaviour. Talents load cleanly.
+
+### Worth remembering
+
+One mis-authored item broke a system that was otherwise entirely correct. The error named the *system* ("failed to
+load talent pool") and gave no hint that the cause was a potion — checking every asset that carries the fragment,
+not just the ones the system is "about", is what found it.
+
+## Related
+
+[[Item]] · [[Affixes]] · [[Loot]]
