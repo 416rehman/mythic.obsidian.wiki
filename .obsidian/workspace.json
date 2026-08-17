@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Rune.md",
+                "file": "Notes/Affixes.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Rune"
+              "title": "Affixes"
             }
           }
         ],
@@ -257,12 +257,12 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Rune.md",
     "Notes/Enemies.md",
     "Notes/Talent.md",
     "Notes/Ability.md",
     "Notes/Affixes.md",
     "Notes/Build Systems.md",
-    "Notes/Rune.md",
     "Notes/Regions.md",
     "Notes/NPC.md",
     "Notes/Reactions and Status Combos.md",
