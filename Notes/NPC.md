@@ -240,11 +240,26 @@ come from player level, not from a quest.*
 
 ## 11. What is missing
 
-- **One per-player standing number**, with the Friendliness and Aggression inputs from the drawing.
+- **Per-player standing**, with the Friendliness and Aggression inputs from the drawing. Today
+  an NPC can only have an opinion about your faction, not about you.
+- **`FlightOrFightOverrides` is never read.** Wire it or remove it.
 - **Meaningful activities are thin.** The framework and gating exist; the library of actual
   activities is small, and that library is most of what sells a living town.
 - **Crowd density.** The tier system supports far more ambient bodies than are currently placed.
 - **Barks** tied to social verbs and vent channels, so venting is audible.
+- **No behaviour trees or StateTrees anywhere.** The `_AI` drawing shows routines as a StateTree,
+  but there is no StateTree, Behaviour Tree or Blackboard in the project at all. Movement and
+  combat behaviour is driven directly from the controller, and a proper combat tree is noted in
+  code as deferred. Either commit to StateTree for the high-level objectives in the drawing
+  (MoveToActor, MeleeAttackActor, GatherResource, and the primitives under them) or drop it from
+  the design and keep everything in the brain plus activities.
+
+### Bug worth fixing
+
+The social graph never prunes. Its cleanup functions — removing stale edges and clearing a dead
+NPC's edges — are only ever called from tests. In a long session, edges accumulate and dead
+Tier 2–3 NPCs keep their social links, which also means Grief propagation can fire through
+people who no longer exist.
 
 ## Related
 
