@@ -1,34 +1,110 @@
-#gameplay 
-The skill system in our game allows players to enhance and customize their characters as they level up. Skills are character-level upgrades that cost skill points, which are only earned by leveling up. Skills are divided into different skill lines, each of which focuses on a specific aspect of gameplay.
+#gameplay
 
-In the tutorial, we force the player to unlock the skill: "Evasion: Get out of sticky situations by performing a combat-roll". This introduces the player to the skill system and also unlocks a core movement feature.
+# Skill
 
-Some examples of skill lines include:
-## **Exploration - 6 Points**:
-This skill line affects how the player interacts with the game world.
-- **Survivalist**: Unlock the ability to set up a tent, deploying a tent removes previous tents, Cost: 1
-- **Camping Master**: Upgrade the tent to a campsite which includes a fire pit and crafting station, Cost: 2
-- **Expert Outdoorsman**: Unlock the ability to fast travel to or from your campsite, once per 30 minutes, and costs gold, Cost: 3
+Two different things have been called "skill". Keep them apart:
 
-## Slots - 15 Skill Points: 
-This skill line includes skills dealing with inventory and other kinds of slots. 
-Examples include:
-- "Juggler": Increases hotbar size to 6. Cost: 1 skill point
-- "Multitasker": Adds a second [[Ability]] slot (E). Cost: 2 skill points
-- "Rune-Obsessed": Unlocks a second [[Rune]] slot. Cost: 3 skill points
-- "Rune-Runner": Unlocks a third rune slot. Cost: 4 skill points
-- "Historian": Unlocks a fourth rune slot. Cost: 5 skill points
+- **Skill points and skill lines** — a spend-points tree that buys permanent unlocks and slot
+  upgrades. That is this note.
+- **Q/E actives** — Dash, Cleave, Nova. Those are [[Ability|Abilities]]. The code component is
+  named `SkillLoadout`, which is confusing, but they are abilities.
 
-## **Travel - 6 Points**:
-This skill line affects how traveling works in the game.
-- **Pathfinder**: Unlock the ability to fast travel between sign posts, Cost: 1
-- **Wayfarer**: Reduce the cost of fast travel by 15%, Cost: 2
-- **Ranger**: Reduce the cost of fast travel by 30%, Cost: 3.
+---
 
-## Backpack - 10 Skill Points: 
-This skill line includes skills that increase the size of the player's backpack. 
-Examples include:
-- "**Mini Backpack**": Increases backpack size to 15. Cost: 1 skill point
-- "**Traveller's Backpack**": Increases backpack size to 20. Cost: 2 skill points
-- "**Backpack of Champions**": Increases backpack size to 25. Cost: 3 skill points
-- "**Packrat**": Increases backpack size to 40. Cost: 4 skill points
+## Where skill points come from
+
+**Not from levels.** Overall level is a derived readout of proficiency progress, not an earned
+currency, so it does not hand out unlocks or points. See [[Level]].
+
+Skill points are earned by doing specific things:
+
+- completing quests,
+- hitting [[Proficiencies|proficiency]] milestones,
+- achievements and challenges,
+- and other one-off world rewards.
+
+That keeps the reward attached to an act the player chose to do.
+
+---
+
+## What points buy
+
+Skills are permanent purchases in a line. Buying one is a real decision because points are
+finite.
+
+### Slots — 15 points
+
+The most important line. It buys capacity, which changes how you can build.
+
+| Skill | Effect | Cost |
+|---|---|---|
+| Juggler | Hotbar size to 6 | 1 |
+| Multitasker | Adds the second [[Ability]] slot (E) | 2 |
+| Rune-Obsessed | Unlocks a second [[Rune]] slot | 3 |
+| Rune-Runner | Third rune slot | 4 |
+| Historian | Fourth rune slot | 5 |
+
+**Multitasker is wired.** It is the intended caller of the grant that opens the E slot. Until it
+is bought, the player has Q only.
+
+### Exploration — 6 points
+
+| Skill | Effect | Cost |
+|---|---|---|
+| Survivalist | Set up a tent. Deploying one removes the previous tent. | 1 |
+| Camping Master | Upgrade the tent to a campsite with a fire pit and crafting station | 2 |
+| Expert Outdoorsman | Fast travel to or from your campsite, once per 30 minutes, costs gold | 3 |
+
+### Travel — 6 points
+
+| Skill | Effect | Cost |
+|---|---|---|
+| Pathfinder | Fast travel between sign posts | 1 |
+| Wayfarer | Fast travel costs 15% less | 2 |
+| Ranger | Fast travel costs 30% less | 3 |
+
+### Backpack — 10 points
+
+| Skill | Effect | Cost |
+|---|---|---|
+| Mini Backpack | Backpack size 15 | 1 |
+| Traveller's Backpack | Backpack size 20 | 2 |
+| Backpack of Champions | Backpack size 25 | 3 |
+| Packrat | Backpack size 40 | 4 |
+
+---
+
+## Tutorial
+
+The tutorial forces the player to unlock **Evasion** — a combat roll to get out of trouble. That
+teaches the skill system and hands over a core movement move at the same time.
+
+---
+
+## How this connects to the code
+
+The unlock machinery already exists as tag-unlock rules with effects like unlock-perk,
+unlock-skill, unlock-recipe and grant-title. A skill purchase should fire one of those, or call
+the grant directly:
+
+| Purchase | Calls |
+|---|---|
+| Multitasker | grant the second ability slot |
+| A perk slot reward | grant a perk slot |
+| Rune slot skills | grant a rune slot *(not built yet)* |
+
+Grants are monotonic and clamped, so buying the same thing twice is harmless and nothing can be
+taken back.
+
+## Still to do
+
+- **No skill point currency exists in code yet.** The unlocks it would buy exist; the points and
+  the tree UI do not.
+- **Rune slots are not implemented**, so three of the five Slots-line entries have nothing to
+  call.
+- The component named `SkillLoadout` should probably be renamed to `AbilityLoadout` to end the
+  confusion.
+
+## Related
+
+[[Ability]] · [[Perk]] · [[Rune]] · [[Level]] · [[Proficiencies]] · [[Inventory]]
