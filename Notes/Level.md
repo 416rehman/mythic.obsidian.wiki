@@ -75,18 +75,22 @@ And it is **not** used for:
 
 ### What unlocks things instead
 
-You earn unlocks by doing specific, deliberate things:
+**[[Proficiencies|Proficiency]] milestones do.** You get better at a thing by doing it, and the
+track hands you capability as you go. Quests and world events also grant unlocks directly.
+
+There are no skill points and no skill tree — see [[Skill]].
 
 | Unlock | Comes from |
 |---|---|
-| A [[Perk]] slot | quest reward, proficiency milestone, or a tag-unlock rule |
+| A [[Perk]] slot | a proficiency milestone, a quest reward, or a tag-unlock rule |
 | A specific perk | the same, into your choosable pool |
-| A [[Skill]] | a Warrior's quest, an ancient tome, a milestone |
-| The second skill slot (E) | earned the same way |
+| An [[Ability]] | a Warrior's quest, an ancient tome, a milestone |
+| The second ability slot (E) | earned the same way |
 | A second [[Rune]] slot | a proficiency milestone, e.g. "Rune-Obsessed" |
+| Backpack size, fast travel, camping | proficiency milestones |
 
-You start with **one perk slot** and a small starting skill set, so nothing is empty on a fresh
-character. Everything after that is earned.
+You start with **one perk slot** and a small starting ability set, so nothing is empty on a
+fresh character. Everything after that is earned by playing.
 
 Slots only ever go **up**. Grants are monotonic and clamped, so a slot can never be taken back
 and granting the same quest reward twice is harmless.
