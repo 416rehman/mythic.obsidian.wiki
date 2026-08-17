@@ -30,6 +30,7 @@ This wiki serves as the Game Design Document for this project.
  - [[Item]]
  - [[Level]]
  - [[Loot]]
+ - [[Menus and HUD]]
  - [[Mythic Items]]
  - [[NPC]]
  - [[Proficiencies]]
