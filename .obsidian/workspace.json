@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Crime and Reputation.md",
+                "file": "Notes/Feedback and Game Feel.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Crime and Reputation"
+              "title": "Feedback and Game Feel"
             }
           }
         ],
@@ -257,6 +257,8 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Weather and Combat.md.tmp.1248.cc592951a5a8",
+    "Notes/Crime and Reputation.md",
     "Notes/Weather and Combat.md",
     "Notes/Weather and Combat.md.tmp.1248.55002c8a75ec",
     "Home.md.tmp.1248.a662ddf872b3",
@@ -297,9 +299,7 @@
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationCooking.svg",
     "Drawings/_ItemizationCooking.md",
-    "Drawings/_ItemizationArtifacts.md",
     "Drawings/_ItemizationArtifacts.svg",
-    "Drawings/_InventoryV2.md",
     "Drawings/_Inventory.svg",
     "Notes/Untitled.base",
     "Notes/Untitled 1.base",
