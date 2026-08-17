@@ -78,9 +78,21 @@
               "icon": "excalidraw-icon",
               "title": "_PlayerSystems"
             }
+          },
+          {
+            "id": "5188c644b6c24194",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.13.7"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.13.7"
+            }
           }
         ],
-        "currentTab": 4
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -100,7 +112,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -143,7 +157,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -238,7 +253,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "dc917dd8f6e6aaef",
+  "active": "7826f8bea121c93e",
   "lastOpenFiles": [
     "Drawings/_ItemizationExploration.md",
     "Notes/Regions.md",
