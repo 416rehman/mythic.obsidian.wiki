@@ -27,6 +27,7 @@ This wiki serves as the Game Design Document for this project.
  - [[Item Composition]]
  - [[Item]]
  - [[Level]]
+ - [[Mythic Items]]
  - [[NPC]]
  - [[Proficiencies]]
  - [[Reactions and Status Combos]]
