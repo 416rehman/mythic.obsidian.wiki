@@ -2,8 +2,15 @@
 
 Live since 2026-08-17. 18 perks authored and bound to the player state.
 
-A perk is a static, always-on bonus. You slot it into one of **4 slots**, unlocked at levels
-1, 5, 10 and 15. No tree, no ranks, no points. Just which perk sits in which slot.
+A perk is a static, always-on bonus. You slot it into one of up to **4 slots**. No tree, no
+ranks, no points. Just which perk sits in which slot.
+
+**You start with one slot and earn the other three.** Slots come from quest rewards, proficiency
+milestones, or tag-unlock rules — never from hitting a level. Overall level is a derived readout
+of proficiency progress, not an earned currency, so it does not gate core systems. See [[Level]].
+
+Specific perks are earned the same way: a perk has to be unlocked into your pool before you can
+slot it.
 
 Each slotted perk applies one infinite gameplay effect and removes it cleanly when unslotted.
 

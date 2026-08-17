@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Level.md",
+                "file": "Notes/Affixes.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Level"
+              "title": "Affixes"
             }
           }
         ],
@@ -257,10 +257,12 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Perk.md.tmp.1248.f50259480c0b",
+    "Notes/Level.md",
+    "Notes/Level.md.tmp.1248.3c8b2b64c4b6",
     "Notes/Level.md.tmp.1248.d5a2e69a00a3",
     "Notes/Affixes.md",
     "Notes/Level.md.tmp.1248.da095fe2ff35",
-    "Notes/Level.md",
     "Home.md.tmp.1248.c7ed5f0962e4",
     "Notes/Affixes.md.tmp.1248.fd4f834d62c7",
     "Notes/Regions.md",
@@ -271,10 +273,8 @@
     "Notes/Enemies.md.tmp.1248.57dd23d2c5b5",
     "Notes/NPC.md.tmp.1248.6a2d91bfd382",
     "Notes/NPC.md.tmp.1248.d550382f6275",
-    "Notes/Level.md.tmp.1248.0d029c23eef7",
     "Notes/Proficiencies.md",
     "Notes/Perk.md",
-    "Notes/Regions.md.tmp.1248.1579c9349339",
     "Notes/Feedback and Game Feel.md",
     "Notes/Reactions and Status Combos.md",
     "Notes/Weather and Combat.md",
