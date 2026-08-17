@@ -109,6 +109,65 @@ one of the above with smaller numbers.
 
 ---
 
+---
+
+## Trigger runes — reactive passives
+
+Most runes are a flat modifier. **Trigger runes fire on an event instead**, which is where build
+identity really comes from.
+
+There is already a proc system in C++ (`FMythicTriggerSpec`) used by item proc-affixes. It has
+three verbs and a gate:
+
+- **ApplyStatus** — put status buildup on the enemy you hit.
+- **BonusDamage** — extra damage to that enemy.
+- **AoEPulse** — a burst around the event, applying status to everything close.
+
+Gate options: proc chance, "only on crit", an internal cooldown, and target/world tag filters.
+
+Until now that system was locked to items. One property change opened it to runes, so these are
+authorable with no further code.
+
+### The 14 built so far
+
+| Rune | Fires on | Does |
+|---|---|---|
+| Emberburst | kill | 30% — Burn everything within 4m |
+| Frostwake | kill | 25% — Freeze everything within 4m |
+| Contagion | kill | 30% — Poison within 4.5m |
+| Bloodspray | kill | 30% — Bleed within 3.5m |
+| Killing Frost | kill | 35% — Slow within 5m |
+| Deathrattle | **your** death | Stun everything within 6m |
+| Reprisal | taking damage | 20% — Bleed within 3m |
+| Punish | taking damage | 30% — Slow the attacker |
+| Riposte | taking damage | 25% — hit back |
+| Executioner's Mark | crit | 35% — Bleed |
+| Shatterpoint | crit | 15% — Stun |
+| Coldsnap | crit | 20% — Freeze |
+| Venomstrike | any hit | 12% — Poison |
+| Wildfire | any hit | 12% — Burn |
+
+### Why these specific ones
+
+They plug holes in the [[Reactions and Status Combos|reaction]] web:
+
+- **Kills chain.** Emberburst and Frostwake mean killing one enemy sets up the next. Frostwake
+  plus any stun source is a self-feeding Shatter loop (×2.00).
+- **Crit builds get combo access.** A crit build had no way into the reaction matrix. Shatterpoint,
+  Coldsnap and Executioner's Mark give crit players a status to detonate.
+- **Getting hit becomes an input.** Reprisal, Punish and Riposte pay you for taking damage, which
+  is what a tank build needs to feel active rather than passive.
+- **Deathrattle** turns your own death into a rescue for your team.
+
+### Performance rules
+
+AoE pulses only sit on **kill** and **taking damage**, which are infrequent. Every hit-bound proc
+uses `ApplyStatus`, which does no overlap query. Radii stay at or under 500 cm and every proc has
+an internal cooldown. Binding an uncooldowned AoE pulse to "on every hit" is the fastest way to
+tank server frame time in this codebase — do not do it.
+
+---
+
 ## Implementation
 
 - Pool: `/Game/Mythic/Progression/Perks/DA_PerkPool_Default`, bound to the rune component on
