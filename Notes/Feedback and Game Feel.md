@@ -1,123 +1,111 @@
 # Feedback and Game Feel
 
-> Status: **cue layer live** — shake + rumble + sound + per-element VFX.
-> Implemented 2026-08-17 (loop iter 64), the first iteration with Unreal MCP reachable.
+Live since 2026-08-17. Camera shake, rumble, sound and per-element VFX.
 
-## The design rule
+## Why this matters
 
-Emergent systems are only emergent **if the player can read them**. A simulation the
-player cannot perceive is indistinguishable from randomness — and randomness kills
-agency, because you cannot make an informed choice about a system you cannot see.
+If the player can't see a system running, it may as well be random. Random kills agency.
+So the feedback layer isn't polish — it's how the player reads the simulation.
 
-So the feedback layer is not "juice". It is the **readout of the simulation**. Every
-signal below is chosen to answer one question the player is actually asking:
+Every signal answers a question the player is actually asking:
 
-| Player question | Signal that answers it |
+| Player question | Signal |
 |---|---|
-| Did that land? | [[Combat]] crit / kill-confirm punch |
-| Why did nothing happen? | Resisted / Immune "clang" |
-| Is this enemy set up for my combo? | per-status onset signature |
-| Did my teammate's setup pay off? | Combo-Assist cue on the detonator |
-| Should I be here? | Entering-Danger dread rumble |
-| Did my gamble pay? | per-corruption-outcome cue |
+| Did that land? | crit / kill-confirm punch |
+| Why did nothing happen? | resisted / immune snap |
+| Is this enemy set up for my combo? | per-status colour and shake |
+| Did my teammate's setup pay off? | combo-assist cue on the detonator |
+| Should I be here? | entering-danger rumble |
+| Did my gamble pay? | one cue per corruption outcome |
 
-## Channels
+## How it works
 
-Cues are `GameplayCueNotify_Burst` assets in `/Game/Mythic/GAS/Cues/`. They carry
-**camera shake + force feedback + sound** — no Blueprint graph, fully data-driven, so
-they cost nothing when unauthored and are trivially re-tunable.
+C++ fires a `GameplayCue.*` tag at the point the thing happens. A cue notify asset in
+`/Game/Mythic/GAS/Cues/` decides what that feels like. They carry camera shake, rumble and
+sound with no Blueprint graph.
 
-The C++ side fires `GameplayCue.*` tags at the systemic seam; the notify asset decides
-what that *feels* like. Code and feel are fully decoupled — a designer retunes the
-whole game's feel without touching a line of C++.
+Code and feel are separate. A designer can retune the whole game's feel without touching
+C++.
 
-## Shake signatures — feel encodes meaning
+## Shake signatures
 
-14 `LegacyCameraShake` assets in `/Game/Mythic/VFX/Shakes/`. The signature is the
-message, so two different systemic events never feel the same:
+14 shakes in `/Game/Mythic/VFX/Shakes/`. Each event feels different on purpose:
 
-- **Fast + fine tremor** = fire/burn (55 Hz Perlin)
-- **Slow + heavy lurch + FOV pull-in** = freeze (8 Hz, negative FOV)
-- **Slow + wide + disorienting** = stun
-- **Slow nauseous sway** (3 Hz Perlin, +FOV) = poison
-- **Sharp lateral snap** (60 Hz, yaw-dominant) = immune/resisted — reads as a *deflection*
-- **Roll + FOV pop** = kill confirm
-- **Biggest of all** = elemental reaction — the combo payoff must be the loudest thing
-  in the game, because that is the behaviour we want players to *discover and repeat*
-- **Low 4 Hz Perlin dread** = entering a more dangerous region
-- **Gentle FOV pull-out** = discovery/reveal (awe, not impact)
+- Fast fine tremor = burn
+- Slow heavy lurch, camera pulls in = freeze
+- Slow and wide = stun
+- Slow nauseous sway = poison
+- Sharp sideways snap = immune or resisted. Reads as a deflection, not a hit.
+- Roll plus a camera pop = kill confirm
+- Biggest shake in the game = elemental reaction. That's the behaviour we want players to
+  repeat, so it should be the loudest thing they ever feel.
+- Low slow rumble = entering a more dangerous region
+- Camera pulls out gently = discovery
 
-Status shakes set `bSingleInstance` so five stacked statuses cannot compound into
-motion sickness.
+Status shakes are single-instance, so five stacked statuses can't pile up and make people
+sick.
 
-## Multiplayer locality — the part that is easy to get wrong
+## Multiplayer rules
 
-A cue fires on an ASC; every client can hear about it. Shaking every player's camera
-because *someone* got burned would be both wrong and nauseating. So each cue element
-carries its own locality condition:
+A cue fires on an ability system component and every client hears about it. Shaking
+everyone's camera because someone got burned would be wrong. So each element has its own
+locality rule:
 
-- **Your own agency** (crit, kill, resisted, immune, proc, combo-assist) →
-  `InstigatorActor` + `LocalOnly`. Only the player who *did* it feels it.
-- **Something happening to you** (status onsets, danger, all fishing beats) →
-  `TargetActor` + `LocalOnly`. Only the afflicted player feels it.
-- **A world event nearby** (elemental reaction, dungeon cleared, raise) →
-  `Always` + `bPlayInWorld`, attenuated over 400→3000 cm. You feel it if you are
-  close enough to care, and not otherwise.
+- **You did it** (crit, kill, resisted, immune, proc, combo assist) → only the player who
+  did it feels it.
+- **It happened to you** (status onsets, danger, all fishing beats) → only the afflicted
+  player feels it.
+- **It happened nearby** (elemental reaction, dungeon cleared, raise) → everyone feels it,
+  falling off from 400 to 3000 cm.
 
 Rumble follows the same rule and never plays in world space.
 
-## Fishing is the stress case
+## Element colours
 
-The fishing minigame is deliberately **cue-only** — there is no minigame HUD. That was
-logged as the project's biggest playtest unknown (risk R5). It now has ten distinct
-beats: bite / hooked / surge-start / surge-end / reel / landed / record / line-break /
-escape / whiff, each with its own shake+rumble signature, all `TargetActor` `LocalOnly`.
-Reel deliberately has **no shake** (it repeat-fires — a shake per reel would be
-unbearable) and uses rumble alone.
+Shakes tell you what is happening to you. They don't tell you an enemy is Chilled — and
+the co-op combo loop needs that.
 
-With that feedback in place, `bFishingMinigameEnabled` and `bFishStocksEnabled` were
-turned on. Fishing is now an **ecology**, not a vending machine: a spot has stock,
-catches deplete it, exhaustion drops you to the trash table, and the spot regenerates
-while you are away. Two players fishing the same lake are in genuine competition over a
-shared, depleting commons — the same tragedy-of-the-commons pattern as
-[[Resource]] harvest pressure.
+So each status also spawns a coloured burst from `/Game/Mythic/VFX/Niagara/Status/`,
+attached to the target so it follows them. The particle runs for **everyone** while the
+shake stays local. Everyone sees every status. Only the afflicted player's camera moves.
 
-## Element colours — see everyone's state, feel only your own
+Colours differ in brightness as well as hue, so they still read without colour vision.
 
-The shakes tell *you* what is happening to *you*. But the co-op combo loop needs you to
-read an **enemy's** state: an enemy that is Chilled must not look like one that is not,
-or "you oil, I ignite" is undiscoverable.
-
-So each status onset also spawns a coloured Niagara burst
-(`/Game/Mythic/VFX/Niagara/Status/`), attached to the target so it follows a moving
-actor. Crucially the **particle element runs on the default `Always` condition while the
-shake stays `LocalOnly`** — so every player sees every status, and only the afflicted
-player's camera moves.
-
-Colours are HDR (values >1 bloom) and deliberately spread across **luminance as well as
-hue**, so they remain separable without colour vision:
-
-| Element | RGB | Relative brightness |
+| Element | RGB | Brightness |
 |---|---|---|
 | Freeze | 1.6 / 3.0 / 5.0 | brightest |
-| Reaction | 5.0 / 1.2 / 4.0 | magenta — a hue used nowhere else, so a reaction is unmistakable |
+| Reaction | 5.0 / 1.2 / 4.0 | magenta, used nowhere else |
 | Burn | 4.0 / 0.9 / 0.05 | |
 | Stun | 3.2 / 2.4 / 0.2 | |
 | Poison | 0.5 / 2.4 / 0.15 | |
 | Slow | 0.25 / 1.4 / 2.2 | |
 | Bleed | 2.2 / 0.02 / 0.06 | darkest |
 
-Slow and Freeze are both cold hues but sit at opposite ends of the brightness range, so
-the two never read as the same state.
+Slow and Freeze are both cold colours, but they sit at opposite ends of the brightness
+range, so they never look like the same state.
 
-## Still open
+## Fishing
 
-- Status **duration** cues (the code fires `.Onset` bursts only; a looping cue would
-  need the status apply/remove seam to add/remove a duration cue). Today a status is
-  announced at onset but has no persistent world tell.
-- Screen-space callouts for level-up / achievement / quest complete — these currently
-  broadcast server-only and need an OnRep or client RPC before a client sees anything.
+The fishing minigame has no HUD on purpose. Cues are the only feedback, which was the
+project's biggest untested risk.
+
+It now has ten beats: bite, hooked, surge start, surge end, reel, landed, record, line
+break, escape, whiff. Each has its own shake and rumble. All local to the fisher.
+
+Reel deliberately has no shake. It fires repeatedly and a shake per reel would be
+unbearable. It uses rumble only.
+
+With that in place, the minigame and fish stocks were turned on. Fishing is now an
+ecology, not a vending machine. A spot has stock, catches drain it, and it refills while
+you're away. Two players on one lake are competing over the same shrinking resource.
+
+## Still missing
+
+- **Status duration cues.** Code only fires the onset burst. A status is announced but has
+  no lasting world tell.
+- **Screen callouts** for level-up, achievements and quest complete. These currently fire
+  server-side only, so clients see nothing until an OnRep or client RPC is added.
 
 ## Related
 
-[[Ability]] · [[Attribute]] · [[Crime and Reputation]] · [[Death]] · [[Resource]] · [[Skill]]
+[[Reactions and Status Combos]] · [[Weather and Combat]] · [[Perk]] · [[Skill]]
