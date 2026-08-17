@@ -1,110 +1,28 @@
-and#gameplay
+#gameplay
 
 # Skill
 
-Two different things have been called "skill". Keep them apart:
+**There is no separate "skill" system.** This note exists only to point you at the right one,
+because the word has been used for three different things.
 
-- **Skill points and skill lines** — a spend-points tree that buys permanent unlocks and slot
-  upgrades. That is this note.
-- **Q/E actives** — Dash, Cleave, Nova. Those are [[Ability|Abilities]]. The code component is
-  named `SkillLoadout`, which is confusing, but they are abilities.
-
----
-
-## Where skill points come from
-
-**Not from levels.** Overall level is a derived readout of proficiency progress, not an earned
-currency, so it does not hand out unlocks or points. See [[Level]].
-
-Skill points are earned by doing specific things:
-
-- completing quests,
-- hitting [[Proficiencies|proficiency]] milestones,
-- achievements and challenges,
-- and other one-off world rewards.
-
-That keeps the reward attached to an act the player chose to do.
-
----
-
-## What points buy
-
-Skills are permanent purchases in a line. Buying one is a real decision because points are
-finite.
-
-### Slots — 15 points
-
-The most important line. It buys capacity, which changes how you can build.
-
-| Skill | Effect | Cost |
-|---|---|---|
-| Juggler | Hotbar size to 6 | 1 |
-| Multitasker | Adds the second [[Ability]] slot (E) | 2 |
-| Rune-Obsessed | Unlocks a second [[Rune]] slot | 3 |
-| Rune-Runner | Third rune slot | 4 |
-| Historian | Fourth rune slot | 5 |
-
-**Multitasker is wired.** It is the intended caller of the grant that opens the E slot. Until it
-is bought, the player has Q only.
-
-### Exploration — 6 points
-
-| Skill | Effect | Cost |
-|---|---|---|
-| Survivalist | Set up a tent. Deploying one removes the previous tent. | 1 |
-| Camping Master | Upgrade the tent to a campsite with a fire pit and crafting station | 2 |
-| Expert Outdoorsman | Fast travel to or from your campsite, once per 30 minutes, costs gold | 3 |
-
-### Travel — 6 points
-
-| Skill | Effect | Cost |
-|---|---|---|
-| Pathfinder | Fast travel between sign posts | 1 |
-| Wayfarer | Fast travel costs 15% less | 2 |
-| Ranger | Fast travel costs 30% less | 3 |
-
-### Backpack — 10 points
-
-| Skill | Effect | Cost |
-|---|---|---|
-| Mini Backpack | Backpack size 15 | 1 |
-| Traveller's Backpack | Backpack size 20 | 2 |
-| Backpack of Champions | Backpack size 25 | 3 |
-| Packrat | Backpack size 40 | 4 |
-
----
-
-## Tutorial
-
-The tutorial forces the player to unlock **Evasion** — a combat roll to get out of trouble. That
-teaches the skill system and hands over a core movement move at the same time.
-
----
-
-## How this connects to the code
-
-The unlock machinery already exists as tag-unlock rules with effects like unlock-perk,
-unlock-skill, unlock-recipe and grant-title. A skill purchase should fire one of those, or call
-the grant directly:
-
-| Purchase | Calls |
+| If you meant | Go to |
 |---|---|
-| Multitasker | grant the second ability slot |
-| A perk slot reward | grant a perk slot |
-| Rune slot skills | grant a rune slot *(not built yet)* |
+| Skill tracks you level by doing things | [[Proficiencies]] |
+| Q/E actives with cooldowns (Dash, Cleave, Nova) | [[Ability]] |
+| Static passives you slot | [[Perk]] |
 
-Grants are monotonic and clamped, so buying the same thing twice is harmless and nothing can be
-taken back.
+There are **no skill points** and no skill tree. Things that used to be written as "skill
+purchases" — a second ability slot, extra rune slots, bigger backpack, fast travel — are
+**[[Proficiencies|proficiency]] milestone rewards**. You earn them by doing the activity, not by
+spending a currency.
 
-## Still to do
+## Naming mismatch in the code
 
-- **No skill point currency exists in code yet.** The unlocks it would buy exist; the points and
-  the tree UI do not.
-- **Rune slots are not implemented**, so three of the five Slots-line entries have nothing to
-  call.
-- The component named `SkillLoadout` should probably be renamed to `AbilityLoadout` to end the
-  confusion.
+The C++ component that handles the Q/E actives is called `UMythicSkillLoadoutComponent`, and its
+tags are `Skill.Cleave`, `Skill.Evade` and so on. Those are **Abilities**. The naming is
+historical and should be renamed to Ability when someone has a safe window for it — renaming
+gameplay tags needs redirects, so it is not a free change.
 
 ## Related
 
-[[Ability]] · [[Perk]] · [[Rune]] · [[Level]] · [[Proficiencies]] · [[Inventory]]
+[[Proficiencies]] · [[Ability]] · [[Perk]] · [[Level]]
