@@ -68,7 +68,21 @@ The vocabulary was the real limit, not the list. It knew three verbs, so everyth
 | `RefundCooldown` | Knock seconds off everything cooling down | Uptime / rotation |
 | `CastAbility` | Cast one of your own abilities as the payload | Anything in the ability library |
 
-Still missing, and worth building: `CheatDeath`, `SummonMinion`, and a conditional damage multiplier inside the damage
+**Cheat-death needs no verb.** `GAS.Event.Death.Pre` was declared but never emitted. It now fires on authority *before*
+the death latch commits, then health is re-read. A rule bound to it whose payload heals therefore genuinely prevents the
+death rather than reacting after it. Re-entrancy is guarded, because that heal runs straight back through the same
+function.
+
+**Non-combat work is now a trigger.** Every productive action in the game — fishing, crafting, farming, husbandry,
+beekeeping, hunting, skinning, taming, trading, building, reviving — already funnels through
+`UProficiencyComponent::GrantProficiencyXP`. That one function now emits `GAS.Event.Proficiency.Gained`, carrying the
+track's own tag. Combined with the `RequiredEventTags` gate, "when you fell a tree" and "when you land a fish" are
+authorable data. Before this, every gameplay event was a combat event, so a weapon could only ever matter in a fight.
+
+Five other non-combat events already existed and are emitted: item acquired, item used, item equipped, reached a
+location, talked to an NPC.
+
+Still missing, and worth building: `SummonMinion`, and a conditional damage multiplier inside the damage
 execution (`DamageAmp`).
 
 Gates: `ProcChance`, `bRequiresCrit`, `EveryNthTrigger`, `TargetHealthBelowPct`, `TargetHealthAbovePct`,
