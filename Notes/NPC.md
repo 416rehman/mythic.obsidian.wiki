@@ -122,23 +122,36 @@ Two things worth calling out:
 
 ## 5. Relationships
 
-From the `_AI` drawing, and mostly built:
+This is the weakest part of the system and the drawing is well ahead of the code.
 
-- **Affiliation** — how factions feel about each other, 0–1. Per-NPC overrides on the definition.
-- **Friend or foe** — a second 0–1 map. 1 means no reaction to meeting that faction, 0 means
-  always fight or flee, 0.2 means an 80% chance to react.
-- **Traits** — long-term personality, as tags.
-- **Family** — NPCs belong to a family definition.
+**What works.** Attitude is computed, not authored. An NPC decides how it feels about you from
+its faction's relationship with yours, then your standing with that faction, then the faction's
+default stance. Traits are tags on the definition. NPCs belong to a family. Social verbs give
+real reactions — Warm, Neutral, Cold, Intimidated, Angered, CallGuards — picked by the same
+vent weights that drive everything else.
 
-The drawing's warning still holds: **add a faction and every NPC needs an entry for it.**
-Missing entries should default to hostile and flee, so an unconfigured faction is treated with
-suspicion rather than silently befriended.
+**What does not work, and should be fixed:**
 
-**Still to build:** one per-player standing number. The drawing wants "player annoys NPC →
-standing drops, scaled by Friendliness → at zero, fight or flight, biased by Aggression". The
-parts exist scattered — social verbs with Warm/Cold/Angered/CallGuards reactions, acquaintance
-warmth from trading and talking, faction reputation, crime notoriety — but no single named
-value ties them together. That is the next job here.
+- **Relationships are faction-level only.** No NPC remembers *you* specifically. The blacksmith
+  you saved and the blacksmith you robbed are the same blacksmith as far as the code is
+  concerned, as long as they share a faction standing. This is the single biggest gap between
+  what we have and Witcher/RDR-grade NPCs.
+- **`FlightOrFightOverrides` is dead data.** The drawing's friend-or-foe matrix is authorable on
+  the definition and gets copied onto the runtime NPC — and then nothing ever reads it. Either
+  wire it into the attitude check or delete the field, because right now it silently does nothing.
+- **No Aggression or Friendliness on humanoids.** Creatures have a `BaseAggression`. People do
+  not. So the drawing's "standing drops by an amount scaled by Friendliness, then Aggression
+  biases fight-versus-flight" cannot be expressed.
+- **No authored diplomacy matrix.** There is no designer-facing place to say how factions start
+  out toward each other. It has to be set up in code.
+
+The drawing's warning still holds and matters more now: **add a faction and every NPC needs an
+entry for it.** Missing entries should default to hostile and flee, so an unconfigured faction
+is treated with suspicion rather than silently befriended.
+
+**Next job on this system:** one per-player standing value that the scattered parts feed into —
+acquaintance warmth from trade and talk, crime notoriety, faction reputation, social verb
+outcomes — so an individual NPC can hold an opinion about an individual player.
 
 ---
 
