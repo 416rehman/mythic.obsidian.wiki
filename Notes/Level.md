@@ -54,18 +54,42 @@ If you have exactly one track above 75% and no more than two above 50%, you take
 
 ---
 
-## What level is for
+## Level does NOT unlock anything
 
-Level is a gate, not a power stat. Your actual power comes from proficiencies, gear, [[Perk]]s
-and [[Talent]]s. Level only decides what is unlocked:
+**Rule: overall level never gates a core system.** It is a derived readout of proficiency
+progress, not an earned currency. Tying unlocks to it would mean the game hands you power for
+doing nothing in particular, which is the opposite of agency.
 
-- **Perk slots** at levels 1, 5, 10 and 15. Four total.
-- **Skill unlocks** — each [[Skill]] has an unlock level. Evade and Cleave at 1, Block at 3,
-  Nova at 5, Dash Strike at 8.
-- **Loot rarity curves** read your level.
-- **Paragon** takes the overflow once you cap.
+So level is used for:
 
-Perk slots only ever go **up**. The unlock is monotonic, so a slot can never be taken back.
+- **Loot rarity curves.**
+- **Achievements and challenges**, and the cosmetic or bonus rewards those give.
+- **Paragon** overflow once you cap.
+- Showing the player how far along they are.
+
+And it is **not** used for:
+
+- Perk slots.
+- Skill unlocks or the second skill slot.
+- Anything else a player would call a core system.
+
+### What unlocks things instead
+
+You earn unlocks by doing specific, deliberate things:
+
+| Unlock | Comes from |
+|---|---|
+| A [[Perk]] slot | quest reward, proficiency milestone, or a tag-unlock rule |
+| A specific perk | the same, into your choosable pool |
+| A [[Skill]] | a Warrior's quest, an ancient tome, a milestone |
+| The second skill slot (E) | earned the same way |
+| A second [[Rune]] slot | a proficiency milestone, e.g. "Rune-Obsessed" |
+
+You start with **one perk slot** and a small starting skill set, so nothing is empty on a fresh
+character. Everything after that is earned.
+
+Slots only ever go **up**. Grants are monotonic and clamped, so a slot can never be taken back
+and granting the same quest reward twice is harmless.
 
 ---
 
