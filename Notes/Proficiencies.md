@@ -1,5 +1,30 @@
 Proficiency rewards usually include base attribute increases/decreases, passives, and crafting unlocks. If the player already has the crafting unlock, give them XP instead in the same proficiency track.
 
+## Implementation status (2026-08-17)
+
+12 proficiency attributes exist in code. Until now only 3 had definition assets, and only
+Combat was attached to the player, so 11 tracks earned nothing.
+
+Now:
+
+- **All 12 tracks have a definition asset** in `/Game/Mythic/Proficiencies/`.
+- **All 12 are attached** to the proficiency component on `BP_PCMythic`.
+- `ConstructionProficiency` is bound in project settings, so homestead build and repair XP
+  now goes somewhere instead of warning once and dropping.
+
+What is **not** done: the per-level reward tables below are still design only. The nine new
+assets each carry 2 placeholder attribute goals and 3 milestone names, which is the minimum
+the track generator needs to build a 30-level track. The actual rewards in the tables below
+have not been authored as milestone reward assets yet. Woodcutting and Mining keep their
+original authored goals — those two were not overwritten.
+
+Also fixed: Woodcutting and Mining both had their display `Name` set to "Combat", a
+copy-paste error. Both now read correctly.
+
+Known bug fixed at the same time: creating a proficiency asset and editing any field used to
+crash the editor outright. `GetProgressionBreakdown()` indexed an empty track array from
+`PostEditChangeProperty`. It now reports which field is missing instead.
+
 Balancing Sheet:
 https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scrollTo=bmVIFhux0cnS&line=2&uniqifier=1
 

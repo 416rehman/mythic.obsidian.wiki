@@ -83,15 +83,12 @@
             "id": "5188c644b6c24194",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Notes/Resource.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
+                "file": "Drawings/_AI.svg"
               },
-              "icon": "lucide-file",
-              "title": "Resource"
+              "icon": "lucide-image",
+              "title": "_AI"
             }
           }
         ],
@@ -257,6 +254,13 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Proficiencies.md.tmp.1248.717c08b7bf17",
+    "Notes/NPC.md",
+    "Notes/Crime and Reputation.md",
+    "Notes/Resource.md",
+    "Notes/Glossary.md",
+    "Notes/Proficiencies.md",
+    "Notes/Wishlist.md",
     "Notes/Death.md",
     "Notes/Perk.md.tmp.1248.c18d9ee6d13c",
     "Notes/Perk.md",
@@ -264,7 +268,6 @@
     "Notes/Feedback and Game Feel.md.tmp.1248.387bebe1be9a",
     "Notes/Reactions and Status Combos.md.tmp.1248.b150337d2cb8",
     "Notes/Weather and Combat.md.tmp.1248.cc592951a5a8",
-    "Notes/Crime and Reputation.md",
     "Notes/Weather and Combat.md",
     "Notes/Weather and Combat.md.tmp.1248.55002c8a75ec",
     "Home.md.tmp.1248.a662ddf872b3",
@@ -277,7 +280,6 @@
     "Notes/Regions.md",
     "Notes/Governments.md",
     "Notes/Ability.md",
-    "Notes/NPC.md",
     "Notes/Inventory.md",
     "Notes/Attribute.md",
     "Drawings/_DamageSystem.md",
@@ -294,13 +296,8 @@
     "Drawings/_ItemizationGear.svg",
     "Drawings/_ItemizationShops.md",
     "Drawings/_ItemizationMachines.md",
-    "Drawings/_ItemizationHarvesting.md",
     "Drawings/_PlayerSystems.svg",
-    "Drawings/_ItemizationGear.md",
-    "Drawings/_ItemizationFishing.md",
-    "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationCooking.svg",
-    "Drawings/_ItemizationCooking.md",
     "Drawings/_ItemizationArtifacts.svg",
     "Drawings/_Inventory.svg",
     "Drawings/_Resources.svg",
