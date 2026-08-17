@@ -140,10 +140,20 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 - **Console access** until the weaving screen exists: `Witchcraft_List`, `Witchcraft_Weave`, `Witchcraft_Unweave`,
   `Witchcraft_Learn`. These run on the client through the server RPCs, so they exercise the real replicated path.
 
+- **Ten shrines are placed** across the island, in `Gameplay/Shrines`: West Summit, West Ridge, South Marsh, East
+  Highland, East Coast, North Vale, Northwest Wood, Southeast Shore, Far East Point, Northeast Cape. Each carries a
+  themed word pool of six or seven words rather than the full list, so where you are decides what you can learn. Every
+  one of the 21 words is taught by at least two different shrines, so no word is locked behind a single place. The three
+  nearest the village each favour a different kind — South Marsh leans Event, West Summit Effect, East Highland Modifier
+  — so a player who finds those three can weave for the first time.
+
 ### Not built
 
 - **No UI.** There is no weaving screen. The console commands are the only way in.
-- **No shrines placed** in the level yet — the Blueprint exists, placement is a level-design pass.
+- **Players start knowing nothing.** `StartingWords` on the witchcraft component is empty and is never set in code, so
+  a new character cannot weave until they have found three shrines (or tomes) covering an Event, a Modifier and an
+  Effect. Empty is a valid configuration and the shrines now make every word reachable, so this is a pacing decision
+  rather than a defect — but it is a deliberate cold start, and worth a look before it ships.
 - **Potency is not implemented.** The spec above says each word has a Resolve cost *range* and the player chooses how
   hard to strain it. Words currently have a single fixed cost.
 - **The two-stage resolution in the full catalogue below is not built.** What exists collapses Event → Modifier →
