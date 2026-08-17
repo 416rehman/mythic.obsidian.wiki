@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Talent.md",
+                "file": "Notes/Level.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Talent"
+              "title": "Level"
             }
           }
         ],
@@ -257,16 +257,16 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
-    "Notes/Attribute.md",
-    "Notes/Level.md",
+    "Notes/Enemies.md",
+    "Notes/Talent.md",
     "Notes/Trading.md",
-    "Notes/Loot.md",
     "Notes/Crime and Reputation.md",
+    "Notes/Level.md",
+    "Notes/Loot.md",
+    "Notes/Attribute.md",
+    "Notes/Ability.md",
     "Notes/Proficiencies.md",
     "Notes/Rune.md",
-    "Notes/Talent.md",
-    "Notes/Ability.md",
-    "Notes/Enemies.md",
     "Notes/Affixes.md",
     "Notes/Mythic Items.md",
     "Notes/Incantations.md",

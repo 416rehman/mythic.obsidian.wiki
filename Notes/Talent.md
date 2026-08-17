@@ -189,3 +189,92 @@ not just the ones the system is "about", is what found it.
 ## Related
 
 [[Item]] · [[Affixes]] · [[Loot]]
+
+---
+
+# Implementation status
+
+*Reconciled against the project by scanning every `TalentDefinition` asset **by class**, not by name. 38 exist, all
+present in `TalentPool_Default` with no nulls.*
+
+## What changed: talents are data now
+
+A talent used to need its own `UGameplayAbility` subclass (`TGA_*`). That was the real ceiling on the catalogue — you
+cannot reach "hundreds of talents" by writing a class each.
+
+`UTalentDefinition` now carries an optional `ProcRule` (an `FMythicTriggerSpec`). Fill it and leave `AbilityDef.Ability`
+empty, and the talent is granted through the same proc engine item affixes and witchcraft already run on. **Adding a
+talent is a row of data.** A def needs one of the two; setting both grants both.
+
+The old ability-based talents are untouched and still work.
+
+## The verb vocabulary
+
+The vocabulary was the real limit, not the list. It knew three verbs, so everything authored on it was a number.
+
+| Verb | Does | Unlocks |
+|---|---|---|
+| `ApplyStatus` | Burn/bleed/freeze/poison/slow/stun the target | Elemental on-hit |
+| `BonusDamage` | Extra damage through the normal pipeline | Burst, execute |
+| `AoEPulse` | Status to every hostile in a radius | Corpse burst, retaliation |
+| `ChainDamage` | Damage jumping to N nearest foes | Chain lightning, ricochet |
+| `SelfAttributeBuff` | Change **any** attribute on yourself, instant or timed and stacking | Ramps, shields, mobility, magic-find |
+| `LifeSteal` | Heal through the real heal pipeline | Sustain |
+| `RefundCooldown` | Knock seconds off everything cooling down | Uptime / rotation |
+| `CastAbility` | Cast one of your own abilities as the payload | Anything in the ability library |
+
+Still missing, and worth building: `CheatDeath`, `SummonMinion`, and a conditional damage multiplier inside the damage
+execution (`DamageAmp`).
+
+Gates: `ProcChance`, `bRequiresCrit`, `EveryNthTrigger`, `TargetHealthBelowPct`, `TargetHealthAbovePct`,
+`SelfHealthBelowPct`, `RequiredWorldTags`, `TargetTagQuery`, `InternalCooldownSeconds`.
+
+## Live — data-authored (18)
+
+| Talent | Rarity | Rule |
+|---|---|---|
+| Envious Edge | Epic | on hit, target ≥99% hp → +60 damage |
+| Executioner | Legendary | on hit, target ≤15% hp → +200 damage |
+| Coup de Grâce | Legendary | on hit, target ≤20% hp → freeze |
+| Thirdstrike | Epic | every 3rd hit → +80 damage |
+| Cornered Beast | Epic | on hit, self ≤50% hp → +55 damage |
+| Last Stand | Legendary | on wounded, self ≤35%, 12s cd → stun 4.5m |
+| Ironhide | Rare | on wounded, 3s cd → +25 Armor 5s |
+| Bulwark | Epic | on hit, 50% → +6 Shield 6s |
+| Leech Fang | Rare | on hit, 30% → heal 8 |
+| Gravewalker's Vigour | Rare | on kill → heal 25 |
+| Blood Rhythm | Epic | on kill → +2 Power 8s, stacking |
+| Reaper's Momentum | Legendary | on kill → −2s all cooldowns |
+| Quickstep | Rare | on kill → +80 sprint 5s |
+| Stormtongue | Legendary | on hit, 20% → 30 dmg to 3 foes, 7m |
+| Widowmaker | Epic | on kill → poison 5m |
+| Nightmantle | Epic | on hit at night → burn |
+| Retort | Rare | on wounded → burn attacker |
+| Gravetithe | Legendary | on kill → +5 Rarity Find 20s |
+
+## Ability-based (20) — assessed
+
+Judged on one question: does it do something the vocabulary cannot express, and does it change how you play?
+
+**Keep (4).** Total Eclipse, Skyfall, Flicker, Wyrdward.
+Three are Common rarity, which contradicts talents being innate to high-rarity weapons — promote them. Wyrdward is the
+only Mythic talent and its text describes a mood, not a mechanic; it needs a spec.
+
+**Rework to data (7).** Emberwake, Explode, Hoarfrost Edge, Opening Wound, Thornmail Oath, Dawnbreaker,
+Stormcaller's Toll. All are "condition → apply status", which no longer needs a class.
+
+**Cut (9).** Sunwrought, Gloomtithe, Snowbound Executioner, Harvest Reaper, Winter's Due, Winterkiller, Nightfeeder,
+Bloodwake Reaper, Skullcracker. Nine of these are the same rule wearing different weather — Bloodwake Reaper *is*
+Emberwake, Winterkiller *is* Winter's Due, Nightfeeder is Emberwake plus a night gate. Skullcracker has no rule behind
+it at all.
+
+Nothing has been deleted. These are proposals.
+
+## Rules for authoring one
+
+- **Bend a rule.** If it could be written as "+X% damage", it is not a talent.
+- **One idea per talent.** If two differ only by a tag, they are the same talent with a parameter.
+- **Never co-op-only.** A talent may involve allies but must not leave a solo player worse off. See [[Build Systems]].
+- **Rarity is a promise.** Rare smooths play, Legendary changes it, Mythic is why you keep the weapon.
+- **Data, not code.** If a new talent needs a new ability class, the vocabulary is missing something — widen it.
+- **Inert by default.** An unset rule grants nothing, so a half-authored row cannot break an item.
