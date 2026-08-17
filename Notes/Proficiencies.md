@@ -56,6 +56,34 @@ Known bug fixed at the same time: creating a proficiency asset and editing any f
 crash the editor outright. `GetProgressionBreakdown()` indexed an empty track array from
 `PostEditChangeProperty`. It now reports which field is missing instead.
 
+### Gathering proficiencies now actually pay off (2026-08-17)
+
+Levelling Woodcutting or Mining used to do **nothing**. The C++ feedback loop was written and the
+tuning numbers were set, but `ResourceToProficiency` — the map that says which resource feeds which
+track — was **empty**, so `GetGathererProficiencyLevel` returned 0 for every node and both bonuses
+multiplied by zero.
+
+The map is authored now, on the `ResourceManagerComponent` of `BP_MythicGameState`:
+
+| Resource tag | Track |
+|---|---|
+| `Destructible.Tree` | Woodcutting |
+| `Destructible` (what rocks currently carry) | Mining |
+
+Two bonuses are now live, both scaling with the matching track's level:
+
+- **+2% gather damage per level** — you fell nodes faster.
+- **+1% chance per level to double the yield** — you get more per node.
+
+**The damage bonus is chunky, not smooth.** Damage is an integer hit count:
+`Max(1, Round(Damage × (1 + 0.02 × Level)))`. With a 1-damage swing you stay at 1 until level 25,
+where the multiplier crosses 1.5 and rounds to 2 — chopping speed doubles in a single step, then
+holds until level 75. It works, but it lands as one big jump rather than steady progress. Worth
+retuning if the jump reads badly in play.
+
+Note this is a **separate mechanism** from the per-level reward tables below. Those tables are
+still design only. This is a flat scaling curve that applies at every level regardless.
+
 Balancing Sheet:
 https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scrollTo=bmVIFhux0cnS&line=2&uniqifier=1
 

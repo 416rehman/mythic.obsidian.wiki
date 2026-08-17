@@ -160,7 +160,8 @@
               "title": "Tag Folder"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
@@ -258,11 +259,11 @@
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
     "Notes/Rune.md",
+    "Notes/Enemies.md",
     "Notes/Affixes.md",
     "Notes/Mythic Items.md",
     "Notes/Incantations.md",
     "Notes/Proficiencies.md",
-    "Notes/Enemies.md",
     "Notes/Talent.md",
     "Notes/Ability.md",
     "Notes/Build Systems.md",

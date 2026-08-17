@@ -103,3 +103,64 @@ Talents are innate to high-rarity weapons. You do not pick them, you find the we
 | **Thornbound Ward** | 25% of damage you take is returned as a 500cm pulse applying 40 Bleed buildup to everything around you. | Retaliation Tank - passive pack seeder | Ironhide, Bulwark and Block turn the incoming damage into a resource; the Vortex monster affix pulling a pack onto you is a jackpot rather than a deat | needs code |
 | **Warden's Chorus** | Allies within 2000cm gain +0.15 OutgoingDamageMultiplier and +6 HealthRegenRate. You gain nothing from this talent while no ally is in range. | Support Aura - the party seat | Pure co-op multiplier: it makes a Chorus of Nine carry hit harder and keeps a Last Ember berserker alive inside their own low-health window. Attuned p | needs code |
 | **Widowmaker's Ledger** | +0.10 OutgoingDamageMultiplier for each DISTINCT status currently on the target (Burn, Bleed, Poison, Slow, Freeze, Stun), capped at +0.40. Against a target with no status at all y | Afflictionist - the status-stacking generalist | Wants every Apply-on-hit prefix at once and pairs with the damage-vs-afflicted suffix and Venomancer/Kindling/Frostbite together. In co-op it is the b | needs code |
+
+---
+
+## Authored talents
+
+16 talents built, on top of the 4 that already existed. Pool is 20.
+
+A talent is granted by the weapon, so it should do something an **[[Affixes|affix]] cannot**. A
+talent that is just "+35% axe damage" is an affix wearing a costume. Every one below fires on an
+event instead.
+
+They reuse the proc system (`FMythicTriggerSpec`), same as trigger [[Rune|runes]] — so they took
+no new code.
+
+### Condition-gated
+
+The interesting ones. The proc gate can require **weather, time of day or season**, so a weapon
+can be asleep most of the time and terrifying under the right sky.
+
+| Talent | Only when | Does | Rarity |
+|---|---|---|---|
+| Stormcaller's Toll | Rain | 25% on hit — Stun | Epic |
+| Sunwrought | Clear | 30% on hit — Burn | Epic |
+| Snowbound Executioner | Snow | 28% on hit — Freeze | Epic |
+| Gloomtithe | Overcast | 35% on hit — Poison, full threshold in one hit | Legendary |
+| Nightfeeder | Night | 45% on kill — Bleed within 5.5m | Legendary |
+| Dawnbreaker | Morning | 40% on crit — Burn | Epic |
+| Winter's Due | Winter | 30% on hit — Freeze | Legendary |
+| Harvest Reaper | Autumn | 40% on kill — Poison within 5m | Epic |
+
+This is the best emergence-per-effort in the whole item system. A Sunwrought sword is a different
+weapon at noon than in the rain, and [[Weather and Combat|weather already changes damage]] on top
+of that — so Clear weather boosts burn **and** switches the talent on. Two systems agreeing
+without either knowing about the other.
+
+Winter's Due and Harvest Reaper are season-gated, which means a weapon can be genuinely
+out of season. That is a strong pull toward keeping a second loadout.
+
+### Always on
+
+| Talent | Fires on | Does | Rarity |
+|---|---|---|---|
+| Bloodwake Reaper | kill | 40% — Bleed within 6m | Legendary |
+| Emberwake | kill | 35% — Burn within 5m | Epic |
+| Winterkiller | kill | 30% — Freeze within 5m | Legendary |
+| Opening Wound | crit | 50% — Bleed | Rare |
+| Skullcracker | crit | 25% — Stun | Legendary |
+| Hoarfrost Edge | crit | 30% — Freeze | Epic |
+| Thornmail Oath | taking damage | 30% — Bleed within 3.5m | Epic |
+| Wyrdward | **your death** | Stun everything within 7m | Mythic |
+
+`MinRarity` gates each talent, so a Common weapon never rolls Wyrdward.
+
+### Not built: stat talents
+
+The design set also had weapon-class stat talents — "+35% axe damage, +45% bleed on hit,
+−5% dodge". Those were **not** authored as talents on purpose. The talent system grants an
+ability, not an effect, and more importantly a flat stat bonus is what affixes are for. Those
+designs are better as guaranteed core affixes on the weapon.
+
+## Related

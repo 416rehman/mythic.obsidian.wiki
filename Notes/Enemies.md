@@ -177,3 +177,98 @@ Monster affixes are bought from a budget that widens with enemy tier and regiona
 ## Related
 
 [[NPC]] · [[Regions]] · [[Reactions and Status Combos]] · [[Rune]] · [[Death]] · [[Level]]
+
+---
+
+## Wildlife ecology — the food chain (2026-08-17)
+
+Creatures are separate from enemies. They run as MASS entities under the Living World, and they hunt each other.
+
+### The aggression matrix
+
+`DT_CreatureAggression` scores how much each species wants to attack each other species, 0 to 1. It is wired on
+`DA_LivingWorldSettings.CreatureAggressionMatrix`.
+
+This one asset matters more than it looks. **Every other Living World asset has a code default; this one does
+not.** While it was unset, every cross-species lookup returned 0 — no predator ever hunted anything, and the
+wilderness was a static diorama of animals ignoring each other.
+
+There are 18 species across 6 biomes, defined in code (`MythicCreatureDefaults::GetCodeDefaultSpecies`). The rows
+are **directed and stay within a biome**, because a predator only hunts what shares its habitat.
+
+| Biome | Who hunts whom |
+|---|---|
+| Plains | Coyote→Deer 0.70, Coyote→Boar 0.30, Boar→Deer 0.10 |
+| Forest | Wolf→Stag 0.80, Bear→Stag 0.50, Bear→Wolf 0.30, Wolf→Bear 0.15 |
+| Mountain | Cougar→Goat 0.80, Cougar→Ram 0.50, Ram→Goat 0.10 |
+| Wetland | Croc→Heron 0.70, Croc→Boar 0.60, Boar→Heron 0.05 |
+| Wasteland | Hyena→Jackal 0.40, Hyena→Vulture 0.30, Jackal→Vulture 0.25 |
+| Desert | Jackal→Antelope 0.60, Jackal→Scorpion 0.20, Scorpion→Antelope 0.10 |
+
+**Prey is expressed by omission.** Deer, stags, goats, herons and antelope have no rows at all, because an absent
+pair reads 0. That is cleaner than writing out dozens of explicit zeroes, and it means adding a predator is a
+one-row change.
+
+A few pairs run both ways on purpose. Bear→Wolf is 0.30 while Wolf→Bear is 0.15 — that is competition rather than
+predation. A bear drives off a wolf pack readily; a pack rarely commits to a bear. The wasteland has no clean chain
+at all, just scavengers squabbling: the vulture attacks nothing and is harassed by both hyena and jackal.
+
+### Why this is worth having
+
+Nobody scripts a hunt. A wolf pack brings down a stag because the numbers say it should, and the player who notices
+that learns to follow predators to find prey, and that a fresh kill draws scavengers. That is emergent hunting
+strategy with zero scripted content behind it.
+
+### Not visible yet
+
+`EmbodiedCreatureClass` is unset, so creatures currently exist only as MASS entities with no visible actor. The
+ecology runs; you just cannot watch it.
+
+Turning that on needs a mesh-bearing creature Blueprint, and it is the project's biggest actor-count and bandwidth
+risk — embodiment converts cheap entities into fully replicated actors. The caps that guard it
+(`MaxCreatureActors` 12, `MaxEmbodiedActors` 40, `MaxCreaturesPerBiomeCell` 6) are at their defaults and must not
+be raised in the same change. Do it on its own, with profiling.
+
+## Related
+
+[[Codex]] · [[Loot]] · [[NPC]] · [[Resource]]
+
+---
+
+## The practice dummy had no health (fixed 2026-08-17)
+
+`Pawn_Dummy` — the reference enemy everything else is measured against — had an **empty list of starting effects**.
+Nothing set its health at all, so it ran on the raw attribute default.
+
+`GE_LifeDefaults` (500 max health, 250 current) already existed and is exactly the asset for this. It simply was
+not attached to anything. Now it is.
+
+## Weapon damage does not match anyone's health
+
+Worth knowing before tuning anything:
+
+| | |
+|---|---|
+| Player health | 500 |
+| Enemy health | 500 |
+| Fall damage cap | 100 |
+| **John's Weapon** (Mythic, top rarity) | **35–50 damage** |
+| Every other weapon | 12,000–65,000 damage |
+
+Damage is `Power x DamagePerHit` and Power starts at 1, so a 24,000 weapon kills a 500-health target about fifty
+times over per swing — and enemies hitting back do the same to you.
+
+John's Weapon is the only weapon whose numbers fit the health values, and the only one with level scaling set,
+which makes it look like the intended reference rather than the outlier. The other twelve agree with each other
+and with nothing else.
+
+**Nothing has been rescaled.** That is twelve items of hand-authored content, and real spawned enemies seed their
+stats from per-NPC data that has not been surveyed — they may not use the 500 baseline at all. The proposed
+divide-by-1000 table is in `docs/BACKLOG.md` for whoever makes that call.
+
+### Careful: the damage "percentage" flag
+
+Every weapon had its damage roll flagged as a percentage. It is not — damage is applied as a flat number, and the
+flag only affects the tooltip, where it multiplies by 100. A 24,000 weapon would have displayed **2,400,000%**.
+
+All 13 are now flagged correctly. No damage value changed.

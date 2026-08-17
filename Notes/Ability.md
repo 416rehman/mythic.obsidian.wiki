@@ -62,3 +62,150 @@ Abilities are Q/E actives with cooldowns. Only 2 equipped, so each is an identit
 | **Splitting Haft** | An arc cleave (110 degrees, 300cm, 1.05x damage) that RICOCHETS: if any struck target dies within 2.0s of the hit, the cleave re-fires automatically from that corpse's location at  | Chain-clear axe — pack shredder | A Toxic Bloom clear (Poison spread in 300cm) or a Blood Boil spread (Bleed in 250cm) leaves exactly the dense, simultaneously-dying cluster the chain  | needs code |
 | **Tempest Call** | For 30s, forces local weather to a chosen state (Rain, Snow or Clear) within a 4000cm radius, then reverts. 120s cooldown. The choice is made at cast time. | Weather theorycrafter — party enabler | The META-ability of the weather system. A Frostbite/Chillbrand party calls Snow (freeze x1.15, plus free Slow on freeze which arms Deep Freeze). A Kin | needs code |
 | **Venom Cloud** | Places a persistent 400cm gas volume at the aim point (max cast 1400cm) for 8.0s. Hostiles inside gain +20 Poison buildup/sec and take 0.10x weapon damage/sec. 22s cooldown. | Zoning plaguebearer | 20/sec beats the 6/sec decay by more than triple, so the entire volume sits pinned at 100 Poison waiting for a partner to DETONATE Toxic Bloom (x1.15  | needs code |
+
+---
+
+## The 16 built
+
+Abilities are Q/E actives. **Only 2 equipped at a time**, so each one has to be an identity pick,
+not a small upgrade. Earned from quests, tomes and [[Proficiencies|proficiency]] milestones — never
+from a level. See [[Level]].
+
+All of them carry a full status mapping, so whatever your on-hit rolls produce actually lands and
+can feed a [[Reactions and Status Combos|reaction]].
+
+### Sweeps — arc in front of you
+
+| Ability | Targets | Reach | Arc | For |
+|---|---|---|---|---|
+| Cleave | 5 | 250 | 120° | the default |
+| Wide Swing | 8 | 300 | 200° | crowds in front |
+| Whirlwind | 10 | 275 | 360° | surrounded |
+| Precise Thrust | 1 | 420 | 30° | one target, long reach |
+| Riposte Slash | 3 | 200 | 90° | 3 charges, 4s recharge — spam |
+
+Riposte Slash is the odd one: small and weak, but it has **charges**. That makes it the ability
+for a status build, because three cheap hits roll your on-hit chances three times.
+
+### Blasts — radial
+
+| Ability | Radius | Centred on | For |
+|---|---|---|---|
+| Ground Slam | 350 | you | tight, safe |
+| Nova | 400 | you | the default |
+| Shockwave | 700 | you | big, no target cap |
+| Maelstrom | 600 | your target | reach out 12m |
+| Meteor | 500 | where you aim | ranged, 20m |
+
+Meteor is the only genuinely ranged option in the set. Maelstrom centres on a target instead, so
+it hits a back line without you walking into it.
+
+### Dashes — mobility that hurts
+
+| Ability | Distance | Hit radius | Targets | For |
+|---|---|---|---|---|
+| Bull Rush | 450 | 260 | uncapped | short, wide, plough through a group |
+| Dash Strike | 600 | 175 | uncapped | the default |
+| Shadowstep | 950 | 120 | 2 | 2 charges — reposition twice |
+| Phase Lunge | 1250 | 100 | 1 | cross the field, hit one thing |
+
+The trade is always the same: the further you go, the less you hit on the way.
+
+### Defensive
+
+Evade and Block. Both are self-contained and need no content.
+
+## Cooldowns
+
+Reach and area are paid for in seconds. The bigger the swing, the longer the wait.
+
+| Cooldown | Abilities |
+|---|---|
+| 5s | Precise Thrust |
+| 6s | Cleave |
+| 7s | Ground Slam |
+| 8s | Dash Strike |
+| 9s | Wide Swing, Bull Rush |
+| 10s | Nova |
+| 11s | Phase Lunge |
+| 12s | Whirlwind |
+| 13s | Maelstrom |
+| 14s | Meteor |
+| 16s | Shockwave |
+
+**Riposte Slash and Shadowstep have no cooldown effect on purpose.** They use *charges* instead —
+3 and 2 respectively, refilling on a timer. That is a different feel: burst then dry, rather than
+steady drip. Charges are what make Riposte Slash the status-build pick, because three quick hits
+roll your on-hit chances three times in a row.
+
+Each cooldown is its own effect granting its own tag, so abilities never share a cooldown by
+accident. The engine already supports a shared group block through `CooldownCategoryTag` if we
+ever want a family to share one.
+
+## Stamina costs
+
+Out of a 100 stamina pool. Reach and area cost more, same as cooldowns.
+
+| Cost | Abilities |
+|---|---|
+| 10 | Riposte Slash |
+| 12 | Precise Thrust |
+| 15 | Cleave |
+| 16 | Shadowstep |
+| 18 | Ground Slam |
+| 20 | Dash Strike |
+| 22 | Wide Swing, Bull Rush |
+| 25 | Nova |
+| 26 | Phase Lunge |
+| 28 | Whirlwind |
+| 30 | Maelstrom |
+| 32 | Meteor |
+| 35 | Shockwave |
+
+**Two limits, not one.** The cooldown says how often you may use an ability. Stamina says how
+many you can use *in a row*, across both slots. So a big-and-big loadout (Shockwave + Meteor,
+67 stamina) drains you in two casts, while a cheap pair can keep going. That is the real reason
+to think about your two picks together instead of separately.
+
+Costs go through the project's own stamina cost object, which means **`StaminaCostReduction`
+applies**. The `Windrunner` [[Rune|rune]] (+20% cost reduction) is a genuine build enabler, not a
+small stat — it moves you a whole extra cast per bar.
+
+Running out shows the standard cost-failure notify, so the player gets told why nothing happened.
+
+## Crowd control now stops casting (2026-08-17)
+
+Being stunned or frozen used to stop you **walking** and nothing else. You could still cast all 16 skills while
+hard crowd-controlled. Every stun and freeze in the game was doing half its job.
+
+### Why nothing could stop them
+
+Every skill had **completely empty tag containers**. No identity tag, no blocked-activation tags, nothing.
+
+That is worse than it sounds. A skill with no tags cannot be referred to by anything: no other ability can cancel
+it, nothing can block it, and the ability-tag relationship mapping has nothing to match against. The skills were
+invisible to the rest of the ability system.
+
+### The fix
+
+Every skill now carries its own `Skill.*` tag, taken from the skill registry so the two can never drift apart.
+
+Then one rule, in `DA_AbilityTagRelationships`: anything tagged `Skill` cannot activate while the caster has
+`GAS.Debuff.Stunned` or `GAS.Debuff.Frozen`. Tag matching is hierarchical, so that single line covers all sixteen
+skills and any skill added later.
+
+**Terrified is not on that list.** It means "takes more damage", not "cannot act". It reads like a crowd control
+but it is not one.
+
+### Where to add more rules
+
+`DA_AbilityTagRelationships` is the one place to express "this ability blocks / cancels that one" without editing
+either ability. Movement skills cancelling each other is the obvious next entry — but that needs playtesting to
+decide, not reading.
+
+## Still missing
+
+- No ability icons.
+- No ability selection UI.
+
+## Related

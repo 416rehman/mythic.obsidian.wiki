@@ -141,3 +141,167 @@ it needs a migration pass, not just a data edit.
 ## Related
 
 [[Proficiencies]] · [[Rune]] · [[Ability]] · [[Talent]] · [[Regions]] · [[Attribute]] · [[NPC]]
+
+---
+
+## The shipping level is nearly empty (found 2026-08-17)
+
+`GameDefaultMap` is `/Game/Mythic/Levels/IslandMap/IslandMap_WP`. Until this was checked, that level contained
+**no PCG spawners, no NPCs and no crafting station**.
+
+There are two island levels and it matters which one you are looking at:
+
+| | `IslandMap_WP` (ships) | `IslandMap_Lab` (test) |
+|---|---|---|
+| Vegetation spawner | none → **1 placed** | 1 |
+| Rock spawner | none → **1 placed** | 1 |
+| Crafting station | none → **1 placed** | 1 |
+| Settlements | 2 | 2 |
+
+All the gameplay content had been built in the **Lab**. The map the game loads had terrain, water, sky, two
+settlements and static meshes. Nothing to gather, nothing to fight, nothing to craft at.
+
+That is worth stating plainly because it changes how you read every other doc in this wiki: a system can be
+correctly wired end to end and still do nothing, because the actor that drives it is not in the shipping map.
+
+### What is placed now
+
+Three actors under the outliner folder `Gameplay/StarterArea`:
+
+- `VegetationSpawner_Main` — carries the tree and shrub PCG graphs
+- `RockSpawner_Main` — carries the rock PCG graph
+- `CraftingStation_Start` — near the PlayerStart
+
+**The crafting station works.** All seven recipes now have somewhere to run.
+
+### PCG still produces nothing
+
+The spawners are placed, their graphs are assigned, generation completes — and they output zero points. No
+instances appear.
+
+Both spawner Blueprints use a **Box root component that ships at 32 half-extent**, i.e. a 64-unit cube. PCG only
+generates inside that box, so the boxes were raised to a 128 m footprint. That was necessary but not sufficient.
+
+Ruled out: graph assignment, missing landscape, missing layer definitions, and zeroed density knobs — the spawners
+carry sensible densities and the landscape defines `mud`, `grass`, `beach`, `dirt`, `rockysand`.
+
+One real misconfiguration was found and fixed: the PCG components were **not partitioned**
+(`bIsComponentPartitioned = false`) in a World Partition map. Turning that on created a
+`PCGPartitionGridActor`, which is the correct structure. It still produced no instances.
+
+The remaining answer is inside the graph. Something between `GetLandscapeData` and the mesh spawner culls every
+point. Finding it needs the PCG graph editor with a debug object selected: open `PCG_RockSpawner`, set
+`RockSpawner_Main` as the debug object, and watch the point count after `SurfaceSampler_1` and after each of the
+three `DensityFilter` nodes. Whichever one drops it to zero is the cause — most likely a landscape layer weight
+that was never painted.
+
+### A trap worth knowing
+
+`find_actors` only sees actors in **loaded** World Partition cells. Loading `IslandMap_Lab` showed no spawners at
+all, even though they exist there, purely because their cells were not streamed in. To ask "does this level contain
+X", grep `Content/__ExternalActors__/<level>/` on disk instead — that is authoritative.
+
+### NPCs are fine — correcting an earlier claim
+
+This page previously said no NPCs are placed in `IslandMap_WP`, so enemy content was unreachable. **That was
+wrong.**
+
+NPCs are not placed actors. The MASS population system spawns them **at runtime** from the settlement registry and
+territory grid. Looking for placed enemy actors tells you nothing, because that system does not use them.
+
+The configuration is in `/Game/Mythic/LivingWorld/DA_LivingWorldSettings`, and it is wired:
+
+- `embodiedNPCClass` → `Pawn_Dummy_C`, the mesh-bearing base (SKM_Manny + ABP_Manny)
+- `factionSettings` → 3 initial factions
+- `settlementSettings` → max population density 20
+- `territorySettings` → 128×128 grid, 5000 cell size
+
+The two settlements in `IslandMap_WP` supply the spawn cells. So enemy tiers, their loot tables and co-op personal
+loot all work — you just cannot see them in an editor viewport, because nothing spawns until you press play.
+
+**The general trap:** a `UDataAsset`'s class default tells you nothing about the configured instance. Always follow
+the `TSoftObjectPtr` from developer settings to the asset the game actually loads before concluding something is
+unset.
+
+## Related
+
+[[Resource]] · [[Crafting]] · [[Loot]] · [[Regions]]
+
+---
+
+## Secrets — placed 2026-08-17
+
+Five `AMythicSecretVolume` now sit in `IslandMap_WP` under the outliner folder `Gameplay/Secrets`. Standing in one
+fires a discovery sting, a camera shake and controller rumble, and pays out — with no quest marker anywhere.
+
+| Secret | Needs first |
+|---|---|
+| Sunken Idol | — |
+| Hollow Stump | — |
+| Cliff Cache | — |
+| Drowned Shrine | Sunken Idol |
+| Keeper's Lantern | Drowned Shrine |
+
+The last two are **chained**. That is the whole point of having more than one: the third find teaches you that
+secrets lead to secrets, which is a lesson you cannot deliver with a single hidden chest.
+
+Each grants a level-scaled loot roll from the global table plus +250 renown, so exploring feeds the reputation
+ladder and the vendor discount.
+
+### Two things worth not breaking
+
+**`bGlobalOneShot` must stay `false`.** It is the class default and every one of the five was verified false after
+placing. `true` means only the first player on the server *ever* finds that secret, and every other player is
+permanently locked out — which breaks the co-op promise outright.
+
+**Leave `RevealCueTag` unset.** It falls back to `GameplayCue.World.SecretRevealed`, whose notify already exists
+and is fully populated. Setting it points at nothing.
+
+### Why five, and why these
+
+Finding all five satisfies the Delver achievement (`Stat.Secrets.Found` ≥ 5), which was unreachable before this —
+nothing in the world granted secrets at all. Verified in code that a reveal records that counter before placing
+anything.
+
+They were placed by coordinate onto traced ground, not chosen by eye. They are on valid terrain, but nobody has
+confirmed they sit anywhere *interesting* — behind a waterfall, under an overhang, inside a tree cluster. That
+wants a pass in the viewport.
+
+---
+
+## PCG — the island had no trees (fixed 2026-08-17)
+
+For a long stretch the tree and rock PCG generated **nothing** in the shipping level. Everything built on top of
+gathering — materials, crafting, tools, the whole trade economy — had no source of raw material in the world it
+actually ships in.
+
+### What was wrong
+
+Both the tree and rock graphs take the **min and max height** of the surface they sample, so they can normalise
+height into 0–1 before comparing it against the height cutoff. Both pairs of nodes had **no output name set**, so
+they worked out the answer and then had nowhere to put it.
+
+Everything downstream read an attribute that was never created, got nothing, and the density filter threw away
+every point.
+
+The log said it plainly — *"could not create attribute 'None'"* — which is worth remembering: when a PCG node
+complains about an attribute called **None**, it means a name field is blank, not that a value is missing.
+
+Naming the four nodes `MinZ` / `MaxZ` fixed it. Nothing else in either graph needed touching, because the
+downstream nodes all read "whatever the last node made".
+
+**Result: 0 points → 493 instances in a single partition cell.** Around 70 pines, 23 rocks and a few hundred
+foliage variants. All 34 resource components came up correctly configured, so the gather tiers and tool gates
+authored earlier are live.
+
+### The landscape cache would not have shipped
+
+The PCG world actor's landscape cache was set to **never serialize**. That is fine in the editor, where the cache
+is rebuilt as you work — and useless in a packaged build, which gets an empty cache and silently samples nothing.
+
+It is now set to serialize at cook. Worth knowing because the failure only appears in a packaged build: the world
+looks correct in the editor right up until you ship it.
+
+## Related
+
+[[Resource]] · [[Crafting]] · [[Trading]]

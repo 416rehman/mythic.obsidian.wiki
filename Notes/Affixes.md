@@ -102,11 +102,24 @@ Power" is not.
   asset check errors out. Adding the tiered pool is additive and safe.
 - Chance attributes clamp to 0–1, so roll ranges are fractions.
 
+## Pools
+
+Three pools exist:
+
+| Pool | Defs |
+|---|---|
+| Weapon | 21 |
+| Armour | 40 |
+| Accessory | 40 |
+
+Six weapons are wired to the weapon pool, one per class (sword, axe, dagger, spear, hammer,
+sickle). Each also carries a **guaranteed core affix** for its own class damage, so a sword
+always helps a sword build even before random affixes roll.
+
 ## Still to do
 
-- Only weapons have a pool. Armour and accessories need their own, with defensive affixes.
-- `JohnsWeapon` has no affix fragment at all, so it can never roll anything.
-- No affix pool covers armour or accessories yet.
+- No armour or accessory **items** exist yet, so those two pools have nothing to roll on.
+- `JohnsWeapon` has no affix fragment, so it can never roll anything.
 
 
 ---
