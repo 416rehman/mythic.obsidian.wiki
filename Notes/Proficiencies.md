@@ -1,5 +1,36 @@
 Proficiency rewards usually include base attribute increases/decreases, passives, and crafting unlocks. If the player already has the crafting unlock, give them XP instead in the same proficiency track.
 
+## Proficiencies are the skill system
+
+There is no separate skill system and no skill points. **Proficiency tracks are the skill
+tracks**, and their milestones are how you unlock capability. See [[Skill]].
+
+You get better at a thing by doing it. The track then hands you something for it:
+
+- attribute growth (each track raises themed attributes as it levels),
+- capability unlocks — a [[Perk]] slot, an [[Ability]] slot, extra [[Rune]] slots, more backpack
+  space, camping, fast travel,
+- recipes,
+- and titles.
+
+Nothing here is bought with a currency and nothing is gated on player [[Level|level]]. Level is
+a derived readout of these tracks, so gating on it would be circular.
+
+### Open question: which tracks exist
+
+The code has **12** tracks: Combat, Mining, Woodcutting, Harvesting, Hunting, Fishing, Farming,
+Cooking, Alchemy, Crafting, Construction, Trading.
+
+The design drawings also name **Exploration**, **Craftsman**, **Travel** and **Backpack**.
+Craftsman is Crafting under another name. Backpack is not an activity — it is a reward, so
+backpack size should be a milestone on a carrying-related track rather than a track of its own.
+
+**Recommendation:** add **Exploration** and **Travel** as real tracks. Both are things players
+actually do for hours, and both have obvious milestone rewards (discovery radius, fast travel,
+camping, mount handling). That needs two new attribute pairs in C++.
+
+---
+
 ## Implementation status (2026-08-17)
 
 12 proficiency attributes exist in code. Until now only 3 had definition assets, and only
