@@ -262,9 +262,23 @@ John's Weapon is the only weapon whose numbers fit the health values, and the on
 which makes it look like the intended reference rather than the outlier. The other twelve agree with each other
 and with nothing else.
 
-**Nothing has been rescaled.** That is twelve items of hand-authored content, and real spawned enemies seed their
-stats from per-NPC data that has not been surveyed — they may not use the 500 baseline at all. The proposed
-divide-by-1000 table is in `docs/BACKLOG.md` for whoever makes that call.
+### The dummy IS every enemy
+
+`Pawn_Dummy` is not a practice target. It is set as **`EmbodiedNPCClass`** in the living-world settings, so it is
+the class the world spawns for every NPC that becomes physical — up to 40 at a time. Giving it health gave every
+enemy in the game health.
+
+That also settled the scale question: normal enemies have **500** health. A boss at the very top of tier and party
+scaling reaches about 14,700, and nothing else comes close.
+
+### Weapons were rescaled
+
+Every weapon except John's was doing 12,000–65,000 against 500-health enemies — fifty times overkill per swing, in
+both directions. All eleven were divided by exactly 1000, keeping every ratio between them intact.
+
+A Bearded Waraxe now takes roughly 8–20 hits to kill a normal enemy. Tools stay deliberately terrible as weapons.
+
+The numbers are coherent on paper. **None of it has been played.**
 
 ### Careful: the damage "percentage" flag
 
