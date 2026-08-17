@@ -222,7 +222,6 @@ together, because half the value is in the pairings.
 
 ---
 
-# Domain I - Core combat loops
 
 # Domain I - Core combat loops
 
@@ -617,7 +616,6 @@ Rule-breakers. One per weapon at most, and each should reshape a whole build.
 
 ---
 
-# Domain II - Elements, chains and reactions
 
 # Domain II - Elements, chains and reactions
 
@@ -774,7 +772,6 @@ The **reaction-detonation build** applies as many statuses as it can and lives o
 
 ---
 
-# Domain III - Weapons, tempo and stance
 
 # Domain III - Weapons, tempo and stance
 
@@ -911,7 +908,6 @@ Long fights against one strong enemy: familiarity, reading, and punishing what t
 
 ---
 
-# Domain IV - Defence, survival and risk
 
 # Domain IV - Defence, survival and risk
 
@@ -1050,7 +1046,6 @@ and four of these are solo-only by design so that playing alone is a build choic
 
 ---
 
-# Domain V - Movement, the world and the hunt
 
 # Domain V - Movement, the world and the hunt
 
@@ -1183,7 +1178,6 @@ and four of these are solo-only by design so that playing alone is a build choic
 
 ---
 
-# Domain VI - Greed, professions and survival
 
 # Domain VI - Greed, professions and survival
 
@@ -1324,7 +1318,6 @@ and four of these are solo-only by design so that playing alone is a build choic
 
 ---
 
-# Domain VII - Spectacle, curses and capstones
 
 # Domain VII - Spectacle, curses and capstones
 
@@ -1442,7 +1435,6 @@ and four of these are solo-only by design so that playing alone is a build choic
 
 ---
 
-# Domain VIII - Armour and non-weapon slots
 
 # Domain VIII — Armour and the non-weapon slots
 
