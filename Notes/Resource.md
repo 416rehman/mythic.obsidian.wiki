@@ -47,3 +47,41 @@ Shrubs can be foraged instantly by using a sickle.
 Mushrooms (1-3) Rare - Edible
 
 Coal: Uncommon - "Fossil fuel, essential for blacksmithing and heating."
+
+---
+
+## Harvest Commons & Node Tiers — IMPLEMENTED (2026-08-16)
+
+Gathering is no longer a bottomless faucet. Two systems now run at the node-destruction chokepoint
+(`UMythicResourceManagerComponent::AddToDestroyedResources`):
+
+### Node tiers (`UMythicResourceISM::ResourceTier`)
+A per-node richness index, authored on the ResourceISM.
+- **Yield** scales with tier — a richer node drops proportionally more (the node's `OnKillRewards` is granted
+  `TierYieldMultiplier(Tier)` times).
+- **Respawn** scales with tier — a richer node regrows *slower*.
+- `ResourceTier = 0` is the neutral default: yield ×1, respawn = `DefaultRespawnDelay`. Unauthored nodes behave
+  exactly as before.
+
+### Harvest pressure (tragedy of the commons)
+Every harvest registers with `UMythicRegionalPressureSubsystem`. Hammering one grove or vein repeatedly:
+- **drops its yield** for everyone in that cell,
+- **lengthens its regrowth**, and
+- can **gate respawn entirely** while the cell is exhausted.
+
+Fallow cells recover over time. This is a co-op tension by design — a party that strip-mines one spot makes it
+worse for the whole party, so spreading out is the profitable play. Inert until depletion weights are configured
+(master switch: `bHarvestPressureEnabled`).
+
+### Gathering proficiency XP
+Requires **no code** — it is pure data. A node earns Mining / Woodcutting / Harvesting XP when:
+1. the ResourceISM carries a `ResourceType` tag (e.g. `Destructible.Ore.Iron`),
+2. `FGatheringProficiencyConfig::ResourceToProficiency` maps that tag → a `UProficiencyDefinition`, and
+3. the node's `OnKillRewards.XPReward` points its `ProficiencyDef` at the same track.
+
+Proficiency level already feeds back into gathering: bonus damage per level (faster nodes) and a per-level chance
+to double the yield roll.
+
+### Tool gating
+`UMythicResourceISM::RequiredToolTag` exists and is honored by `FMythicGatherRules::CanGather`. An empty tag means
+"anything gathers it" (today's behaviour). See [[Proficiencies]].

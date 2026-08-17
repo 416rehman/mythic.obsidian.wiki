@@ -71,12 +71,12 @@
             "id": "dc917dd8f6e6aaef",
             "type": "leaf",
             "state": {
-              "type": "release-notes",
+              "type": "excalidraw",
               "state": {
-                "currentVersion": "1.11.4"
+                "file": "Drawings/_PlayerSystems.md"
               },
-              "icon": "lucide-book-up",
-              "title": "Release Notes 1.11.4"
+              "icon": "excalidraw-icon",
+              "title": "_PlayerSystems"
             }
           }
         ],
@@ -143,8 +143,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -241,6 +240,7 @@
   },
   "active": "dc917dd8f6e6aaef",
   "lastOpenFiles": [
+    "Drawings/_ItemizationExploration.md",
     "Notes/Regions.md",
     "Notes/Governments.md",
     "Notes/Ability.md",
@@ -265,7 +265,6 @@
     "Drawings/_PlayerSystems.svg",
     "Drawings/_ItemizationGear.md",
     "Drawings/_ItemizationFishing.md",
-    "Drawings/_ItemizationExploration.md",
     "Drawings/_ItemizationCrafting.md",
     "Drawings/_ItemizationCooking.svg",
     "Drawings/_ItemizationCooking.md",
