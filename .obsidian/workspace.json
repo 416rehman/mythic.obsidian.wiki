@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Regions.md",
+                "file": "Notes/Incantations.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Regions"
+              "title": "Incantations"
             }
           }
         ],
@@ -257,6 +257,7 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Regions.md",
     "Notes/Incantations.md",
     "Notes/Incantations.md.tmp.1248.7850538f8f55",
     "Notes/Weather and Combat.md",
@@ -285,7 +286,6 @@
     "Drawings/_InventoryV2.svg",
     "Notes/Item.md",
     "Notes/Level.md",
-    "Notes/Regions.md",
     "Notes/NPC.md",
     "Notes/Enemies.md",
     "Notes/Feedback and Game Feel.md",

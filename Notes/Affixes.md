@@ -106,7 +106,7 @@ Power" is not.
 
 - Only weapons have a pool. Armour and accessories need their own, with defensive affixes.
 - `JohnsWeapon` has no affix fragment at all, so it can never roll anything.
-- No affix pool covers [[Rune]]s or gear sets yet.
+- No affix pool covers armour or accessories yet.
 
 ## Related
 

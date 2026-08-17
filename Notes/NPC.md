@@ -243,7 +243,7 @@ everything at once.
 | Who | Unlocks |
 |---|---|
 | Warriors | [[Ability]] — Q/E actives |
-| Wizards | [[Battlecry]] — witchcraft and incantations |
+| Wizards | [[Incantations]] — witchcraft and incantations |
 | Archaeologists | [[Rune]] |
 
 Each gives a beginner version. More come from levelling or from other NPCs of the same type.
@@ -278,5 +278,5 @@ people who no longer exist.
 
 ## Related
 
-[[Enemies]] · [[Regions]] · [[Level]] · [[Ability]] · [[Battlecry]] · [[Rune]] ·
+[[Enemies]] · [[Regions]] · [[Level]] · [[Ability]] · [[Incantations]] · [[Rune]] ·
 [[Crime and Reputation]] · [[Governments]]
