@@ -1,98 +1,125 @@
-#gameplay 
-The player only has XP property, this has to be converted to a player level, and vice versa. The formula is similar to Division 1's leveling where if player is level 1, then to reach level 2, the player XP must be atleast 1000 + (1000 * (2-1)) = 2000. Then for the player to reach level 3, they need atleast the all the previous level XPs, in this case 2000 (for level 2) added to 1000 + (1000 * (3-1)), in the end to reach level 3 the player must have 2000+3000=5000 xp. 
+#gameplay
 
-```js
-//Converts a level such as 3 to its base XP. Level 1 starts at 0 xp 
-function levelToXp(level) { 
-	let baseXp = 1000; 
-	let xp = 0; 
-	for (let i = 1; i < level; i++) { 
-		xp += baseXp + (baseXp * (i - 1)); 
-	} 
-	return xp; 
-} 
+# Level
 
-//Converts a given XP amount, such as 2562, to its corresponding level 
-function xpToLevel(xp) { 
-	let baseXp = 1000; 
-	let level = 1; 
-	while (xp >= baseXp) {
-		xp -= baseXp + (baseXp * (level - 1)); 
-		level++; 
-	} 
-	return level; 
-} 
+## There is no XP bar
 
-// Calculate xp needed from currentXP to reach desired level 
-function xpRequiredToReachLevel(currentXp, desiredLevel) { 
-	return levelToXp(desiredLevel) - currentXp; 
-} 
+The old design here — a single XP pool, quests as the main source, a Division-style curve —
+is scrapped. It does not exist in the game.
 
-// Calculate xp needed from currentXP to reach next level 
-function xpRequiredToNextLevel(currentXp) { 
-	let currentLevel = xpToLevel(currentXp); 
-	return levelToXp(currentLevel + 1) - currentXp; 
-}
-```
+**All progression is [[Proficiencies|proficiency]] progression.** You get better at things by
+doing them. Chopping wood raises Woodcutting. Killing raises Combat. There is no generic
+experience you can spend or grind separately from an activity.
 
-The main source of XP for leveling up is Quests. Quests can have one of the following types of XP rewards:
-- **Fixed XP:** Grants fixed amount of XP. MUST HAVE A LEVEL REQUIREMENT to enforce the fixed XP amount does not result in the player ending up with more than 1 level-up upon completion.
-- ~~**Dynamic XP:** Automatically grants the XP needed to reach the level cap by the time all Dynamic XP quests are completed. Never grants more than 1 level, so level requirement is not necessary to enforce the granted XP is not too much.~~
+Player level still exists, but it is **derived, not earned**. It is a readout of how far along
+you are overall. You never "gain XP" toward it — it moves because a proficiency moved.
 
-~~## Dynamic Leveling
-The quests will give dynamic XP based on how much XP is needed for the player to reach the level cap. This is achieved by dividing the amount of remaining dynamic-leveling quests with the xp needed by the player to reach the level cap. XP gained from quests will NEVER grant multiple levels, it will always be capped to the next level's 90%. 
+---
 
-~~For example, if player has 400XP (Level 1), and a quest they are doing is going to grant them 10000XP (this will result in them being level 4, granting them 3 levels at once), this 10000XP will be clamped to make sure it only grants them XP upto 90% of their next level, which is level 2 (because the player is level 1 at the moment), so at the end of the quest, they will be granted enough to reach 90% of level 2.~~ 
+## How level is calculated
 
-***NOTE:** ~~While the quest will only grant XP to bring the player XP to upto 90% of the NEXT level, the player may have earned more XP while doing the quest such as combat XP, opening chests and other actions, and this may result in them getting enough XP to bring their XP to 100% of the NEXT level, thus granting them more than 1 level.~~*
+1. Take all 12 proficiencies.
+2. Take a weighted average of them.
+3. Apply a breadth multiplier.
+4. Map the result onto 1–60.
 
+Level = `floor((OverallXp / OverallXpMax) × 60)`, clamped to at least 1.
 
+### Weights
 
-```js
-const clamp = (number, min, max) => Math.max(min, Math.min(number, max)); 
-function xpRewardOfQuest(levelCap, totalQuests, finishedQuests, playerXP){ 
-	return clamp(xpRequiredToReachLevel(playerXP, levelCap)/(totalQuests - finishedQuests), 0, xpRequiredToReachLevel(playerXP, xpToLevel(playerXP) + 1)*0.9) 
-} 
+Not all tracks count equally toward level.
 
-let levelCap = 40
-let totalQuests = 50 
-let playerXP= 400 
-let finishedQuests = 0
+| Weight | Tracks |
+|---|---|
+| 2.2 | Combat |
+| 2.0 | Mining, Woodcutting, Hunting |
+| 1.8 | Crafting, Construction |
+| 1.5 | Fishing, Harvesting, Farming, Trading |
+| 1.3 | Alchemy |
+| 1.0 | Cooking |
 
-/** This function should simulate how much xp is granted to the player, console.log the output in a nice table like format */ 
-function simulateQuestCompletion() { 
-	console.log({levelCap, totalQuests, playerXP, finishedQuests})
-	for (let i = finishedQuests + 1; i <= totalQuests; i++) { 
-		let questXP = xpRewardOfQuest(levelCap, totalQuests, finishedQuests, playerXP); 
-		playerXP += questXP; 
-		finishedQuests += 1; 
-		console.log(`Quest ${i}: XP Reward: ${questXP}, XP Total: ${playerXP}, Level: ${xpToLevel(playerXP)}`); 
-		let actionXP = 0
-		while (Math.random() > 0.5) {
-			actionXP += Math.random() * 100
-		}
-		if (actionXP > 0) {
-			playerXP += actionXP;
-			console.log(`ActionXP: XP Reward: ${actionXP}, XP Total: ${playerXP}, Level: ${xpToLevel(playerXP)}`); 
-		}
-	} 
-}
+### Breadth bonus
 
-const reset = () => {
-	levelCap = 40
-	totalQuests = 50 
-	playerXP= 400 
-	finishedQuests = 0
-}
+The curve deliberately rewards being well-rounded:
 
-simulateQuestCompletion()
-```
+- 3 or more tracks above 75% → +15%
+- 6 or more above 50% → +10%
+- 9 or more above 25% → +5%
 
-## Important
-- ~~Total Quests MUST be greater than levelCap. (if level cap is 40, make sure there are atleast 40 quests)~~
-- On every level up, 
-   - they **heal** to full
-   - and their **skill-tree** is checked for any skills they haven't unlocked yet, and skill points are rewarded. I.e if level cap is 10, and there are 30 locked skills, and the players current level is 4, the player is rewarded (int) (30/(10-4)) skill points to make sure they get all the skill points they will need by the time they hit level cap. If there are no skill points to be unlocked, no skill points are rewarded.
-- Enemies spawn with levels according to their region. I.e a level 20 region will spawn level 20 enemies.
-- Regions will always be upscaled to the player level, but never downscaled. I.e if the region is level 10, and the player is level 20, the region will be upscaled to level 20.
-- The upscaling of regions is to ensure the player constantly has a challenge, and meaningful loot drops from enemies.
+These stack, so a genuinely broad character gets up to +30%.
+
+### One-trick penalty
+
+If you have exactly one track above 75% and no more than two above 50%, you take **−20%**.
+
+---
+
+## What level is for
+
+Level is a gate, not a power stat. Your actual power comes from proficiencies, gear, [[Perk]]s
+and [[Talent]]s. Level only decides what is unlocked:
+
+- **Perk slots** at levels 1, 5, 10 and 15. Four total.
+- **Skill unlocks** — each [[Skill]] has an unlock level. Evade and Cleave at 1, Block at 3,
+  Nova at 5, Dash Strike at 8.
+- **Loot rarity curves** read your level.
+- **Paragon** takes the overflow once you cap.
+
+Perk slots only ever go **up**. The unlock is monotonic, so a slot can never be taken back.
+
+---
+
+## Why it works this way
+
+This is the Skyrim answer, not the Diablo answer. You do not choose to level. You level because
+you have been living in the world. A player who spends a week farming, cooking and trading is
+progressing just as truly as one who spends it killing, and both see the same number move.
+
+It also means the number is honest. Level is literally "how much of this game have you actually
+engaged with", which is a more useful thing to show than "how much time did you spend in
+combat".
+
+Note that **the world does not scale to this number** — see [[Regions]]. Level gates your own
+unlocks and nothing else.
+
+---
+
+## Known problem: specialists are punished hard
+
+This needs a decision.
+
+The weights total about 20. Combat is 2.2 of that. So a player who maxes **only** Combat and
+ignores everything else reaches roughly 11% of the total, then takes the −20% one-trick
+penalty on top. That lands them around **level 6 of 60**.
+
+At level 6 they have two perk slots and cannot unlock Dash Strike. A dedicated fighter is
+locked out of fighting tools because they refused to go fishing.
+
+That is probably too harsh. Three options:
+
+1. **Accept it.** The game is explicitly about living in the world, not just fighting. Breadth
+   is the point, and the penalty is doing its job.
+2. **Gate combat unlocks on Combat proficiency instead of overall level.** Skills and perks
+   that are combat tools key off the Combat track; general unlocks stay on overall level. This
+   keeps breadth valuable without walling off a specialist.
+3. **Soften the curve.** Drop the one-trick penalty and raise Combat's weight so a pure
+   fighter lands around level 20 rather than 6.
+
+Option 2 is the most in keeping with the rest of the design — it is the same "you get good at
+what you do" rule, applied consistently. Worth doing.
+
+## Second problem: level can move down
+
+Level is a ratio against `OverallXpMax`, and that maximum is computed from the per-track maxima.
+Raise any track's max level in a data asset and **every existing character's level drops**,
+because the denominator grew and their total did not.
+
+Perk slots are safe — they never un-unlock. But displayed level, loot rarity and skill
+availability would all shift under existing saves.
+
+So: **treat per-track max levels as frozen once players exist.** If a track's max has to change,
+it needs a migration pass, not just a data edit.
+
+## Related
+
+[[Proficiencies]] · [[Perk]] · [[Skill]] · [[Talent]] · [[Regions]] · [[Attribute]] · [[NPC]]

@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Perk.md",
+                "file": "Notes/NPC.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Perk"
+              "title": "NPC"
             }
           }
         ],
@@ -257,6 +257,9 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Level.md.tmp.1248.0d029c23eef7",
+    "Notes/Proficiencies.md",
+    "Notes/Perk.md",
     "Notes/Regions.md.tmp.1248.1579c9349339",
     "Notes/NPC.md.tmp.1248.61f1167abf35",
     "Notes/Feedback and Game Feel.md",
@@ -274,17 +277,14 @@
     "Notes/Proficiencies.md.tmp.1248.717c08b7bf17",
     "Notes/Resource.md",
     "Notes/Glossary.md",
-    "Notes/Proficiencies.md",
     "Notes/Wishlist.md",
     "Notes/Perk.md.tmp.1248.c18d9ee6d13c",
-    "Notes/Perk.md",
     "Notes/Feedback and Game Feel.md.tmp.1248.387bebe1be9a",
     "Notes/Reactions and Status Combos.md.tmp.1248.b150337d2cb8",
     "Notes/Weather and Combat.md.tmp.1248.cc592951a5a8",
     "Notes/Weather and Combat.md.tmp.1248.55002c8a75ec",
     "Home.md.tmp.1248.a662ddf872b3",
     "Notes/Perk.md.tmp.1248.1db339363a7f",
-    "Notes/Reactions and Status Combos.md.tmp.1248.d359282f5d63",
     "Drawings/_ItemizationExploration.md",
     "Notes/Governments.md",
     "Notes/Ability.md",
