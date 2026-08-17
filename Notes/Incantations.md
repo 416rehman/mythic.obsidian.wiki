@@ -122,6 +122,184 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 Everything. There is a `Resolve` attribute and nothing else. No word assets, no grammar
 resolution, no UI. The full word lists are being designed now.
 
+
+---
+
+## Full catalogue
+**121 entries.** The word lists below combine into thousands of spells. That is the point.
+
+### Grammar resolution rules
+
+| Name | Resolve | What it does |
+|---|---|---|
+| **G1 — The three-slot sentence** | n/a | Every incantation is exactly EVENT + MODIFIER + EFFECT, in that order, spoken as three syllables. The EVENT decides WHEN and produces an FIncantationPulse. The MODIFIER consumes the Pulse and produces an FIncantationResolution (wh |
+| **G2 — What an EVENT passes (FIncantationPulse)** | n/a | Instigator (always the caster's ASC), EventTarget (AActor*, MAY BE NULL), EventLocation (FVector), EventMagnitude (float, normalized so 1.0 = the baseline case for that event), EventTags (FGameplayTagContainer — weapon family, sta |
+| **G3 — What a MODIFIER passes (FIncantationResolution)** | n/a | Targets (TArray<TWeakObjectPtr<UAbilitySystemComponent>>), DurationSeconds (0 = instant), MagnitudeScalar (float), MaxStacks + StackPolicy, InternalCooldownSeconds, bInverseOnEventTarget. The effect's final number is always: BaseM |
+| **G4 — Resolve cost formula** | n/a | TotalResolve = EventCost + ModifierCost + EffectCost − HarmonyDiscount, with a floor of 3. HarmonyDiscount = 1 if all three words share at least one ThemeTag (Fire, Frost, Blood, Beast, Sky, Toil, Bond, Void), else 0. Cost is a RE |
+| **G5 — Nonsense rule: empty target set** | n/a | If the modifier resolves ZERO targets, its authored EmptySetFallback fires: Silent (nothing happens, Resolve stays reserved), Caster (redirect to self), or NearestActor (redirect to the closest non-caster actor, ALLY OR ENEMY, no  |
+| **G6 — Nonsense rule: duration coercion** | n/a | Instant payloads (heal, damage, detonate, cleanse, drain, buildup) given a DURATION modifier become a periodic GE pulsing every 1.0s, with per-pulse magnitude divided by ceil(Duration) so TOTAL output is conserved. Duration payloa |
+| **G7 — Nonsense rule: domain mismatch = Discordant** | n/a | Each effect word declares a TargetDomain (PlayerOnly / AnyASC / SelfOnly). Targets that don't accept the payload are SKIPPED, not converted. If every target is skipped on first fire, the incantation is permanently flagged DISCORDA |
+| **G8 — Nonsense rule: the system never corrects your sign** | n/a | A buff payload resolved onto an enemy target set BUFFS THE ENEMY. A debuff resolved onto allies DEBUFFS ALLIES. There is no faction sanity pass anywhere in the pipeline. The grammar is literal, always. |
+| **G9 — Recursion, ICD and stacking guards** | n/a | An incantation can never re-trigger itself. Cross-incantation chain depth is capped at 2 per frame. Every incantation carries a hard 0.25s internal cooldown floor regardless of words. Two bound spells applying the SAME effect word |
+| **G10 — Discovery and word sources** | n/a | On acquiring a word the player sees: its NAME, its CLASS (Event/Modifier/Effect), its Resolve cost, and its ThemeTag Whisper (one word: Blood, Frost, Bond, Void...). HIDDEN: its actual mechanic. A word's own text is revealed perma |
+
+### Event words
+
+| Name | Resolve | What it does |
+|---|---|---|
+| **FUS** | 1 Resolve | Fires on kill. EventTarget = null (victim is gone); EventLocation = victim's death location; EventMagnitude by tier: Normal 1.0, Superior 1.5, Elite 2.0, Champion 3.0, Boss 5.0. EventTags carry the victim's family and tier. |
+| **KRAHN** | 2 Resolve | Fires on landing a CRITICAL hit. EventTarget = the struck enemy; EventMagnitude = crit damage ÷ your average non-crit hit (typically 1.5–3.0). |
+| **VOTH** | 1 Resolve | Fires when you take damage. EventTarget = the attacker; EventMagnitude = damage taken ÷ your MaxHealth (so a big hit is a big number). |
+| **SEK** | 3 Resolve | Fires when your Health crosses below 35% of MaxHealth. 30s internal cooldown. EventTarget = the actor that dealt the crossing blow; EventMagnitude = 2.0 flat. |
+| **DRUN** | 1 Resolve | Fires on landing a hit with a SWORD. EventTarget = the struck enemy; EventMagnitude = 1.0. |
+| **GAAR** | 1 Resolve | Fires on landing a hit with an AXE or HAMMER (heavy family). EventTarget = the struck enemy; EventMagnitude = 1.0, or 1.6 if the hit was a heavy/charged attack. |
+| **NIIS** | 1 Resolve | Fires on landing a hit with a DAGGER or SICKLE (light family). EventTarget = the struck enemy; EventMagnitude = 0.6 (light hits are individually small). |
+| **THAAL** | 1 Resolve | Fires on landing a hit with a SPEAR. EventTarget = the struck enemy; EventMagnitude = 1.0, or 1.5 if the target was more than 3m away when hit. |
+| **ZUN** | 2 Resolve | Fires when YOU apply a status effect (any Status.Type.*) that lands buildup on a target. EventTarget = the afflicted enemy; EventMagnitude = buildup applied ÷ 100; EventTags carry the status type. |
+| **RAAK** | 3 Resolve | Fires when YOU trigger a REACTION. EventTarget = the reacting enemy; EventMagnitude = the reaction's own multiplier (Toxic Bloom 1.15, Blood Boil 1.35, Brittle 1.45, Rupture 1.60, Shatter 2.00, Deep Freeze 1.20); EventTags carry t |
+| **OSS** | 2 Resolve | Fires when you successfully avoid a hit — a DodgeChance proc or a dodge-roll i-frame negation. EventTarget = the attacker whose blow you avoided; EventMagnitude = 1.0. |
+| **HRUN** | 2 Resolve | Fires on a successful block or parry. EventTarget = the blocked attacker; EventMagnitude = 1.0, or 2.0 on a parry (perfect-timing block). |
+| **MAAL** | 1 Resolve | Fires when you activate a Skill in the Q or E slot. EventTarget = the skill's primary target if it has one, else null; EventMagnitude = the skill's cooldown ÷ 10s (long-cooldown skills carry more weight). |
+| **YOL** | 2 Resolve | Fires each time a BURN tick lands on an enemy YOU afflicted. EventTarget = the burning enemy; EventMagnitude = 0.5 (ticks are small and frequent). |
+| **QETH** | 2 Resolve | Fires when an enemy dies within 8m that YOU did not kill — an ally's kill, an environmental death, or a monster infighting death. EventTarget = null; EventLocation = the death location; EventMagnitude by the victim's tier as with  |
+| **VAHL** | 3 Resolve | Fires when an ALLY within 20m drops below 50% Health. 8s per-ally internal cooldown. EventTarget = the wounded ally; EventMagnitude = 1.0 + (their missing health fraction). |
+| **BOR** | 2 Resolve | Fires when an ally lands a killing blow on an enemy you had contributed to — a combo-assist credit. EventTarget = null; EventLocation = the ally; EventMagnitude = 1.0, doubled to 2.0 if the kill came from a REACTION you set up. |
+| **TUUR** | 2 Resolve | Fires on entering combat — first hostile contact after 10s of peace. EventTarget = the nearest hostile; EventMagnitude = 1.0, or 2.0 if the nearest hostile is Elite or better. |
+| **LOK** | 1 Resolve | Fires on leaving combat — 10s with no hostile action given or received. EventTarget = null; EventMagnitude = 1.0. |
+| **SHUL** | 2 Resolve | Fires when the weather CHANGES TO an authored state — the word is bound to one of Rain / Snow / Clear / Overcast at the moment you first learn it, and cannot be rebound. EventTarget = null; EventMagnitude = 1.0. |
+| **NAHT** | 1 Resolve | Fires at nightfall or at daybreak — authored to one of the two when learned. EventTarget = null; EventMagnitude = 1.0. |
+| **GRAV** | 1 Resolve | Fires on harvesting a resource node — Mining, Woodcutting, or Harvesting. EventTarget = null; EventLocation = the node; EventMagnitude = the node's quality tier (1.0 common ore/wood, up to 3.0 for rare veins). |
+| **WEN** | 1 Resolve | Fires when you land a fish. EventTarget = null; EventMagnitude = the catch's rarity (1.0 common → 4.0 legendary catch). |
+| **KAAL** | 1 Resolve | Fires on completing a craft, a cook, or an alchemy batch. EventTarget = null; EventMagnitude = the output item's rarity (Common 1.0 → Mythic 5.0). |
+| **ZAHKRII** | 1 Resolve | Fires on equipping or swapping a weapon. 5s internal cooldown. EventTarget = null; EventMagnitude = the equipped weapon's rarity (Common 1.0 → Mythic 5.0). |
+| **UND** | 2 Resolve | Fires the moment your Stamina reaches 0. 6s internal cooldown. EventTarget = null; EventMagnitude = 1.5. |
+| **PAAZ** | 2 Resolve | Fires on acquiring an item of Epic rarity or better. EventTarget = null; EventMagnitude = Epic 1.0, Legendary 2.0, Mythic 4.0. |
+| **MORO** | 3 Resolve | Fires when a Superior-or-better enemy comes within 15m. Once per enemy per combat. EventTarget = that enemy; EventMagnitude = Superior 1.0, Elite 1.5, Champion 2.0, Boss 3.0. |
+
+### Modifier words
+
+| Name | Resolve | What it does |
+|---|---|---|
+| **ROH** | 1 Resolve | Targets SELF. Duration 3s. MagnitudeScalar 1.0. No gates. EmptySetFallback: n/a (self always resolves). |
+| **VAAK** | 2 Resolve | Targets SELF. Duration 10s. MagnitudeScalar 0.6. |
+| **DIIN** | 3 Resolve | Targets SELF. Duration: until you take ANY damage, capped at 30s. MagnitudeScalar 1.4. |
+| **KEST** | 1 Resolve | Targets SELF. Duration 0 (instant — one application, coerced to 1.0s for attribute payloads per rule G6). MagnitudeScalar 2.5. |
+| **HAAS** | 4 Resolve | Targets SELF. Duration 6s per stack, refreshed on re-fire. Stacks to 5. MagnitudeScalar 0.35 per stack (1.75 at full stacks). |
+| **TIID** | 4 Resolve | Targets SELF. Duration 3s, but the remaining duration DOUBLES each time the incantation re-fires within its own window, capped at 12s. MagnitudeScalar 0.8. |
+| **SUL** | 2 Resolve | Targets THE EVENT TARGET. Duration 5s. MagnitudeScalar 1.0. EmptySetFallback: SILENT. |
+| **MEY** | 1 Resolve | Targets THE EVENT TARGET. Duration 0 (instant). MagnitudeScalar 2.0. EmptySetFallback: SILENT. |
+| **AAN** | 3 Resolve | Targets ALL ENEMIES within 6m of EventLocation. Duration 5s. MagnitudeScalar 0.5. EmptySetFallback: SILENT. |
+| **VULON** | 4 Resolve | Targets ALL ENEMIES within 12m of EventLocation. Duration 8s. MagnitudeScalar 0.3. EmptySetFallback: SILENT. |
+| **NAHKRIIN** | 2 Resolve | Targets THE NEAREST OTHER ACTOR — ally or enemy, whichever is physically closest, WITH NO FACTION CHECK. Duration 10s. MagnitudeScalar 1.2. EmptySetFallback: SILENT. |
+| **QAHNAARIN** | 3 Resolve | Targets THE HIGHEST-TIER ENEMY within 20m (ties broken by current health). Duration 6s. MagnitudeScalar 1.1. EmptySetFallback: SILENT. |
+| **GOL** | 4 Resolve | Targets ALL ALLIES within 15m, INCLUDING YOURSELF. Duration 6s. MagnitudeScalar 0.7. EmptySetFallback: n/a (you are always in the set). |
+| **VIING** | 3 Resolve | Targets ALL ALLIES within 15m, EXCLUDING YOURSELF. Duration 8s. MagnitudeScalar 1.3. EmptySetFallback: SILENT. |
+| **FEIM** | 3 Resolve | Targets SELF for 4s at MagnitudeScalar 1.0, AND applies the arithmetic INVERSE of the same payload to the EVENT TARGET for 4s. Sets bInverseOnEventTarget. EmptySetFallback for the inverse half: SILENT (the self half still lands). |
+| **ZII** | 5 Resolve | Targets SELF. Duration: PERMANENT until you die, zone out, or unbind the incantation. Hard cap of ONE stack — re-firing does nothing. MagnitudeScalar 0.25. |
+| **LAAS** | 3 Resolve | Targets SELF. Duration 5s. MagnitudeScalar scales inversely with your health: 0.5 at full HP, 1.0 at 60%, 2.0 at 20% or below. |
+| **KRIID** | 3 Resolve | Targets SELF. Duration 5s. MagnitudeScalar scales with your CURRENT health: 2.0 at full HP, 1.0 at 60%, 0.5 at 20%. |
+| **VEN** | 2 Resolve | Targets SELF. Duration 6s. MagnitudeScalar ×1.5 when the live weather matches this word's authored weather tag (Rain/Snow/Clear/Overcast, fixed at learn time), ×0.5 otherwise. |
+| **SOS** | 2 Resolve | Targets SELF. Duration 8s. MagnitudeScalar ×2.0 at night, ×0.5 during the day. |
+| **MID** | 3 Resolve | Targets SELF. Duration 5s. MagnitudeScalar = (number of DISTINCT status effects currently on the EVENT TARGET) × 1.0, capped at 4.0. If the event has no target, scalar is 0. |
+| **NUS** | 2 Resolve | Targets SELF. Duration 5s. MagnitudeScalar 2.2. Hard 10s internal cooldown on the whole incantation. |
+| **RII** | 4 Resolve | Targets SELF. Duration 20s. MagnitudeScalar 0.4. Additionally the payload RE-APPLIES as a pulse every 2s for the duration (10 pulses). |
+| **DAAR** | 1 Resolve | Targets SELF. Duration 5s. MagnitudeScalar 1.0. Gate: only a 40% chance to resolve at all on any given fire. |
+| **KAAZ** | 2 Resolve | Targets YOUR SUMMONED, RAISED, or TAMED creature (raised undead, tamed mount) if one exists. Duration 10s. MagnitudeScalar 1.5. EmptySetFallback: SILENT. |
+| **ONIK** | 3 Resolve | Targets SELF. Duration 6s. MagnitudeScalar = (hostiles within 10m) × 0.35, capped at 5 hostiles (1.75). |
+| **WULD** | 2 Resolve | Targets SELF. Duration 2s. MagnitudeScalar 3.0. |
+| **PRUZAH** | 3 Resolve | Targets THE EVENT TARGET if it is an ALLY; otherwise targets SELF. Duration 8s. MagnitudeScalar 0.9. EmptySetFallback: CASTER. |
+
+### Effect words
+
+| Name | Resolve | What it does |
+|---|---|---|
+| **DA** | 1 Resolve | +10% Armor (multiplied by the resolution scalar) for the resolved duration. TargetDomain: AnyASC. |
+| **KRO** | 2 Resolve | +12% Power. TargetDomain: AnyASC. |
+| **HAH** | 3 Resolve | +15% AttackSpeed. TargetDomain: AnyASC. |
+| **ZIIL** | 3 Resolve | +0.08 CriticalHitChance (a flat +8 percentage points on the [0,1] fraction). TargetDomain: AnyASC. |
+| **RUTH** | 3 Resolve | +25% CriticalHitDamage. TargetDomain: AnyASC. |
+| **MUL** | 4 Resolve | +10% OutgoingDamageMultiplier. TargetDomain: AnyASC. |
+| **NAAL** | 4 Resolve | −8% IncomingDamageMultiplier. TargetDomain: AnyASC. |
+| **AHRK** | 3 Resolve | +20% MaxShield AND instantly refills Shield to the new maximum. TargetDomain: AnyASC. |
+| **GEIN** | 2 Resolve | +200% ShieldRegenRate. TargetDomain: AnyASC. |
+| **QO** | 2 Resolve | +0.15 ApplyBurnOnHitChance. TargetDomain: AnyASC. |
+| **SLEN** | 2 Resolve | +0.15 ApplyBleedOnHitChance. TargetDomain: AnyASC. |
+| **VOKUL** | 2 Resolve | +0.15 ApplyPoisonOnHitChance. TargetDomain: AnyASC. |
+| **IIZ** | 2 Resolve | +0.15 ApplyFreezeOnHitChance. TargetDomain: AnyASC. |
+| **STRUN** | 2 Resolve | +0.15 ApplyStunOnHitChance. TargetDomain: AnyASC. |
+| **VUR** | 1 Resolve | +0.15 ApplySlowOnHitChance. TargetDomain: AnyASC. |
+| **FAAS** | 2 Resolve | +0.15 ApplyTerrifyOnHitChance. TargetDomain: AnyASC. |
+| **AAV** | 2 Resolve | +0.20 ApplyWeakenOnHitChance. TargetDomain: AnyASC. |
+| **GRAH** | 3 Resolve | +25% IncreasedDamageToEnemiesUnderStatusEffects. TargetDomain: AnyASC. |
+| **HIN** | 2 Resolve | +20% DecreasedDamageFromEnemiesUnderStatusEffects. TargetDomain: AnyASC. |
+| **HEIM** | 3 Resolve | Instantly heal 6% of MaxHealth. Built-in 1.0s internal cooldown per source. TargetDomain: AnyASC. |
+| **VOKUN** | 2 Resolve | +HealthRegenRate equal to 1.5% of MaxHealth per second. TargetDomain: AnyASC. |
+| **SAHLO** | 3 Resolve | +30% LifePerHit and +100% LifePerKill. TargetDomain: AnyASC. |
+| **TAHROD** | 4 Resolve | +0.20 DodgeChance. TargetDomain: AnyASC. |
+| **SHAAN** | 2 Resolve | +40% StaminaRegenRate and +25% StaminaCostReduction. TargetDomain: PlayerOnly. |
+| **BEX** | 4 Resolve | +15% CooldownReduction, respecting the MaxCooldownReduction cap. TargetDomain: PlayerOnly. |
+| **FEN** | 2 Resolve | +25% BonusSkillDamage. TargetDomain: PlayerOnly. |
+| **LOT** | 3 Resolve | +20% to the bonus-damage attribute matching your CURRENTLY EQUIPPED weapon family — BonusSwordDamage, BonusAxeDamage, BonusDaggerDamage, BonusSickleDamage, BonusSpearDamage, or BonusHammerDamage. TargetDomain: PlayerOnly. |
+| **TOOR** | 3 Resolve | DETONATE: instantly add 40 buildup of a status the target ALREADY carries (highest current buildup chosen). Does NOT apply a new status. TargetDomain: AnyASC. |
+| **SIL** | 2 Resolve | Instantly apply 35 Frost buildup (Slow). TargetDomain: AnyASC. |
+| **YOR** | 5 Resolve | Deal damage equal to 8% of the target's CURRENT health as unmitigated fire (ignores Armor and resistances). Does not apply Burn. TargetDomain: AnyASC. |
+| **NIR** | 2 Resolve | +25% BonusDamageToSuperiorEnemies. TargetDomain: PlayerOnly. |
+| **ZOK** | 1 Resolve | +12% BonusSprintSpeed. TargetDomain: PlayerOnly. |
+| **GAAN** | 3 Resolve | DRAIN: remove 15 Stamina from the target and grant the same amount to the caster. If the target has no stamina pool, deal 5% of the caster's MaxHealth as damage to it instead. TargetDomain: AnyASC. |
+| **DREM** | 3 Resolve | CLEANSE: remove one status effect from the target (lowest remaining duration first) and grant +25 to the matching *Resistance for the duration. TargetDomain: AnyASC. |
+| **UNSLAAD** | 4 Resolve | +8% MaxHealth AND immediately heal for the added amount, so the new health is real. TargetDomain: AnyASC. |
+| **RAAN** | 2 Resolve | TAUNT: forces the target's aggro onto the caster for the duration, and grants the CASTER +15% Armor while it holds. TargetDomain: AnyASC (enemy-intended). |
+| **ZAAM** | 3 Resolve | MARK: while it holds, ALL ALLIES (including you) deal +10% OutgoingDamageMultiplier against the marked target. TargetDomain: AnyASC (enemy-intended). |
+| **SOVN** | 4 Resolve | While this effect is active, REFUND 2 Resolve to your free pool (raising your reservation headroom). TargetDomain: SelfOnly. |
+| **VOKRII** | 2 Resolve | Doubles the status buildup DECAY rate on the target, from 6/sec to 12/sec. TargetDomain: AnyASC. |
+| **HOKORON** | 3 Resolve | +20% ItemRarityFind and +15% ItemQuantityFind. TargetDomain: PlayerOnly. |
+| **KEIZAAL** | 2 Resolve | +25% ProficiencyXPBonus. TargetDomain: PlayerOnly. |
+
+### Worked spells
+
+| Name | Resolve | What it does |
+|---|---|---|
+| **FUS ROH DA — "Kill, then Stand"** | 3 Resolve (1+1+1) | On kill (FUS) → self for 3s (ROH, ×1.0) → +10% Armor (DA), multiplied by the victim's tier magnitude: +10% off a Normal, +50% off a Boss. The tutorial incantation; the one the game teaches you. |
+| **RAAK VAAK MUL — "Reaction Tithe"** | 9 Resolve (3+2+4) | On triggering a reaction (RAAK, EventMagnitude = the reaction multiplier) → self for 10s (VAAK, ×0.6) → +10% OutgoingDamageMultiplier. Final: +10% × 0.6 × reaction multiplier — roughly +7% off a Toxic Bloom, +10% off a Rupture, +1 |
+| **ZUN MID GRAH — "The Compounding"** | 8 Resolve (2+3+3) | On applying a status (ZUN) → self for 5s, scalar = the number of DISTINCT statuses on that target, capped at 4.0 (MID) → +25% IncreasedDamageToEnemiesUnderStatusEffects. At four statuses: +100%. At one status: +25%. Against a clea |
+| **YOL KEST HEIM — "Ember's Mercy"** | 6 Resolve (2+1+3) | On each Burn tick you caused (YOL, EventMagnitude 0.5) → self, instant (KEST, ×2.5) → heal 6% MaxHealth. Final: 6% × 2.5 × 0.5 = 7.5% MaxHealth per fire, throttled by HEIM's 1s internal cooldown, so up to ~7.5% MaxHealth per secon |
+| **VOTH NAHKRIIN DA — "The Gift" (TRAP)** | 4 Resolve (1+2+1) | On taking damage (VOTH, EventTarget = your attacker) → the nearest other actor, ally OR enemy, for 10s at ×1.2 (NAHKRIIN, no faction check) → +10% Armor. RESULT IN SOLO PLAY: when you get hurt, the enemy hitting you gains +12% Arm |
+| **VAHL VIING SAHLO — "The Empty Vow" (TRAP)** | 9 Resolve (3+3+3) | On an ally within 20m dropping below 50% health (VAHL) → all allies within 15m EXCLUDING you, 8s, ×1.3 (VIING) → +30% LifePerHit and +100% LifePerKill. RESULT IN SOLO PLAY: the event never fires, and even if it did the target set  |
+| **MORO VULON QO — "Warding the Pack" (TRAP)** | 9 Resolve (3+4+2) | When a Superior-or-better enemy comes within 15m (MORO, EventTarget = that enemy, magnitude up to 3.0) → ALL ENEMIES within 12m for 8s at ×0.3 (VULON) → +0.15 ApplyBurnOnHitChance. RESULT: every enemy in a 12-metre sphere gains a  |
+| **TUUR GOL FAAS — "Rout" (SOFT TRAP)** | 8 Resolve (2+4+2) | On entering combat (TUUR, ×2.0 if the nearest hostile is Elite+) → all allies within 15m including you, 6s, ×0.7 (GOL) → +0.15 ApplyTerrifyOnHitChance, so ~+10.5% (or +21% against an Elite opener). The effect works exactly as desc |
+| **KRAHN NUS TOOR — "Fracture"** | 7 Resolve (2+2+3) | On a critical hit (KRAHN, EventMagnitude = crit ÷ average hit, typically 1.5–3.0) → self, 5s window, ×2.2, 10s incantation cooldown (NUS) → detonate: add 40 buildup to the target's highest existing status. Final: roughly 88–130 bu |
+| **QETH GOL AHRK — "Kinship"** | 9 Resolve (2+4+3) | When an enemy dies within 8m that YOU did not kill (QETH, tier magnitude 1.0–5.0) → all allies within 15m including you, 6s, ×0.7 (GOL) → +20% MaxShield and instant refill. Final: +14% MaxShield to the whole party off a Normal kil |
+| **GRAV KEST HOKORON — "The Prospector's Word"** | 5 Resolve (1+1+3) | On harvesting a resource node (GRAV, EventMagnitude = node quality 1.0–3.0) → self, instant (KEST, ×2.5) → +20% ItemRarityFind and +15% ItemQuantityFind, coerced to a 1.0s window by rule G6 — which is precisely the window in which |
+| **WEN VAAK KEIZAAL — "The Angler's Patience"** | 5 Resolve (1+2+2) | On landing a fish (WEN, EventMagnitude = catch rarity 1.0–4.0) → self for 10s (VAAK, ×0.6) → +25% ProficiencyXPBonus. Final: +15% for 10s off a common catch, +60% for 10s off a legendary one. Chain-casting keeps it near-permanent. |
+| **SHUL VEN QO — "Sunwake" (HARMONY)** | 5 Resolve (2+2+2 = 6, −1 Harmony) | When the weather turns CLEAR (SHUL, authored to Clear) → self for 6s, ×1.5 because the weather matches (VEN, authored to Clear) → +0.15 ApplyBurnOnHitChance. Final: +0.225 burn chance for 6s, on top of Clear weather's own burn ×1. |
+| **UND WULD SHAAN — "Second Wind"** | 6 Resolve (2+2+2) | The instant your Stamina hits 0 (UND, EventMagnitude 1.5, 6s ICD) → self for 2s, ×3.0 (WULD) → +40% StaminaRegenRate and +25% StaminaCostReduction. Final: +180% regen and +112% cost reduction for two seconds, every time you bottom |
+
+### Data model
+
+MINIMAL DATA MODEL (three new DataAssets, one component, two POD structs, one pure resolver — deliberately mirroring the existing FMythicTriggerSpec/FMythicTriggerGate and FMythicReactionResolver split so the same authoring model covers gear procs and player spells).
+
+CONVENTION FOR needs_new_code IN THIS DOC: false = the word is PURE DATA once the core system below exists (it binds to an existing GAS_EVENT_* tag or an existing attribute in MythicAttributeSet_*). true = the word additionally needs a NEW broadcast/hook or a NEW payload verb. The core system itself is of course all new.
+
+1) UMythicIncantationWord : UDataAsset — one word.
+   - FGameplayTag WordTag (Witchcraft.Word.Event.Fus / .Modifier.Roh / .Effect.Da) — stable identity, save key.
+   - EMythicWordClass WordClass { Event, Modifier, Effect } — VISIBLE to the player pre-discovery.
+   - FText DisplayName; TSoftObjectPtr<UTexture2D> Icon; FText HiddenDescription (revealed on first fire).
+   - int32 ResolveCost; FGameplayTagContainer ThemeTags (Witchcraft.Theme.Fire/Frost/Blood/Beast/Sky/Toil/Bond/Void) — ThemeTags drive the Whisper hint AND the Harmony discount.
+   - FText WhisperHint (one word, shown pre-discovery).
+   - Union-by-class payload structs below; only the one matching WordClass is authored.
+
+2) FMythicIncantEventSpec (on Event words)
+   - FGameplayTag TriggerEvent — an existing GAS_EVENT_* where possible (KILL, DMG_DELIVERED, DMG_RECEIVED, ITEM_EQUIPPED, ITEM_ACQUIRED, HEAL_*), else a NEW Witchcraft.Event.* tag broadcast by the systems listed under "new broadcasts" below.
+   - FGameplayTagQuery EventGateQuery (weapon family, crit, status type, reaction identity, enemy tier) — reuse FMythicTriggerGate::ShouldFire verbatim for gating.
+   - EMythicEventTargetSource { None, DamageTarget, Attacker, DeathLocation, NearestHostile, WoundedAlly } — how EventTarget is filled.
+   - EMythicMagnitudeSource { Fixed, EnemyTier, DamageFraction, CritRatio, ItemRarity, NodeQuality, ReactionMultiplier, BuildupFraction, SkillCooldown } + float FixedMagnitude.
+   - float InternalCooldownSeconds; FGameplayTag AuthoredVariantTag (for SHUL/NAHT/VEN, fixed at learn time).
+
+3) FMythicIncantModifierSpec (on Modifier words)
+   - EMythicIncantTargetSet { Self, EventTarget, AlliesInclSelf, AlliesExclSelf, EnemiesInRadius, NearestActorNoFaction, HighestTierEnemy, OwnedCreature } + float Radius.
+   - float DurationSeconds (0 = instant); EMythicDurationMode { Fixed, UntilDamaged, Permanent, DoublingOnRefire }.
+   -
+
 ## Related
 
 [[Build Systems]] · [[Rune]] · [[Ability]] · [[Proficiencies]] · [[Reactions and Status Combos]]

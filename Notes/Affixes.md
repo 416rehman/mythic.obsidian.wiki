@@ -183,6 +183,228 @@ Affixes roll on items with named tiers. The tier name is what makes a drop reada
 | **of the Tithe / of the Shared Fortune (suffix)** | Aura: allies within 1200cm gain +0.06 / +0.12 ItemRarityFind. Wearer gains half (+0.03 / +0.06). Slots: Cloak, Amulet, Belt. Tiers: iLvl 30 w4, iLvl 60 w1. | Co-op farm support | Makes ONE player's loot investment benefit the whole group, so a party can designate a single farming-specced member instead of every player crippling | needs code |
 | **of the Vanguard / of the Held Breath (suffix)** | Status buildup YOU apply decays at 3.5/sec instead of 6/sec (tier 1) or 2.0/sec (tier 2), giving a partner a 1.7x / 3x longer window to detonate. Slots: Weapon, Gloves, Belt. Tiers | Co-op setup player / slow-weapon status build | Attacks the 6/sec decay rate, which is the single hardest constraint in the buildup system — this is what makes a SLOW weapon (Hammer, Spear) viable a | needs code |
 
+
+---
+
+## Gems and runewords
+Gems socket into items and grant affixes. An ordered sequence of gem types completes a **runeword** — a bonus the game never announces. 106 entries.
+
+### Gems — Amber (Itemization.Gem.Amber)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Amber** | Woodcutting 4+ (resin) or Alchemy 5 refinement. | +0.03 CooldownReduction. |
+| **Standard Amber** | 3x Chipped Amber + 1 Flux (Crafting 8). | +0.06 CooldownReduction, +0.01 MaxCooldownReduction. |
+| **Flawless Amber** | 3x Standard Amber + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.11 CooldownReduction, +0.02 MaxCooldownReduction. |
+
+### Gems — Amethyst (Itemization.Gem.Amethyst)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Amethyst** | T3 mining nodes (Mining 10+); rare Elite drop. | +0.02 CriticalHitChance. |
+| **Standard Amethyst** | 3x Chipped Amethyst + 1 Flux (Crafting 8). | +0.04 CriticalHitChance, +0.02 DodgeChance. |
+| **Flawless Amethyst** | 3x Standard Amethyst + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.07 CriticalHitChance, +0.03 DodgeChance. |
+
+### Gems — Bloodstone (Itemization.Gem.Bloodstone)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Bloodstone** | Hunting 4+ or any Champion drop. | +2 LifePerHit. |
+| **Standard Bloodstone** | 3x Chipped Bloodstone + 1 Flux (Crafting 8). | +5 LifePerHit, +6 LifePerKill. |
+| **Flawless Bloodstone** | 3x Standard Bloodstone + 1 Prime Flux (Crafting 18, Alchemy 12). | +10 LifePerHit, +12 LifePerKill, +1 HealthRegenRate. |
+
+### Gems — Citrine (Itemization.Gem.Citrine)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Citrine** | Drops in Clear weather; smelted from Fire Ash (Alchemy 4). | +0.05 ApplyBurnOnHitChance. |
+| **Standard Citrine** | 3x Chipped Citrine + 1 Flux (Crafting 8). | +0.10 ApplyBurnOnHitChance, +0.04 BurnResistance. |
+| **Flawless Citrine** | 3x Standard Citrine + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.18 ApplyBurnOnHitChance, +0.08 BurnResistance, +0.05 IncreasedDamageToEnemiesUnderStatusEffects. |
+
+### Gems — Diamond (Itemization.Gem.Diamond)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Diamond** | Champion+ drop, or Mining 14 deep-vein nodes. | +0.08 CriticalHitDamage. |
+| **Standard Diamond** | 3x Chipped Diamond + 1 Flux (Crafting 8). | +0.16 CriticalHitDamage, +0.03 BonusDamageToSuperiorEnemies. |
+| **Flawless Diamond** | 3x Standard Diamond + 1 Prime Flux (Crafting 18, Alchemy 12). ~27 Champion kills or Mining 14 — the most expensive gem in the game. | +0.30 CriticalHitDamage, +0.05 BonusDamageToSuperiorEnemies. |
+
+### Gems — Emerald (Itemization.Gem.Emerald)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Emerald** | Harvesting 3+ (Blightroot nodes) or any swamp Superior enemy. | +0.05 ApplyPoisonOnHitChance. |
+| **Standard Emerald** | 3x Chipped Emerald + 1 Flux (Crafting 8). | +0.10 ApplyPoisonOnHitChance, +0.05 PoisonResistance. |
+| **Flawless Emerald** | 3x Standard Emerald + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.18 ApplyPoisonOnHitChance, +0.08 PoisonResistance, +0.04 IncreasedDamageToEnemiesUnderStatusEffects. |
+
+### Gems — Garnet (Itemization.Gem.Garnet)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Garnet** | Hunting 2+ (skinning Superior beasts); drops from any bleeding enemy you finish. | +0.05 ApplyBleedOnHitChance. |
+| **Standard Garnet** | 3x Chipped Garnet + 1 Flux (Crafting 8). | +0.10 ApplyBleedOnHitChance, +2 LifePerHit. |
+| **Flawless Garnet** | 3x Standard Garnet + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.18 ApplyBleedOnHitChance, +4 LifePerHit, +0.03 CriticalHitChance. |
+
+### Gems — Jade (Itemization.Gem.Jade)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Jade** | Farming 3+ or Woodcutting 3+ (heartwood jade). Never drops in combat. | +0.03 ProficiencyXPBonus. |
+| **Standard Jade** | 3x Chipped Jade + 1 Flux (Crafting 8). | +0.06 ProficiencyXPBonus, +0.03 ItemQuantityFind. |
+| **Flawless Jade** | 3x Standard Jade + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.12 ProficiencyXPBonus, +0.04 ItemRarityFind, +0.06 ItemQuantityFind. |
+
+### Gems — Lodestone (Itemization.Gem.Lodestone)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Lodestone** | Mining 6+ only (magnetite veins). No enemy drops it — a combat-only player must buy it (Trading). | +0.04 ApplySlowOnHitChance, +0.03 ApplyStunOnHitChance. |
+| **Standard Lodestone** | 3x Chipped Lodestone + 1 Flux (Crafting 8). | +0.08 ApplySlowOnHitChance, +0.06 ApplyStunOnHitChance, +0.04 SlowResistance. |
+| **Flawless Lodestone** | 3x Standard Lodestone + 1 Prime Flux (Crafting 18, Alchemy 12). Roughly 27 Chipped = Mining 6 grinding, which is why Lodestone builds are late. | +0.14 ApplySlowOnHitChance, +0.10 ApplyStunOnHitChance, +0.06 SlowResistance, +0.06 StunResistance. |
+
+### Gems — Moonstone (Itemization.Gem.Moonstone)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Moonstone** | Cooking 5+ (moon-salt crystallisation) or night-time Harvesting nodes. | +5 Resolve. |
+| **Standard Moonstone** | 3x Chipped Moonstone + 1 Flux (Crafting 8). | +12 Resolve, +0.04 StaminaCostReduction. |
+| **Flawless Moonstone** | 3x Standard Moonstone + 1 Prime Flux (Crafting 18, Alchemy 12). Cooking-gated, so the party's cook is the party's Moonstone supplier. | +25 Resolve, +0.08 StaminaCostReduction, +0.10 BonusSprintSpeed. |
+
+### Gems — Obsidian (Itemization.Gem.Obsidian)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Obsidian** | Any volcanic node (Mining 1+); cheap and everywhere. | +8 Armor. |
+| **Standard Obsidian** | 3x Chipped Obsidian + 1 Flux (Crafting 8). | +18 Armor, +0.04 DecreasedDamageFromEnemiesUnderStatusEffects. |
+| **Flawless Obsidian** | 3x Standard Obsidian + 1 Prime Flux (Crafting 18, Alchemy 12). | +35 Armor, -0.03 IncomingDamageMultiplier, +0.08 DecreasedDamageFromEnemiesUnderStatusEffects. |
+
+### Gems — Onyx (Itemization.Gem.Onyx)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Onyx** | Elite+ drop only. There is no gathering path to Onyx. | +0.05 ApplyWeakenOnHitChance. |
+| **Standard Onyx** | 3x Chipped Onyx + 1 Flux (Crafting 8). | +0.10 ApplyWeakenOnHitChance, +0.04 IncreasedDamageToEnemiesUnderStatusEffects. |
+| **Flawless Onyx** | 3x Standard Onyx + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.18 ApplyWeakenOnHitChance, +0.06 ApplyTerrifyOnHitChance, +0.08 IncreasedDamageToEnemiesUnderStatusEffects. |
+
+### Gems — Opal (Itemization.Gem.Opal)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Opal** | Fishing 5+ (deep-water pearls) or Alchemy 6 synthesis. No combat drop source. | +20 MaxShield. |
+| **Standard Opal** | 3x Chipped Opal + 1 Flux (Crafting 8). | +45 MaxShield, +1 ShieldRegenRate. |
+| **Flawless Opal** | 3x Standard Opal + 1 Prime Flux (Crafting 18, Alchemy 12). Fishing 5+ gate means a pure melee player must buy Opals from a fisher — the clearest cross-proficiency trade dependency in the gem table. | +90 MaxShield, +1.5 ShieldRegenRate, +0.05 BonusSkillDamage. |
+
+### Gems — Ruby (Itemization.Gem.Ruby)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Ruby** | Drops from any Normal+ enemy and T1 ore nodes (Mining 1+). The floor-currency gem. | +5 Power (flat additive). Exact parity with the shipped UMythicRunewordRegistry::MakeRubyGemAffixes(0). |
+| **Standard Ruby** | 3x Chipped Ruby + 1 Flux at a Gem Bench (Crafting 8). | +10 Power (flat additive). MakeRubyGemAffixes(1). |
+| **Flawless Ruby** | 3x Standard Ruby (=9 Chipped) + 1 Prime Flux (Crafting 18). Prime Flux is an Alchemy 12 reagent, so a pure-combat player must trade for it. | +20 Power (flat additive). MakeRubyGemAffixes(2). Deliberately single-stat — Ruby is the honest baseline every other gem is priced against. |
+
+### Gems — Sapphire (Itemization.Gem.Sapphire)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Sapphire** | Drops from any enemy in Snow weather at 2x rate; T2 mining nodes. | +0.04 ApplyFreezeOnHitChance. |
+| **Standard Sapphire** | 3x Chipped Sapphire + 1 Flux (Crafting 8). | +0.08 ApplyFreezeOnHitChance, +0.04 FreezeResistance. |
+| **Flawless Sapphire** | 3x Standard Sapphire + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.15 ApplyFreezeOnHitChance, +0.08 FreezeResistance, +0.04 SlowResistance. |
+
+### Gems — Topaz (Itemization.Gem.Topaz)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Chipped Topaz** | T2 mining nodes; common drop from Superior enemies. | +0.03 AttackSpeed. |
+| **Standard Topaz** | 3x Chipped Topaz + 1 Flux (Crafting 8). | +0.06 AttackSpeed, +1 StaminaRegenRate. |
+| **Flawless Topaz** | 3x Standard Topaz + 1 Prime Flux (Crafting 18, Alchemy 12). | +0.11 AttackSpeed, +2 StaminaRegenRate, +0.05 StaminaCostReduction. |
+
+### Runewords — 2 gems (conditional / rule-bending)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Frostbind** | 2 sockets. -0.10 AttackSpeed while active. | Sapphire → Sapphire. Your Slow applications also add 20 Freeze buildup, so Deep Freeze (Slow→Freeze) can trigger from a single weapon with no second source. |
+| **Kindleveil** | 2 sockets. | Ruby → Citrine. +0.12 ApplyBurnOnHitChance, and while Clear weather is active +0.08 OutgoingDamageMultiplier. |
+| **Serpentcoil** | 2 sockets. -15 Armor while active. | Emerald → Emerald. Poison you apply stops decaying for 8s after application (decay 6/sec → 0/sec), so partial buildup banks instead of bleeding away. |
+| **Redgrin** | 2 sockets. -0.05 BleedResistance and -0.05 BurnResistance — you become flammable to make them flammable. | Garnet → Ruby. Rupture (Bleed then Burn) multiplier x1.60 → x1.85 for you. The gem order mirrors the reaction order: bleed first, fire second. |
+| **Emberlash** | 2 sockets. -0.05 BurnResistance. | Ruby → Garnet. Blood Boil (Burn then Bleed) multiplier x1.35 → x1.55 and its AoE bleed radius +50%. |
+| **Bloomrot** | 2 sockets. Your own PoisonResistance -0.08. | Emerald → Citrine. Toxic Bloom (Poison then Burn) multiplier x1.15 → x1.40 and its AoE poison also applies 25 Burn buildup, so the bloom can re-detonate itself once per enemy per 10s. |
+| **Cinderrot** | 2 sockets. -0.06 CriticalHitChance. | Citrine → Emerald. There is no Burn→Poison reaction in the table — this word INVENTS one: burning enemies you then poison take 25 Poison buildup per Burn tick, and if Poison completes while Burn is st |
+| **Glassfang** | 2 sockets. Non-crit hits deal x0.85 damage. | Amethyst → Diamond. +0.10 CriticalHitChance, +0.25 CriticalHitDamage, and your crits ignore 25% of enemy Armor. |
+| **Ironwake** | 2 sockets. -0.15 BonusSprintSpeed. | Obsidian → Opal. +30 Armor, and while Shield > 0 your IncomingDamageMultiplier is x0.80. |
+| **Wardlight** | 2 sockets. Your own ShieldRegenRate -25%. | Opal → Moonstone. CO-OP. Your MaxShield is mirrored onto the nearest ally within 15m at 50% value; while that ally holds shield from you, you gain +0.10 OutgoingDamageMultiplier. |
+| **Quarrystone** | 2 sockets. -25% Power while active. | Jade → Jade. +0.20 ProficiencyXPBonus, and Mining/Woodcutting/Harvesting nodes have a 10% chance to drop a Chipped gem of a random type. |
+| **Tideturn** | 2 sockets. -0.10 CriticalHitChance. | Sapphire → Topaz. +0.08 AttackSpeed, and every 4th hit applies 40 Freeze buildup regardless of ApplyFreezeOnHitChance. |
+| **Hollowcall** | 2 sockets. -8 LifePerHit (you give up sustain for spread). | Onyx → Onyx. +0.20 IncreasedDamageToEnemiesUnderStatusEffects, and when a Weakened or Terrified enemy dies the status jumps to all enemies within 8m. |
+| **Windgrace** | 2 sockets. -0.10 MaxCooldownReduction (your cap drops). | Amber → Bloodstone. +0.10 CooldownReduction, and each kill refunds 1.5s from both Q and E cooldowns. |
+| **Ravenmark** | 2 sockets. -30% HealthRegenRate. | Garnet → Bloodstone. Hitting a Bleeding enemy restores 3x your LifePerHit instead of 1x. |
+| **Shardbind** | 2 sockets. -0.10 FreezeResistance. | Sapphire → Lodestone. Freeze then Stun is Shatter — this word raises Shatter x2.00 → x2.35 and extends the surviving stun by 0.75s. |
+| **Deepbind** | 2 sockets. -0.10 SlowResistance. | Lodestone → Sapphire. Slow then Freeze is Deep Freeze — this word makes Deep Freeze also apply 40 Stun buildup on the upgrade, so the Frozen target is one hit from Shatter. |
+| **Lodefall** | 2 sockets. -0.10 StunResistance. | Lodestone → Obsidian. Rain's stun multiplier x1.25 becomes x1.55 for you, and Slow you apply reduces enemy AttackSpeed an extra 15%. |
+
+### Runewords — 2 gems (ships as flat affixes, zero code)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Emberword** | 2 filled sockets on a Rare+ weapon. | Ruby → Ruby. +15 Power on top of both gems' Power. Two Flawless Rubies = 40 gem Power + 15 = 55 Power from two sockets. |
+| **Stoneword** | 2 sockets, both spent on defence. | Obsidian → Obsidian. +45 Armor, -0.04 IncomingDamageMultiplier on top of both gems. |
+| **Keenword** | 2 sockets; Amethyst is a Mining 10+ / Elite-drop gem so this is a mid-game unlock despite being length 2. | Amethyst → Amethyst. +0.06 CriticalHitChance, +0.15 CriticalHitDamage. |
+| **Thriftword** | 2 sockets on your gathering weapon. | Jade → Amber. +0.10 ProficiencyXPBonus, +0.06 ItemRarityFind, +0.05 CooldownReduction. |
+
+### Runewords — 3 gems (Legendary/Mythic host)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Bloodember** | 3 sockets on a Legendary+ weapon. -25% BurnResistance and you take 5% of your own AoE damage. | Garnet → Ruby → Citrine. Blood Boil's AoE bleed also applies 30 Burn buildup, chaining a second Blood Boil once per enemy per 10s, and its radius doubles. |
+| **Shatterspine** | 3 sockets. -0.20 AttackSpeed. | Sapphire → Lodestone → Diamond. Shatter x2.00 → x2.60 with +1.0s stun, and your critical hits against a Frozen enemy auto-apply Stun (no chance roll). |
+| **Toxicwake** | 3 sockets. -40 Armor while a cloud is active. | Emerald → Citrine → Emerald. Toxic Bloom leaves a lingering cloud for 6s applying 25 Poison buildup/sec in 6m. In Overcast (poison x1.10) the bloom multiplier becomes x1.30 for you. |
+| **Sunderquiet** | 3 sockets. -20% ItemQuantityFind — terrified enemies die scattered and you lose loot. | Onyx → Obsidian → Amethyst. Terrified enemies cannot call reinforcements and take +0.35 IncreasedDamageToEnemiesUnderStatusEffects; you gain +0.08 DodgeChance against Terrified targets. |
+| **Kingsbane** | 3 sockets. -30% OutgoingDamageMultiplier against Normal enemies. | Diamond → Ruby → Onyx. +0.40 BonusDamageToSuperiorEnemies, and your first hit on an Elite+ strips one of its monster affixes for 8s. |
+| **Emberwarden** | 3 sockets. -50% HealthRegenRate. | Ruby → Obsidian → Ruby. +25 Power, +40 Armor, and when a hit would drop you below 30% Health you detonate 200 Burn buildup on all enemies within 10m (once per 45s). |
+| **Harvestcant** | 3 sockets. Weapon deals -40% damage. -0.15 ItemRarityFind. | Jade → Moonstone → Jade. CO-OP + NON-COMBAT. +0.35 ProficiencyXPBonus, and every proficiency XP gain you earn also grants 25% of that amount to every ally within 40m — they gain it, you lose nothing. |
+| **Anglerune** | 3 sockets on a weapon that will do nothing in combat. | Jade → Sapphire → Opal. NON-COMBAT. Fishing rare-catch and Farming rare-crop chance +25%; food you cook grants its buff to every ally who eats from your stack at 100% strength (normally self-only); fi |
+| **Vowsworn** | 3 sockets. Solo, only the +40 Resolve applies. | Moonstone → Bloodstone → Moonstone. CO-OP. +40 Resolve, and when an ally detonates a reaction you set up (the existing cross-player detonation assist) you BOTH heal 8% MaxHealth and gain +0.12 Outgoin |
+| **Stormtithe** | 3 sockets. -0.20 StaminaCostReduction. | Topaz → Amber → Topaz. +0.18 AttackSpeed, +0.15 CooldownReduction, and each ability cast grants +0.05 AttackSpeed stacking to 5, lost when that ability comes off cooldown. |
+| **Grimthorn** | 3 sockets. -0.10 CriticalHitChance. | Garnet → Emerald → Garnet. Bleed and Poison on the same enemy each tick at 1.5x, and each tick has a 10% chance to refresh the other's duration. |
+| **Deadweight** | 3 sockets. You cannot dodge at all — not reduced, zero. | Obsidian → Bloodstone → Obsidian. +70 Armor, +15 LifePerHit, IncomingDamageMultiplier x0.75. Your DodgeChance is forced to 0. |
+| **Sicklesong** | 3 sockets, sickle-locked. -30 Armor. | Emerald → Jade → Garnet on a SICKLE. +0.25 BonusSickleDamage, and harvesting a crop or herb while a Poisoned enemy is within 15m yields double and grants +20% Power for 3s. |
+| **Coldforge** | 3 sockets. Your Burn applications are halved. | Sapphire → Obsidian → Amber. Freezing an enemy grants you a shield equal to 10% of MaxShield and refunds 1s of ability cooldown. In Snow (freeze x1.15) the shield is 20%. |
+
+### Runewords — 4 gems (corruption-gated)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Ashmourn** | 4 sockets, which only exist after an item-corruption add-socket. -25% MaxHealth. | Ruby → Garnet → Ruby → Citrine. Burn you apply detonates as Rupture at x1.60 WITHOUT consuming the Bleed — the Bleed persists and can Rupture again. Once per enemy per 6s. |
+| **Winterheart** | 4 corrupted sockets. -0.35 AttackSpeed. | Sapphire → Sapphire → Lodestone → Diamond. Deep Freeze applies to ALL enemies within 8m of the target, and a Shatter on any of them refunds 30 Freeze buildup to every other frozen enemy in range. |
+| **Plaguecrown** | 4 corrupted sockets. You gain 0 LifePerKill (the plague takes the life instead). | Emerald → Onyx → Emerald → Citrine. Poisoned enemies that die spread full Poison AND Weaken to everything within 12m; Toxic Bloom radius +150%. |
+| **Godsplinter** | 4 corrupted sockets. | Diamond → Amethyst → Diamond → Ruby. +0.18 CriticalHitChance, +0.60 CriticalHitDamage. Every critical hit permanently reduces your MaxHealth by 1%, stacking to 20, resetting only on death or a full re |
+| **Oathkeeper** | 4 corrupted sockets. Your own ShieldRegenRate -50%. | Moonstone → Opal → Moonstone → Bloodstone. CO-OP. Every ally within 30m shares one pooled Shield; damage to any linked player drains the shared pool first. With 2+ allies linked, every linked player g |
+| **Worldroot** | 4 corrupted sockets. Weapon deals -60% damage. | Jade → Jade → Moonstone → Opal. NON-COMBAT. All 12 proficiencies gain XP at +50%; each proficiency milestone reached grants one random Standard gem; Construction placements cost 25% fewer materials. |
+| **Tempestclad** | 4 corrupted sockets. Rain's burn penalty also doubles against you: x0.75 → x0.50. | Topaz → Lodestone → Topaz → Amber. Every weather combat modifier on YOUR applications doubles its distance from 1.0: Rain stun x1.25 → x1.50, Snow freeze x1.15 → x1.30, Clear burn x1.15 → x1.30, Overc |
+| **Hollowking** | 4 corrupted sockets. -0.15 DodgeChance. | Onyx → Obsidian → Onyx → Diamond. Weaken and Terrify you apply never expire while you stay within 20m of the target; an Elite+ under BOTH takes +0.50 damage from you. |
+
+### Runewords — weapon-family (2 gems, weapon-locked)
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Swordsong** | 2 sockets. Dead word on any non-sword — the gems still give their stats, the bonus simply never activates. | Ruby → Amethyst on a SWORD. +0.25 BonusSwordDamage, and every 3rd hit of an unbroken combo grants +0.10 CriticalHitChance for 4s. |
+| **Axefall** | 2 sockets. Heavy attacks cost +25% stamina. | Ruby → Obsidian on an AXE. +0.25 BonusAxeDamage, and heavy attacks apply 30 Bleed buildup ignoring ApplyBleedOnHitChance entirely. |
+| **Daggerlight** | 2 sockets. -20 Armor. | Amethyst → Topaz on a DAGGER. +0.25 BonusDaggerDamage, and +0.06 CriticalHitChance against enemies under ANY status effect. |
+| **Sicklewind** | 2 sockets. -0.05 AttackSpeed. | Emerald → Jade on a SICKLE. +0.25 BonusSickleDamage, and Harvesting/Farming yields +20%. |
+| **Spearcall** | 2 sockets. -0.05 DodgeChance. | Topaz → Lodestone on a SPEAR. +0.25 BonusSpearDamage, and Slowed enemies take +0.15 IncreasedDamageToEnemiesUnderStatusEffects from you. |
+| **Hammerfall** | 2 sockets. -0.08 AttackSpeed on an already slow weapon. | Obsidian → Lodestone on a HAMMER. +0.25 BonusHammerDamage, +0.10 ApplyStunOnHitChance, and a Stun landed on a Frozen target (Shatter) also knocks the target down for 1.5s. |
+
+### Socket & gem economy rules
+
+| Name | Cost / pattern | Effect |
+|---|---|---|
+| **Socket count & the 4-gem wall** | Corruption sets FAffixesRuntimeReplicatedData::bCorrupted permanently — no crafting, refining, elevation or affix work on that item ever again. | Weapons/gear roll up to 3 sockets at Legendary/Mythic, accessories up to 2 (FMythicSocketMath::DefaultSocketCountTable). HardCap is 6. Every 4-gem runeword therefore requires USocketsFragment::ServerA |
+| **Exact-order, exact-length matching** | — | MatchRuneword requires the pattern to equal ALL filled sockets exactly: same length, same order, no prefixes, no extras. A 3-socket weapon with 2 gems in it matches only 2-gem words; add a third gem a |
+| **Gem type tag is grade-agnostic** | — | UMythicGemFragment::GemType must be the TYPE leaf (Itemization.Gem.Ruby), never a grade leaf. Grade lives in the GrantedAffixes values and a new Grade byte. This keeps the shipped {Ruby, Ruby} Emberwo |
+| **Grade-gated runewords (MinGradeSequence)** | A 4-gem word costs 4 Flawless gems = ~108 Chipped gems plus 4 Prime Flux. | Add a parallel TArray<uint8> MinGradeSequence to FMythicRunewordPattern (0 = any grade). All 4-gem words require grade 2 (Flawless) in every position; all 3-gem words require grade 1+ in at least the  |
+| **Chisel-out (unsocketing)** | Chisels are Crafting 12 + a Prime Flux each. | ServerUnsocketGem already returns the gem type. Content rule: unsocketing at a Gem Bench destroys the GEM and keeps the item; using a Chisel consumable (Crafting 12) destroys the ITEM and keeps the ge |
+| **Socket colour restriction** | — | USocketsFragment::RolledSocketColor already colours every rolled socket. Content rule: ~15% of Legendary+ drops roll a colour-restricted socket set (e.g. Itemization.Gem.Ruby only), matched hierarchic |
+| **Discovery, never announced** | Nothing mechanical — the cost is that players must experiment or trade knowledge. | Runewords are silent. On first activation, play the existing GC_Item_Corrupted_AddSocket-style cue variant, reveal the name on the tooltip, and record the tag in a per-save DiscoveredRunewords set. Ne |
+| **Gem fusion bench** | 9 Chipped per Standard, 27 Chipped per Flawless, plus 4 Flux and 1 Prime Flux. | 3x Grade N of type T + Flux → 1x Grade N+1 of type T. Flux at Crafting 8, Prime Flux at Crafting 18 + Alchemy 12. Fusion is the ONLY way to Flawless — no Flawless gem drops from any enemy. |
+
 ## Related
 
 [[Item]] · [[Item Composition]] · [[Talent]] · [[Rune]] · [[Ability]] · [[Enemies]] ·
