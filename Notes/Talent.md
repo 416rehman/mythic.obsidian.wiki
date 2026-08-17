@@ -67,6 +67,15 @@ The vocabulary was the real limit, not the list. It knew three verbs, so everyth
 | `LifeSteal` | Heal through the real heal pipeline | Sustain |
 | `RefundCooldown` | Knock seconds off everything cooling down | Uptime / rotation |
 | `CastAbility` | Cast one of your own abilities as the payload | Anything in the ability library |
+| `BonusDamagePct` | Damage as a fraction of the triggering hit | Stays relevant as the build scales |
+| `PullToward` | Drag recipients toward you at N cm/s | **Grouping a pack** when aimed at enemies nearby |
+| `PushAway` | Shove recipients away | Scattering, and buying space when cornered |
+| `DashToTarget` | Move YOU to the event target | Gap-closing off a rule instead of a button |
+
+**Targeting.** A rule also chooses WHO the verb lands on: the event's other party, yourself, the nearest actor of *any*
+faction (no friend/foe check), all allies nearby including you, or all enemies nearby. Composition never corrects your
+sign — a harmful effect aimed at yourself stays aimed at yourself. That is what lets a woven spell be a bad spell, and
+it is why `PullToward` plus "enemies nearby" is the pack-grouping verb rather than a separate mechanic.
 
 **Cheat-death needs no verb.** `GAS.Event.Death.Pre` was declared but never emitted. It now fires on authority *before*
 the death latch commits, then health is re-read. A rule bound to it whose payload heals therefore genuinely prevents the
