@@ -687,20 +687,20 @@ Make a target worse rather than your hit bigger. These are the co-op and setup t
 
 Rule-breakers. One per weapon at most, and each should reshape a whole build.
 
-| Talent | Rarity | Effect | Synergy |
-|---|---|---|---|
-| Ascendant | Mythic | Every fifth stack of anything doubles that stack's value. | Every ramp build |
-| Compounding | Mythic | Each different status on a foe grants +20% damage to it. | Every multi-status build |
-| Perfect Strike | Mythic | Every critical hit is a critical of a critical. | Every crit build |
-| Adamant | Mythic | No single blow can take more than 8% of your health. | Every tank build |
-| Weaponmaster | Mythic | Your weapon counts as every family at once. | Unlocks every family talent |
-| Master of Trades | Mythic | Your lowest proficiency levels at the rate of your highest. | Every non-combat build |
-| Prospector's Curse | Mythic | Everything you find is one rarity higher. Half health. | Every greed build |
-| Cull | Mythic | Foes below 8% health die instantly. | Every finisher build |
-| Sixfold Curse | Mythic | Your strikes cycle every status in order. | Enables Compounding |
-| Echo | Mythic | Your Q ability has a 20% chance to cast twice. | Every ability build |
-| Solstice | Mythic | On the year's longest and shortest days every talent triggers twice. | The calendar event |
-| Martyr's Crown | Mythic | At 1 health you deal triple damage and never regenerate. | The brinkmanship endpoint |
+| Talent             | Rarity | Effect                                                               | Synergy                     |
+| ------------------ | ------ | -------------------------------------------------------------------- | --------------------------- |
+| Ascendant          | Mythic | Every fifth stack of anything doubles that stack's value.            | Every ramp build            |
+| Compounding        | Mythic | Each different status on a foe grants +20% damage to it.             | Every multi-status build    |
+| Perfect Strike     | Mythic | Every critical hit is a critical of a critical.                      | Every crit build            |
+| Adamant            | Mythic | No single blow can take more than 8% of your health.                 | Every tank build            |
+| Weaponmaster       | Mythic | Your weapon counts as every family at once.                          | Unlocks every family talent |
+| Master of Trades   | Mythic | Your lowest proficiency levels at the rate of your highest.          | Every non-combat build      |
+| Prospector's Curse | Mythic | Everything you find is one rarity higher. Half health.               | Every greed build           |
+| Cull               | Mythic | Foes below 8% health die instantly.                                  | Every finisher build        |
+| Sixfold Curse      | Mythic | Your strikes cycle every status in order.                            | Enables Compounding         |
+| Echo               | Mythic | Your Q ability has a 20% chance to cast twice.                       | Every ability build         |
+| Solstice           | Mythic | On the year's longest and shortest days every talent triggers twice. | The calendar event          |
+| Martyr's Crown     | Mythic | At 1 health you deal triple damage and never regenerate.             | The brinkmanship endpoint   |
 
 ---
 
