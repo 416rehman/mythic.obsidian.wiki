@@ -108,38 +108,28 @@ unlocks and nothing else.
 
 ---
 
-## Known problem: specialists are punished hard
+## The specialist problem — solved by not gating on level
 
-This needs a decision.
+A player who maxes **only** Combat reaches about 11% of the weighted total, then takes the −20%
+one-trick penalty. That is around **level 6 of 60**.
 
-The weights total about 20. Combat is 2.2 of that. So a player who maxes **only** Combat and
-ignores everything else reaches roughly 11% of the total, then takes the −20% one-trick
-penalty on top. That lands them around **level 6 of 60**.
+When level gated unlocks, that was a serious problem: a dedicated fighter was locked out of
+fighting tools for refusing to go fishing. Now that level unlocks nothing, it stops mattering.
+A specialist has a low overall level and a very high Combat track, and the things they earn come
+from the fighting they actually did.
 
-At level 6 they have two perk slots and cannot unlock Dash Strike. A dedicated fighter is
-locked out of fighting tools because they refused to go fishing.
+Level 6 now just means "this character has engaged with one twelfth of the game", which is true
+and harmless.
 
-That is probably too harsh. Three options:
-
-1. **Accept it.** The game is explicitly about living in the world, not just fighting. Breadth
-   is the point, and the penalty is doing its job.
-2. **Gate combat unlocks on Combat proficiency instead of overall level.** Skills and perks
-   that are combat tools key off the Combat track; general unlocks stay on overall level. This
-   keeps breadth valuable without walling off a specialist.
-3. **Soften the curve.** Drop the one-trick penalty and raise Combat's weight so a pure
-   fighter lands around level 20 rather than 6.
-
-Option 2 is the most in keeping with the rest of the design — it is the same "you get good at
-what you do" rule, applied consistently. Worth doing.
-
-## Second problem: level can move down
+## Problem: level can move down
 
 Level is a ratio against `OverallXpMax`, and that maximum is computed from the per-track maxima.
 Raise any track's max level in a data asset and **every existing character's level drops**,
 because the denominator grew and their total did not.
 
-Perk slots are safe — they never un-unlock. But displayed level, loot rarity and skill
-availability would all shift under existing saves.
+This used to be dangerous because level gated unlocks. It no longer is — slots and skills are
+granted and monotonic, so a level drop cannot take anything away. Displayed level and loot
+rarity would still shift under existing saves.
 
 So: **treat per-track max levels as frozen once players exist.** If a track's max has to change,
 it needs a migration pass, not just a data edit.
