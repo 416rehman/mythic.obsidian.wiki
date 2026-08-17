@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Incantations.md",
+                "file": "Notes/Mythic Items.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Incantations"
+              "title": "Mythic Items"
             }
           }
         ],
@@ -257,6 +257,7 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Incantations.md",
     "Notes/Proficiencies.md",
     "Notes/Affixes.md",
     "Notes/Mythic Items.md",
@@ -268,7 +269,6 @@
     "Notes/Regions.md",
     "Notes/NPC.md",
     "Notes/Reactions and Status Combos.md",
-    "Notes/Incantations.md",
     "Notes/Build Systems.md.tmp.1248.2684f57b852a",
     "Notes/Build Systems.md.tmp.1248.10314af475d8",
     "Notes/Build Systems.md.tmp.1248.570e7cc13afc",
