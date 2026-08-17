@@ -86,9 +86,36 @@ Still missing, and worth building: `SummonMinion`, and a conditional damage mult
 execution (`DamageAmp`).
 
 Gates: `ProcChance`, `bRequiresCrit`, `EveryNthTrigger`, `TargetHealthBelowPct`, `TargetHealthAbovePct`,
-`SelfHealthBelowPct`, `RequiredWorldTags`, `TargetTagQuery`, `InternalCooldownSeconds`.
+`SelfHealthBelowPct`, `RequiredWorldTags`, `TargetTagQuery`, `RequiredEventTags`, `InternalCooldownSeconds`.
 
-## Live — data-authored (18)
+`RequiredEventTags` gates on what the event was *about*, as opposed to `TargetTagQuery` which gates on the other party.
+It is what turns one broad event into many specific ones.
+
+## Live — data-authored (30)
+
+**Combat (18)** and **non-combat (12)**. All are in `TalentPool_Default` (50 entries, no nulls).
+
+### Non-combat — proof the new hook works
+
+Each fires on `GAS.Event.Proficiency.Gained` and gates on one track's tag. The theme is deliberate: honest work makes
+you better at fighting, so a weapon is worth carrying while you gather.
+
+| Talent | Rarity | Rule |
+|---|---|---|
+| Toll of the Woods | Rare | woodcutting → +15 Power, 30s |
+| Miner's Ear | Rare | mining → +20 Armor, 30s |
+| Angler's Calm | Rare | fishing → +6 health regen, 45s |
+| Forge-Warmed | Epic | crafting → +0.2 attack speed, 60s |
+| Harvest Blood | Epic | harvesting → +6 rarity find, 60s |
+| Trader's Eye | Rare | trading → +5 quantity find, 60s |
+| Hunter's Reward | Epic | hunting → +8% crit chance, 45s |
+| Kiln Heart | Epic | cooking → +25% freeze resistance, 90s |
+| Still Hand | Epic | alchemy → +20% crit damage, 60s |
+| Raised Beam | Rare | construction → +30% stun resistance, 60s |
+| Furrow-Fed | Rare | farming → +25 max stamina, 120s |
+| Scholar's Edge | Rare | *any* productive work → +15% proficiency XP, 90s |
+
+### Combat
 
 | Talent | Rarity | Rule |
 |---|---|---|
