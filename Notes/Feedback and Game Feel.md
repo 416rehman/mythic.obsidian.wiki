@@ -1,6 +1,6 @@
 # Feedback and Game Feel
 
-> Status: **cue layer live** (shake + rumble + sound). VFX pass still open.
+> Status: **cue layer live** — shake + rumble + sound + per-element VFX.
 > Implemented 2026-08-17 (loop iter 64), the first iteration with Unreal MCP reachable.
 
 ## The design rule
