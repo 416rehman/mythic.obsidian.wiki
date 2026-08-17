@@ -1,4 +1,4 @@
-﻿#gameplay
+#gameplay
 
 # Talent
 
@@ -218,7 +218,7 @@ The Nth strike is the gate. Rewards playing to a beat instead of mashing.
 | Ninth Wave | Legendary | Every ninth strike releases a 150-damage shockwave in 6m. | Pack clearing; the payoff for slow weapons |
 | Second Wind | Rare | Every fourth wound you take is ignored entirely. | Tanking; brinkmanship insurance |
 | Counting Crows | Epic | Every third kill summons a raven that harries a foe for 8s. | Summons; free chip damage |
-| Triplet | Epic | Every third strike hits three times for a third each. | Status appliers â€” three buildup applications, not one |
+| Triplet | Epic | Every third strike hits three times for a third each. | Status appliers — three buildup applications, not one |
 | Long Count | Mythic | Every twentieth strike deals 1000% damage. | The lottery talent; pairs with attack speed |
 | Offbeat | Legendary | Odd strikes gain crit chance, even strikes gain crit damage. | Crit architecture; rewards uninterrupted chains |
 
@@ -253,7 +253,7 @@ Your own health bar is the gate. Risk as a build.
 | Sanguine Rite | Legendary | Critical hits heal 25% of the damage dealt. | Crit architecture; the crit sustain payoff |
 | Carrion Feast | Epic | Standing near a corpse regenerates 15 health per second. | Pack clearing; rewards holding ground |
 | Vampiric Chill | Epic | Healing yourself also chills nearby foes. | Combo openers; sustain that is also control |
-| Transfusion | Legendary | Healing yourself heals the nearest ally the same. | Co-op support â€” and it still works solo, on you |
+| Transfusion | Legendary | Healing yourself heals the nearest ally the same. | Co-op support — and it still works solo, on you |
 | Bitter Draught | Rare | Potions heal 50% more but blur your sight briefly. | Survival; a real tradeoff |
 | Life Tithe | Epic | Each status you apply heals you 12. | Status appliers; sustain from utility |
 | Iron Stomach | Rare | Food and drink restore 60% more. | Survival and exploration |
@@ -556,7 +556,7 @@ The ones players talk about.
 
 ## 20. Curses and amplification
 
-Make a target worse rather than your hit bigger. These are the co-op and setup talents â€” and every one still functions solo.
+Make a target worse rather than your hit bigger. These are the co-op and setup talents — and every one still functions solo.
 
 | Talent | Rarity | Effect | Synergy |
 |---|---|---|---|
