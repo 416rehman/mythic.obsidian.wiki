@@ -1,40 +1,42 @@
 # Perk
 
-> Status: **live** as of 2026-08-17 (loop iter 65). 18 perks authored, pool bound to the PlayerState.
+Live since 2026-08-17. 18 perks authored and bound to the player state.
 
-A **Perk** is a static, always-on bonus the player slots into one of **4 character slots**,
-unlocked at levels **1 / 5 / 10 / 15**. There is no tree, no ranks, no point economy — just
-"which perk is in which slot". Each slotted perk applies one Infinite GameplayEffect and
-cleanly reverses on unslot.
+A perk is a static, always-on bonus. You slot it into one of **4 slots**, unlocked at levels
+1, 5, 10 and 15. No tree, no ranks, no points. Just which perk sits in which slot.
 
-Distinguish from the neighbours:
-- [[Talent]] — passive, innate to a **high-rarity weapon**; you get it by finding the weapon.
-- [[Skill]] — an **active** on Q/E with a cooldown.
-- **Perk** — a passive **you choose**, permanent until you re-slot it.
+Each slotted perk applies one infinite gameplay effect and removes it cleanly when unslotted.
 
-## Design rule: perks must interact, not stack
+How it differs from its neighbours:
 
-A perk list that is 18 flavours of "+X%" is a spreadsheet, not a build. Every perk here is
-authored to point at *another system*, so choosing one changes what else is worth choosing.
+- [[Talent]] — passive, built into a high-rarity weapon. You get it by finding the weapon.
+- [[Skill]] — an active on Q or E with a cooldown.
+- **Perk** — a passive you pick, and keep until you change it.
 
-### Offense — pick which [[Reactions and Status Combos|reaction]] you can start
+## Rule: perks should interact, not stack
+
+18 flavours of "+X%" is a spreadsheet, not a build. Every perk below points at another
+system, so picking one changes what else is worth picking.
+
+**The 18 below are the current set, not a final list.** Add more as systems land.
+
+### Offense — picks which [[Reactions and Status Combos|reaction]] you can start
 
 | Perk | Effect | Why it matters |
 |---|---|---|
-| Kindling | +15% Burn on hit | opens Rupture / Toxic Bloom |
-| Frostbite | +12% Freeze, +10% Slow on hit | opens Shatter / Deep Freeze |
+| Kindling | +15% Burn on hit | opens Rupture and Toxic Bloom |
+| Frostbite | +12% Freeze, +10% Slow on hit | opens Shatter and Deep Freeze |
 | Venomancer | +18% Poison on hit | opens Toxic Bloom |
-| **Opportunist** | **+25% damage vs status-afflicted** | **keystone** — multiplies every perk above |
-| Giant Slayer | +20% vs Superior+ enemies | only meaningful because enemy tiers now exist |
-| Executioner | +35% crit damage | crit axis |
-| Duelist | +8% crit chance | crit axis |
-| Warbringer | +20% skill damage | [[Skill]] axis |
+| **Opportunist** | **+25% damage vs status-afflicted** | multiplies every perk above |
+| Giant Slayer | +20% vs Superior and above | only useful because enemy tiers now exist |
+| Executioner | +35% crit damage | crit build |
+| Duelist | +8% crit chance | crit build |
+| Warbringer | +20% skill damage | [[Skill]] build |
 
-`Opportunist` is the deliberate centre of gravity. On its own it is mediocre. Combined with
-any status applier it is the strongest perk in the game — and the player finds that out by
-noticing, not by being told.
+Opportunist is the centre of gravity on purpose. Alone it's mediocre. With any status
+applier it's the best perk in the game. Players find that out by noticing, not by reading.
 
-### Defense — counterplay
+### Defense — answers to what the world throws at you
 
 | Perk | Effect |
 |---|---|
@@ -44,9 +46,9 @@ noticing, not by being told.
 | **Unbreakable** | +15% Burn/Bleed/Poison/Stun resistance |
 | Evasive | +7% dodge |
 
-`Unbreakable` is the direct answer to Molten/Frozen elite affixes — resistance raises the
-buildup threshold, so status-heavy elites stop chain-CCing you. It is a *reactive* pick:
-worth little until the world starts throwing elemental elites at you.
+Unbreakable answers Molten and Frozen elite enemies. Resistance raises the buildup
+threshold, so status-heavy elites stop chain-stunning you. It's worth little until the
+world starts throwing elemental elites at you, and a lot after that.
 
 ### Utility — trade power for something else
 
@@ -56,24 +58,23 @@ worth little until the world starts throwing elemental elites at you.
 | Quickened | +12% cooldown reduction |
 | Treasure Hunter | +20% rarity find, +15% quantity find |
 | Scholar | +25% [[Proficiencies|proficiency]] XP |
-| Attuned | +3 Resolve (the [[Battlecry]] / witchcraft pool) |
+| Attuned | +3 Resolve, the witchcraft pool |
 
-These are the agency picks: with only 4 slots, taking Treasure Hunter or Scholar is an
-explicit decision to be **weaker in a fight** in exchange for progressing faster. That
-trade is the point.
+These are the agency picks. With only 4 slots, taking Treasure Hunter or Scholar means
+choosing to be weaker in a fight to progress faster. That trade is the point.
 
-## Implementation notes
+## Implementation
 
-- Pool: `/Game/Mythic/Progression/Perks/DA_PerkPool_Default`, bound to the `PerkComponent`
+- Pool: `/Game/Mythic/Progression/Perks/DA_PerkPool_Default`, bound to the perk component
   on `BP_PSMythic`.
-- Each perk's payload is an **Infinite** GE with **fixed** magnitudes (no SetByCaller) — a
-  hard requirement of the perk component, which applies and removes them wholesale.
-- Chance attributes clamp to `[0,1]`, so on-hit chances are authored as fractions.
+- Each payload is an **infinite** effect with **fixed** magnitudes. No SetByCaller. The
+  perk component applies and removes them whole.
+- Chance attributes clamp to 0–1, so on-hit chances are written as fractions.
 
-## Still open
+## Still missing
 
-- No perk **icons** and no perk **selection UI** — perks are live but currently only
-  reachable programmatically.
+- No perk icons.
+- No perk selection UI. Perks work, but you can only reach them from code right now.
 
 ## Related
 
