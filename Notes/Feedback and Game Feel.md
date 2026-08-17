@@ -82,14 +82,39 @@ while you are away. Two players fishing the same lake are in genuine competition
 shared, depleting commons — the same tragedy-of-the-commons pattern as
 [[Resource]] harvest pressure.
 
+## Element colours — see everyone's state, feel only your own
+
+The shakes tell *you* what is happening to *you*. But the co-op combo loop needs you to
+read an **enemy's** state: an enemy that is Chilled must not look like one that is not,
+or "you oil, I ignite" is undiscoverable.
+
+So each status onset also spawns a coloured Niagara burst
+(`/Game/Mythic/VFX/Niagara/Status/`), attached to the target so it follows a moving
+actor. Crucially the **particle element runs on the default `Always` condition while the
+shake stays `LocalOnly`** — so every player sees every status, and only the afflicted
+player's camera moves.
+
+Colours are HDR (values >1 bloom) and deliberately spread across **luminance as well as
+hue**, so they remain separable without colour vision:
+
+| Element | RGB | Relative brightness |
+|---|---|---|
+| Freeze | 1.6 / 3.0 / 5.0 | brightest |
+| Reaction | 5.0 / 1.2 / 4.0 | magenta — a hue used nowhere else, so a reaction is unmistakable |
+| Burn | 4.0 / 0.9 / 0.05 | |
+| Stun | 3.2 / 2.4 / 0.2 | |
+| Poison | 0.5 / 2.4 / 0.15 | |
+| Slow | 0.25 / 1.4 / 2.2 | |
+| Bleed | 2.2 / 0.02 / 0.06 | darkest |
+
+Slow and Freeze are both cold hues but sit at opposite ends of the brightness range, so
+the two never read as the same state.
+
 ## Still open
 
-- **Niagara VFX per element.** The shakes tell *you* what is happening to *you*, but an
-  enemy that is Chilled currently looks identical to one that is not. Until per-status
-  world VFX exists, the cross-player reaction/combo loop is only half readable — and
-  that loop is the core of co-op emergence. Highest-priority remaining feel work.
 - Status **duration** cues (the code fires `.Onset` bursts only; a looping cue would
-  need the status apply/remove seam to add/remove a duration cue).
+  need the status apply/remove seam to add/remove a duration cue). Today a status is
+  announced at onset but has no persistent world tell.
 - Screen-space callouts for level-up / achievement / quest complete — these currently
   broadcast server-only and need an OnRep or client RPC before a client sees anything.
 
