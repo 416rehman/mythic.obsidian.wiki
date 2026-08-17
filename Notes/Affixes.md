@@ -9,7 +9,7 @@ Distinguish from the neighbours:
 
 - **Affix** — rolled, random, on any item. This note.
 - [[Talent]] — a fixed passive built into a high-rarity weapon. Not rolled per drop.
-- [[Perk]] — a passive you choose, on your character, not on an item.
+- [[Rune]] — a passive you slot on your character, not on an item.
 - **Monster affix** — the elite modifiers on enemies. Same word, different system. See [[Enemies]].
 
 ---
@@ -47,7 +47,7 @@ Nine definitions: five prefixes, four suffixes.
 |---|---|---|
 | Critical chance | | of Precision → of Deadly Aim → of Assassination |
 | Critical damage | | of Wounding → of Butchery |
-| Skill damage | [[Skill]] hits only | of Mastery → of Dominion |
+| Ability damage | [[Ability]] hits only | of Mastery → of Dominion |
 | Damage vs afflicted | targets with a status | of Opportunity → of the Vulture |
 
 So a drop reads like **"Masterwork Axe of Assassination"** or **"Blazing Axe of Opportunity"**,
@@ -60,7 +60,7 @@ and the name tells you what it does.
 The four status prefixes are the load-bearing ones. They are how a *dropped weapon* gets into
 the [[Reactions and Status Combos|reaction]] system.
 
-Without them, only skills and perks can apply statuses, so loot is disconnected from the
+Without them, only abilities and runes can apply statuses, so loot is disconnected from the
 deepest system in the game. With them, finding a Blazing axe changes which combos you can
 start. That is loot affecting strategy, not just numbers.
 
@@ -77,8 +77,8 @@ So a "Blazing Axe of Opportunity" is worth more than the sum of its two affixes,
 tells the player that. They work it out by reading the name and noticing the numbers. That is
 the kind of discovery the whole item system should aim for.
 
-It is also the item-level echo of the `Opportunist` [[Perk]], which means a player who found
-that weapon has a reason to build into that perk, and vice versa.
+It is also the item-level echo of the `Opportunist` [[Rune|rune]], which means a player who found
+that weapon has a reason to build into that rune, and vice versa.
 
 ---
 
@@ -110,5 +110,5 @@ Power" is not.
 
 ## Related
 
-[[Item]] · [[Item Composition]] · [[Talent]] · [[Perk]] · [[Skill]] · [[Enemies]] ·
+[[Item]] · [[Item Composition]] · [[Talent]] · [[Rune]] · [[Ability]] · [[Enemies]] ·
 [[Reactions and Status Combos]]

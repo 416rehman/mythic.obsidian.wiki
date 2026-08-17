@@ -36,7 +36,7 @@ The player sentence we want is "wait for the storm before I open with the shatte
 ## How it connects
 
 - Weather comes from `AMythicEnvironmentController`, already placed in `IslandMap_WP`.
-- Fire builds (the `Kindling` perk) are genuinely weaker in rain. That is what makes a
+- Fire builds (the `Kindling` rune) are genuinely weaker in rain. That is what makes a
   second loadout worth having.
 - Enemies apply statuses too, so weather cuts both ways. A Molten elite is less dangerous
   in rain. A Frozen one is worse in snow.
@@ -48,4 +48,4 @@ replication. Clearing the config line reverts it completely.
 
 ## Related
 
-[[Reactions and Status Combos]] · [[Perk]] · [[Feedback and Game Feel]] · [[Regions]]
+[[Reactions and Status Combos]] · [[Rune]] · [[Feedback and Game Feel]] · [[Regions]]

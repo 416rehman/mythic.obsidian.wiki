@@ -3,12 +3,12 @@ Proficiency rewards usually include base attribute increases/decreases, passives
 ## Proficiencies are the skill system
 
 There is no separate skill system and no skill points. **Proficiency tracks are the skill
-tracks**, and their milestones are how you unlock capability. See [[Skill]].
+tracks**, and their milestones are how you unlock capability.
 
 You get better at a thing by doing it. The track then hands you something for it:
 
 - attribute growth (each track raises themed attributes as it levels),
-- capability unlocks — a [[Perk]] slot, an [[Ability]] slot, extra [[Rune]] slots, more backpack
+- capability unlocks — a [[Rune]] slot, an [[Ability]] slot, more backpack
   space, camping, fast travel,
 - recipes,
 - and titles.

@@ -78,7 +78,7 @@ What *does* scale for co-op:
 - **World Tier**, which is a session setting the host picks.
 
 The new player is weaker than the veteran, and that is fine and correct — they are weaker
-because they have fewer proficiencies, worse gear and fewer perks, not because the game
+because they have fewer proficiencies, worse gear and fewer runes, not because the game
 labelled them. They contribute by doing things a weaker character can do: setting up statuses
 for the veteran to detonate (see [[Reactions and Status Combos]]), gathering, carrying,
 scouting. The co-op combo assist exists exactly so a lower-power player has a real job in a

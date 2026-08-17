@@ -69,8 +69,8 @@ So level is used for:
 
 And it is **not** used for:
 
-- Perk slots.
-- Skill unlocks or the second skill slot.
+- Rune slots.
+- Ability unlocks or the second ability slot.
 - Anything else a player would call a core system.
 
 ### What unlocks things instead
@@ -78,18 +78,18 @@ And it is **not** used for:
 **[[Proficiencies|Proficiency]] milestones do.** You get better at a thing by doing it, and the
 track hands you capability as you go. Quests and world events also grant unlocks directly.
 
-There are no skill points and no skill tree — see [[Skill]].
+There are no skill points and no skill tree.
 
 | Unlock | Comes from |
 |---|---|
-| A [[Perk]] slot | a proficiency milestone, a quest reward, or a tag-unlock rule |
-| A specific perk | the same, into your choosable pool |
+| A [[Rune]] slot | a proficiency milestone, a quest reward, or a tag-unlock rule |
+| A specific rune | the same, into your choosable pool |
 | An [[Ability]] | a Warrior's quest, an ancient tome, a milestone |
 | The second ability slot (E) | earned the same way |
 | A second [[Rune]] slot | a proficiency milestone, e.g. "Rune-Obsessed" |
 | Backpack size, fast travel, camping | proficiency milestones |
 
-You start with **one perk slot** and a small starting ability set, so nothing is empty on a
+You start with **one rune slot** and a small starting ability set, so nothing is empty on a
 fresh character. Everything after that is earned by playing.
 
 Slots only ever go **up**. Grants are monotonic and clamped, so a slot can never be taken back
@@ -140,4 +140,4 @@ it needs a migration pass, not just a data edit.
 
 ## Related
 
-[[Proficiencies]] · [[Perk]] · [[Skill]] · [[Talent]] · [[Regions]] · [[Attribute]] · [[NPC]]
+[[Proficiencies]] · [[Rune]] · [[Ability]] · [[Talent]] · [[Regions]] · [[Attribute]] · [[NPC]]

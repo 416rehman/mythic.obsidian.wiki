@@ -59,7 +59,7 @@ you are not fighting the same Molten wolf all session.
 
 Affixes that apply status also feed [[Reactions and Status Combos]] — a Molten elite is a free
 Burn applicator you can Bleed into a Rupture. That cuts both ways, which is what makes the
-`Unbreakable` [[Perk]] worth a slot.
+`Unbreakable` [[Rune]] worth a slot.
 
 ---
 
@@ -128,4 +128,4 @@ already gates Vortex to Champion and to Moderate danger or worse. Do not relax e
 
 ## Related
 
-[[NPC]] · [[Regions]] · [[Reactions and Status Combos]] · [[Perk]] · [[Death]] · [[Level]]
+[[NPC]] · [[Regions]] · [[Reactions and Status Combos]] · [[Rune]] · [[Death]] · [[Level]]

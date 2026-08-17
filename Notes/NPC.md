@@ -248,7 +248,7 @@ everything at once.
 
 Each gives a beginner version. More come from levelling or from other NPCs of the same type.
 
-*Corrected: the old note said archaeologists unlock Perks. They unlock Runes. [[Perk]] slots
+*Corrected: the old note said archaeologists unlock Runes. [[Rune]] slots
 come from player level, not from a quest.*
 
 ---
@@ -278,5 +278,5 @@ people who no longer exist.
 
 ## Related
 
-[[Enemies]] · [[Regions]] · [[Level]] · [[Ability]] · [[Battlecry]] · [[Rune]] · [[Perk]] ·
+[[Enemies]] · [[Regions]] · [[Level]] · [[Ability]] · [[Battlecry]] · [[Rune]] ·
 [[Crime and Reputation]] · [[Governments]]

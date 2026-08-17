@@ -108,4 +108,4 @@ you're away. Two players on one lake are competing over the same shrinking resou
 
 ## Related
 
-[[Reactions and Status Combos]] · [[Weather and Combat]] · [[Perk]] · [[Skill]]
+[[Reactions and Status Combos]] · [[Weather and Combat]] · [[Rune]] · [[Ability]]

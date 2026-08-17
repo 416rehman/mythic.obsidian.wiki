@@ -22,7 +22,7 @@ These words get used, so here is where each one actually lives:
 
 | Word | Where it lives |
 |---|---|
-| Skills | **[[Proficiencies]]**. There is no skill system and no skill points. See [[Skill]]. |
+| Skills | **[[Proficiencies]]**. There is no skill system and no skill points. |
 | Perks | **[[Rune|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, which is a naming debt, not a second system. |
 | Gems, sockets, runewords | **Affixes.** A gem grants an affix when socketed. |
 | Skill points, skill tree | Does not exist. Proficiency milestones do this job. |
@@ -63,7 +63,7 @@ It is genuinely the most emergent idea in the design, but it is also a seventh s
 **not cancelled, not confirmed.** Do not build it until it is either folded into one of the six
 or explicitly added as a seventh.
 
-The `Resolve` attribute already exists and the `Attuned` perk grants it, so nothing is wasted
+The `Resolve` attribute already exists and the `Attuned` rune grants it, so nothing is wasted
 if it comes back.
 
 **Gear sets** are in the same position — code exists (`SetBonusComponent`), design does not.
@@ -71,5 +71,5 @@ Sets would sit inside Affixes if they return.
 
 ## Related
 
-[[Ability]] · [[Perk]] · [[Talent]] · [[Affixes]] · [[Proficiencies]] · [[Level]] · [[Item]] ·
+[[Ability]] · [[Rune]] · [[Talent]] · [[Affixes]] · [[Proficiencies]] · [[Level]] · [[Item]] ·
 [[Enemies]]

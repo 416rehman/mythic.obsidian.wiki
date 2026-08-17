@@ -58,14 +58,14 @@ player has to land Freeze and another has to land Stun before the buildup decays
 
 ## What feeds it
 
-- **[[Skill]] choice.** Cleave, Nova and Dash Strike all carry a full status mapping, so
+- **[[Ability]] choice.** Cleave, Nova and Dash Strike all carry a full status mapping, so
   whatever the on-hit roll produces actually lands.
-- **[[Perk]] choice.** Kindling, Frostbite and Venomancer each raise one element's on-hit
+- **[[Rune]] choice.** Kindling, Frostbite and Venomancer each raise one element's on-hit
   chance. They decide which reaction you can start. Opportunist (+25% against
   status-afflicted targets) makes all of them better.
 - **Enemy elite affixes.** Molten and Frozen elites apply statuses to you, so the table
-  runs both ways. Unbreakable is the perk that answers that.
+  runs both ways. Unbreakable is the rune that answers that.
 
 ## Related
 
-[[Feedback and Game Feel]] · [[Weather and Combat]] · [[Ability]] · [[Skill]] · [[Perk]]
+[[Feedback and Game Feel]] · [[Weather and Combat]] · [[Ability]] · [[Ability]] · [[Rune]]
