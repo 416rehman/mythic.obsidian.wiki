@@ -155,6 +155,21 @@ outcomes — so an individual NPC can hold an opinion about an individual player
 
 ---
 
+### Perception is sight-only
+
+Worth knowing before designing anything stealth-shaped. NPCs have one sense: sight, at 1500
+units, losing you at 2000, across a 90° cone. Those three numbers are authorable per NPC.
+
+There is **no hearing**, and sight is configured to detect enemies only — so a neutral NPC is
+not perceived at all. That means:
+
+- You cannot be heard. Running, fighting and breaking things are silent to AI.
+- An NPC cannot notice a neutral third party, which limits crowd reactions and witness logic.
+
+Adding hearing and neutral detection is the cheapest large upgrade available to NPC believability.
+
+---
+
 ## 6. Routines and activities
 
 Schedules are a data fragment with a phase, a home cell and a work cell. Cheap enough to run
