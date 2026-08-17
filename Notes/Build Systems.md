@@ -13,6 +13,7 @@ of these six. If something does not fit, it belongs inside one of them, not besi
 | 4 | **[[Affixes]]** | Rolled modifiers on items, with named tiers. Includes what gems grant when socketed. | Drops and crafting |
 | 5 | **[[Proficiencies\|Proficiency unlocks]]** | Milestone rewards on the 12 skill tracks. Slots, capabilities, recipes, attribute growth. | Doing the activity |
 | 6 | **Mythic items** | Named top-rarity items. Each carries a guaranteed **unique talent** found on no other item. | Rare drops |
+| 7 | **[[Incantations]]** | Player-authored spells. Combine an Event word + a Modifier word + an Effect word, each costing Resolve. Effect hidden until first use; some combinations are traps. | Ancient Tomes, Shrines, loot |
 
 ---
 
