@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Mythic Items.md",
+                "file": "Notes/Proficiencies.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Mythic Items"
+              "title": "Proficiencies"
             }
           }
         ],
@@ -257,10 +257,10 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
-    "Notes/Incantations.md",
-    "Notes/Proficiencies.md",
     "Notes/Affixes.md",
     "Notes/Mythic Items.md",
+    "Notes/Incantations.md",
+    "Notes/Proficiencies.md",
     "Notes/Rune.md",
     "Notes/Enemies.md",
     "Notes/Talent.md",
