@@ -68,4 +68,4 @@ player has to land Freeze and another has to land Stun before the buildup decays
 
 ## Related
 
-[[Feedback and Game Feel]] · [[Weather and Combat]] · [[Ability]] · [[Ability]] · [[Rune]]
+[[Feedback and Game Feel]] · [[Weather and Combat]] · [[Ability]] · [[Rune]]
