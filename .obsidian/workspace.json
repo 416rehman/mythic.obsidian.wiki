@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Incantations.md",
+                "file": "Notes/Talent.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Incantations"
+              "title": "Talent"
             }
           }
         ],
@@ -257,6 +257,7 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Incantations.md",
     "Notes/Talent.md",
     "Notes/Incantations.md.tmp.1248.b240fbb889b0",
     "Notes/Performance Architecture.md",
@@ -275,7 +276,6 @@
     "Notes/Rune.md",
     "Notes/Affixes.md",
     "Notes/Mythic Items.md",
-    "Notes/Incantations.md",
     "Notes/Build Systems.md",
     "Notes/Regions.md",
     "Notes/NPC.md",
