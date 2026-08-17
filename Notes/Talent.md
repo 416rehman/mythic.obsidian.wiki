@@ -278,3 +278,478 @@ Nothing has been deleted. These are proposals.
 - **Rarity is a promise.** Rare smooths play, Legendary changes it, Mythic is why you keep the weapon.
 - **Data, not code.** If a new talent needs a new ability class, the vocabulary is missing something — widen it.
 - **Inert by default.** An unset rule grants nothing, so a half-authored row cannot break an item.
+
+---
+
+# Catalogue v2 â€” 230 talents
+
+*Supersedes the earlier draft lists on this page. Every talent below bends a rule â€” none is a flat stat. Written
+against the proc vocabulary above, so most are a row of data rather than new code. Rarity is a promise: Rare smooths
+play, Epic shapes it, Legendary changes it, Mythic is why you keep the weapon.*
+
+**Reading the table.** *Effect* is the mechanic. *Synergy* names what it wants to be paired with â€” talents are meant
+to combine, and the ones that only work alone are the weak ones.
+
+## 1. Execute and opening
+
+The target's health bar is the gate. Rewards choosing *when* to swing.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Envious Edge | Epic | First blow on an unwounded foe deals +60. | Ambush and burst; pairs with anything that opens fights |
+| Executioner | Legendary | Foes under 15% health take +200. | Any pack clear; brutal with Thirdstrike |
+| Coup de Grace | Legendary | Foes under 20% health freeze where they stand. | Shatter reactions; hands frozen targets to Shatterpoint |
+| Widow's Mercy | Epic | Foes under 25% health take double status buildup. | Status appliers; guarantees a reaction on the finisher |
+| Last Word | Rare | Killing blows refund 20 stamina. | Sustained melee; funds Wellspring rotations |
+| Opening Gambit | Epic | Your first strike each combat is a guaranteed critical. | Crit architecture; opens with Deathmark |
+| Unbloodied | Rare | +35% damage to foes at full health. | Burst openers; anti-elite |
+| Vulture's Patience | Epic | +100% damage below 10% health, âˆ’15% above 50%. | Pure finisher builds; wants a partner who softens |
+| Threshold | Legendary | Reducing a foe below half health staggers them. | Control chains; sets up Shatterpoint |
+| Red Harvest | Epic | Each kill under 20% health grants +3 Power for 10s. | Ramping stacks; snowballs a pack |
+| Mercy Killing | Rare | Heal 40 on killing something below 15% health. | Sustain; rewards clean finishes |
+| First Blood | Epic | The first foe you kill each combat drops an extra loot roll. | Greed; stacks with Gravetithe |
+| Deathmark | Legendary | Critical hits mark a foe: all damage to them +20% for 5s. | Co-op focus fire; the best partner talent in the set |
+| Cull | Mythic | Foes below 8% health die instantly. 3s cooldown. | The capstone finisher; makes Vulture's Patience absurd |
+
+## 2. Rhythm and counting
+
+The Nth strike is the gate. Rewards playing to a beat instead of mashing.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Thirdstrike | Epic | Every third strike deals +80. | Attack speed; the baseline rhythm talent |
+| Fivefold Toll | Epic | Every fifth strike staggers everything around you. | Crowd control; opens for AoE |
+| Tally of the Dead | Legendary | Every tenth kill looses a poison nova. | Pack clearing; Toxic Bloom setups |
+| Patient Hand | Epic | After four non-critical hits the next is guaranteed critical. | Crit architecture; pairs with Deathmark |
+| Metronome | Rare | Every second strike applies a status buildup. | Combo openers; cheap and reliable |
+| Seventh Seal | Legendary | Every seventh strike casts your Q ability free. | Ability builds; huge with long cooldowns |
+| Drumbeat | Epic | Consecutive hits on one target add +8% each; resets on switching. | Duelling; a real anti-swarm tradeoff |
+| Cadence | Rare | Every fourth strike restores 15 stamina. | Stamina economy; enables heavy weapons |
+| Ninth Wave | Legendary | Every ninth strike releases a 150-damage shockwave in 6m. | Pack clearing; the payoff for slow weapons |
+| Second Wind | Rare | Every fourth wound you take is ignored entirely. | Tanking; brinkmanship insurance |
+| Counting Crows | Epic | Every third kill summons a raven that harries a foe for 8s. | Summons; free chip damage |
+| Triplet | Epic | Every third strike hits three times for a third each. | Status appliers â€” three buildup applications, not one |
+| Long Count | Mythic | Every twentieth strike deals 1000% damage. | The lottery talent; pairs with attack speed |
+| Offbeat | Legendary | Odd strikes gain crit chance, even strikes gain crit damage. | Crit architecture; rewards uninterrupted chains |
+
+## 3. Brinkmanship
+
+Your own health bar is the gate. Risk as a build.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Cornered Beast | Epic | Below half health every blow deals +55. | The baseline low-health talent |
+| Red Mist | Legendary | Below a quarter health every blow is critical. | Crit damage stacking; suicidal and glorious |
+| Deathwish | Mythic | The closer to death, the faster you swing, to +50% attack speed. | Status appliers; hit rate is the real status stat |
+| Last Stand | Legendary | Cornered below 35% you stun everything near. 12s cooldown. | Escape and reset; buys the heal |
+| Bloodprice | Legendary | Strike far harder, paying 3% of your own health per hit. | Lifesteal builds; suicide without them |
+| Iron Will | Epic | Below 40% health you cannot be stunned, feared or frozen. | Anti-control; makes brinkmanship survivable |
+| Death's Door | Mythic | The blow that would kill you leaves you at 1 health. Once per 90s. | The insurance every glass cannon needs |
+| Spite | Rare | Below half health, foes that strike you take 50 back. | Retaliation tanking |
+| Desperate Measures | Epic | Below 30% health your cooldowns tick twice as fast. | Ability builds; panic-button uptime |
+| Wounded Animal | Rare | Below half health gain +25% movement speed. | Kiting; escape and re-engage |
+| Grim Resolve | Epic | Every 10% health missing grants +5% damage reduction. | Tanking; rewards staying hurt |
+| Blood Debt | Legendary | Damage you take arrives over 4s instead of instantly. | Burst survival; lifesteal can outheal it |
+| Martyr's Crown | Mythic | At 1 health you deal triple damage. You do not regenerate. | The purest expression of the archetype |
+| Second Heart | Epic | Dropping below 25% heals you 30%, once per combat. | Sustain; a soft cheat-death |
+
+## 4. Sustain and lifesteal
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Leech Fang | Rare | 30% of strikes heal you 8. | The baseline sustain talent |
+| Gravewalker's Vigour | Rare | Each kill restores 25 health. | Pack clearing; scales with kill rate |
+| Bloodlust | Epic | Heal 10% of all damage dealt. | Big-hit builds; scales with Power |
+| Sanguine Rite | Legendary | Critical hits heal 25% of the damage dealt. | Crit architecture; the crit sustain payoff |
+| Carrion Feast | Epic | Standing near a corpse regenerates 15 health per second. | Pack clearing; rewards holding ground |
+| Vampiric Chill | Epic | Healing yourself also chills nearby foes. | Combo openers; sustain that is also control |
+| Transfusion | Legendary | Healing yourself heals the nearest ally the same. | Co-op support â€” and it still works solo, on you |
+| Bitter Draught | Rare | Potions heal 50% more but blur your sight briefly. | Survival; a real tradeoff |
+| Life Tithe | Epic | Each status you apply heals you 12. | Status appliers; sustain from utility |
+| Iron Stomach | Rare | Food and drink restore 60% more. | Survival and exploration |
+| Undying Rot | Legendary | Poison you apply heals you a third of its damage. | Toxic builds; turns a DoT into sustain |
+| Blood Moon | Mythic | At night all healing you receive doubles. | Weather nomad; pairs with Nightmantle |
+
+## 5. Ramping stacks
+
+Reward staying in the fight. Each is a decision about whether to keep going.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Blood Rhythm | Epic | Each kill grants +2 Power for 8s, stacking. | The baseline ramp |
+| Momentum | Epic | Each strike grants +2% attack speed for 4s, to 10 stacks. | Status appliers; hit rate compounds |
+| Warlord's Tally | Legendary | Each kill grants +1% damage permanently until you die. | Deep dungeon runs; high risk |
+| Frenzy | Rare | Each strike grants +1% crit chance; resets on a critical. | Crit architecture; self-balancing |
+| Gathering Storm | Legendary | Every 10s in combat, +5% damage. Resets out of combat. | Boss fights; rewards long engagements |
+| Bloodscent | Epic | Each wounded foe within 15m grants +3% damage. | Pack fighting; AoE builds |
+| Cairn | Epic | Each kill grants +8 Armor for 12s, to 8 stacks. | Tanking; survivability from aggression |
+| Hoarder's Grip | Rare | Each item picked up grants +2% loot find for 60s. | Greed; farming loops |
+| Runner's High | Rare | Each second sprinting grants +2% speed, to +30%. | Traversal and exploration |
+| Executioner's Ledger | Legendary | Each kill under 20% health adds +1 Power for the session. | Finisher builds; the long game |
+| Ascendant | Mythic | Every fifth stack of anything doubles that stack's value. | The capstone for every ramp build |
+| Steady Hand | Epic | Each second untouched grants +4% crit damage, to +40%. | Ranged and careful play |
+| Vengeance Ledger | Epic | Each wound taken grants +4% damage for 6s, to 6 stacks. | Tanking; damage from being hit |
+| Deep Roots | Legendary | Standing still grants +10% damage per second, to +50%. Lost on moving. | Heavy weapons; a true positional tradeoff |
+
+
+## 6. Cooldown and uptime
+
+Turn kills and hits into ability uptime. These reshape a rotation rather than padding a stat.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Reaper's Momentum | Legendary | Each kill takes 2s off every cooldown. | Ability builds; the baseline uptime talent |
+| Unbroken Chain | Legendary | Killing an elite wipes 8s off every cooldown. | Boss and elite hunting |
+| Second Nature | Epic | Critical hits shave 1s off your cooldowns. | Crit architecture; converts crit into uptime |
+| Wellspring | Rare | Each kill restores 20 stamina. | Heavy weapons; funds the next swing |
+| Deep Breath | Epic | Five seconds untouched makes your next ability free. | Careful play; hit-and-run |
+| Overclock | Legendary | Using an ability grants +20% attack speed for 4s. | Weaving abilities into melee |
+| Ritualist | Epic | Abilities cost 30% less stamina but have 15% longer cooldowns. | Stamina-starved builds; a real trade |
+| Echo | Mythic | Your Q ability has a 20% chance to cast twice. | The ability-build capstone |
+| Cold Start | Rare | Your first ability each combat has no cooldown. | Opener builds |
+| Attunement | Epic | Each 10% Resolve you have unspent grants +2% ability damage. | Witchcraft crossover; rewards restraint |
+| Relentless | Legendary | Landing three strikes in 2s refunds 1s of cooldown. | Fast weapons; sustained pressure |
+| Long Rest | Rare | Out of combat, cooldowns tick three times as fast. | Exploration; fewer forced waits |
+
+## 7. Chain, ricochet and spread
+
+Damage that does not stop at the first target.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Stormtongue | Legendary | 20% of strikes leap to three nearby foes for 30. | The baseline chain talent |
+| Widowmaker | Epic | The slain burst, poisoning everything around them. | Pack clearing; Toxic Bloom |
+| Emberwake | Epic | The dead burn, and the burning spreads. | Fire builds; Blood Boil setups |
+| Arc | Epic | Every fifth strike arcs to two foes for half damage. | Rhythm crossover |
+| Contagion | Legendary | Statuses on a dying foe jump to the nearest living one. | Status builds; the pack never gets clean |
+| Cleave Wide | Rare | Strikes hit a second foe within 2m for 40%. | Melee crowd control |
+| Splinter | Epic | Critical hits scatter three shards for 25 each. | Crit architecture |
+| Corpse Bloom | Epic | Corpses detonate after 3s for 120 in 4m. | Pack clearing; delayed AoE |
+| Wildfire | Epic | Burning foes spread their fire to those near them. | Fire builds; chain reaction |
+| Rolling Thunder | Legendary | Each foe a chain passes through adds +15% to the next jump. | Dense packs; scaling AoE |
+| Shared Fate | Legendary | 20% of damage dealt to a marked foe is dealt to all marked foes. | Deathmark; co-op focus fire |
+| Whirl | Rare | Every fourth strike hits everything within 3m. | Melee AoE baseline |
+| Ricochet | Epic | Thrown and ranged strikes bounce once to a nearby foe. | Ranged builds |
+| Reaping Arc | Mythic | Killing blows sweep 8m and deal your weapon damage to everything caught. | The pack-clear capstone |
+
+## 8. Retaliation and thorns
+
+Being hit is a resource.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Retort | Rare | Those who wound you are scalded. | The baseline retaliation talent |
+| Ironhide | Rare | Being wounded grants +25 Armor for 5s. | Tanking; stacks under pressure |
+| Briar Coat | Legendary | Wound the wearer and the thorns bleed them. | Bleed builds; Rupture setups |
+| Thundergird | Epic | Every blow you take earths itself in whoever is nearest. | Pack tanking |
+| Spiteful Ward | Rare | Being struck raises a shield against the next blow. | Mitigation stacking |
+| Mirror Skin | Legendary | 15% of damage you take is dealt back exactly. | Tanking; scales with enemy damage |
+| Bulwark | Epic | Every second blow you land raises a small shield. | Sustained melee tanking |
+| Riposte | Epic | Blocking a blow makes your next strike critical. | Block builds; active defence |
+| Hoarfrost Mantle | Epic | Taking damage chills the attacker. | Frost builds; Deep Freeze setups |
+| Grudge | Epic | Each time a foe wounds you, you deal +10% to that foe, stacking. | Duelling; boss fights |
+| Pincushion | Rare | Ranged attacks against you deal 30% less. | Anti-archer; positional |
+| Avalanche | Mythic | Every tenth wound you take collapses the ground for 400 in 8m. | Tank capstone; the payoff for eating hits |
+
+## 9. Mobility and repositioning
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Quickstep | Rare | Each kill quickens your step for 5s. | Pack clearing; keeps momentum |
+| Flicker | Rare | A chance to blink to a random foe on kill. | Aggressive repositioning |
+| Bolthole | Legendary | Dropping below 30% health makes you vanish, whether you meant it or not. | Brinkmanship insurance |
+| Windfoot | Rare | Ending a life leaves you fleet. | Traversal between fights |
+| Shadowstep | Epic | Your dash passes through foes and strikes them for 60. | Dash builds; damage from movement |
+| Warding Reflex | Epic | A heavy blow throws your guard up on its own. 20s cooldown. | Tanking; automatic defence |
+| Skyfall | Epic | You are torn from the earth and fall back shattered by divine wrath. | Spectacle; entry burst |
+| Ghostwalk | Legendary | For 2s after dashing you pass through foes and take 50% less. | Escape; repositioning through packs |
+| Fleetfoot | Rare | You move unhindered through difficult ground and shallow water. | Exploration and traversal |
+| Chase | Epic | Foes below half health pull you 3m toward them when you strike. | Finisher builds; closes gaps |
+| Vault | Epic | Your dash has two charges but a longer shared cooldown. | Mobility builds; a real trade |
+| Wind at Your Back | Legendary | Sprinting for 3s grants a shield worth 15% of your health. | Traversal into combat |
+
+## 10. Status hunters
+
+Conditional on what is already on the target. These are what make status application worth building around.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Shatterpoint | Legendary | Strike something frozen and it comes apart: +150. | Freeze appliers; the Shatter payoff |
+| Bloodhound | Epic | A bleeding foe cannot get away from you. | Bleed appliers; control |
+| Cull the Sick | Rare | The poisoned take +30% from you. | Poison appliers |
+| Kindled | Epic | Burning foes take +40% from your critical hits. | Fire and crit crossover |
+| Brittle | Legendary | Frozen foes take double critical damage. | Freeze plus crit architecture |
+| Rupture | Legendary | Striking a bleeding foe with a heavy blow bursts it for 200. | Bleed builds; the burst payoff |
+| Slowfall | Rare | Slowed foes take +25% and cannot dodge. | Slow appliers; reliability |
+| Stunbreaker | Epic | Stunned foes take +50% and the stun lasts 1s longer. | Control builds |
+| Toxic Bloom | Legendary | A poisoned foe that dies leaves a lingering cloud. | Poison builds; pack clearing |
+| Compounding | Mythic | Each different status on a foe grants +20% damage to it. | Multi-status builds; the crossover capstone |
+| Frostbite | Epic | Chilled foes accumulate freeze twice as fast. | Freeze builds; faster to the payoff |
+| Wildfire Hunter | Epic | Burning foes near other burning foes take +30%. | Fire spread builds |
+| Weakened Prey | Rare | Foes under any status take +15%. | The generalist status talent |
+| Blood in the Water | Epic | +5% damage per bleeding foe on the field. | Bleed AoE builds |
+| Purge | Legendary | Striking a foe consumes one status for a burst of that status's damage. | Detonator builds; a real decision |
+| Grave Warden | Epic | The restless dead fear this weapon above all. | Undead regions; anti-family |
+
+
+## 11. Status appliers and combo openers
+
+The other half of the loop. These exist to feed section 10.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Nightmantle | Epic | Under a night sky your strikes catch fire. | Kindled, Wildfire |
+| Hoarfrost Edge | Epic | The edge is always colder than the air. | Shatterpoint, Brittle |
+| Opening Wound | Rare | Your critical strikes never close cleanly. | Rupture, Blood in the Water |
+| Serpent's Kiss | Epic | Every third strike poisons deeply. | Toxic Bloom, Cull the Sick |
+| Concussive | Epic | Heavy attacks stun on a 25% chance. | Stunbreaker, control chains |
+| Tanglefoot | Rare | Your strikes slow on a 40% chance. | Slowfall, kiting |
+| Plaguebearer | Legendary | Poison you apply spreads to one nearby foe every 2s. | Toxic builds; self-propagating |
+| Ashmaker | Legendary | Burn you apply cannot be cleansed and burns 50% hotter. | Fire builds; reliability |
+| Deepfreeze | Legendary | Freeze buildup you apply does not decay. | Freeze builds; solves the decay problem |
+| Ragged Edge | Epic | Bleeding you apply stacks twice as high. | Bleed builds; Rupture fuel |
+| Sixfold Curse | Mythic | Your strikes cycle through all six statuses in order. | Compounding; the multi-status enabler |
+| Wildlash | Epic | Critical hits apply a random status at full buildup. | Crit plus status crossover |
+| Contaminant | Rare | Statuses you apply last 40% longer. | Every status build; the quiet generalist |
+| Firstfrost | Epic | The first strike on each foe applies freeze. | Opening builds; pack setup |
+
+## 12. Weather, time and season
+
+The world is the gate. Rewards playing with the sky instead of ignoring it.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Sunwrought | Epic | Under clear sky your strikes set the air alight. | Fire builds; clear-weather nomad |
+| Stormcaller's Toll | Epic | While it rains your hits threaten to stun. | Control builds; rain chasing |
+| Snowbound | Epic | In falling snow your hits bite to the bone. | Freeze builds |
+| Gloomtithe | Legendary | Under grey skies rot takes hold at once. | Poison builds |
+| Nightfeeder | Legendary | After dark a kill opens every wound nearby. | Bleed builds; night runs |
+| Dawnbreaker | Epic | At first light your critical strikes carry the sun. | Crit plus fire |
+| Harvest Reaper | Epic | In autumn what you fell feeds the soil around it. | Seasonal farming crossover |
+| Winter's Due | Legendary | In winter, foes you kill freeze those beside them. | Freeze chain builds |
+| Stormchaser | Epic | Lightning weather grants +25% attack speed. | Rain builds; the aggressive half |
+| Sunless | Legendary | You take 25% less damage at night and 15% more by day. | Nocturnal builds; a real schedule |
+| Petrichor | Rare | Rain restores 8 health per second out of combat. | Exploration sustain |
+| Long Winter | Legendary | Your freezes last through summer as if it were winter. | Removes a seasonal weakness |
+| Thawblade | Epic | In spring your strikes cleanse one status from you. | Self-cleanse; seasonal utility |
+| Solstice | Mythic | On the longest and shortest days of the year, all your talents trigger twice. | The calendar capstone |
+
+## 13. Crit architecture
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Duellist's Eye | Rare | +15% crit chance against foes fighting only you. | Single-target; isolation |
+| Ruin | Epic | +40% crit damage, âˆ’10% crit chance. | Crit damage stacking |
+| Sharpen | Rare | +12% crit chance on your first strike each combat. | Openers |
+| Executioner's Focus | Legendary | Critical hits on foes below half health deal triple. | Finisher plus crit |
+| Bloodsurge | Epic | Critical hits grant +20% attack speed for 5s. | Ramping; crit into tempo |
+| Perfect Strike | Mythic | Every critical hit is treated as a critical of a critical. | The crit capstone |
+| Lucky Streak | Epic | Three criticals in a row grants a free ability cast. | Ability crossover |
+| Unlucky | Legendary | âˆ’50% crit chance, but criticals deal quadruple. | Gambling builds; huge variance |
+| Precision | Rare | Crit chance cannot be reduced below 20% by any source. | Reliability floor |
+| Killing Eye | Epic | Critical hits reveal a foe's weak point: next hit +50%. | Follow-up rewards |
+| Butcher's Rhythm | Epic | Each non-critical strike adds +3% crit chance until one lands. | Self-correcting; pairs with Frenzy |
+| Headtaker | Legendary | Critical hits that kill grant +5 Power for 15s, stacking. | Crit plus ramp |
+
+## 14. Weapon family identity
+
+Each pushes one weapon family somewhere the others cannot go.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Woodsman's Grudge | Epic | Axes bleed deeply and reliably. | Bleed builds; Rupture |
+| Anvilfall | Epic | Hammers stun often but swing slower. | Control builds; Stunbreaker |
+| Spearpoint Doctrine | Epic | Spears crit more and reach further. | Skirmisher; kiting |
+| Tempo Sigil | Epic | Daggers swing far faster for less crit damage. | Status appliers; hit rate |
+| Sickleblade | Epic | Sickles poison, and poisoned foes yield more harvest. | Toxic plus greed crossover |
+| Swordmaster | Rare | Swords have no weakness: +10% to everything they do. | The generalist choice |
+| Greatweapon Doctrine | Legendary | Two-handed weapons cleave a 4m arc every swing. | Melee AoE |
+| Duel Wielder | Legendary | One-handed weapons strike twice for 60% each. | Status appliers; doubled applications |
+| Hafted Reach | Epic | Polearms hit from 2m further and knock back on heavy swings. | Positional control |
+| Throwing Arm | Epic | Thrown weapons return to your hand and can be thrown again at once. | Ranged melee hybrid |
+| Bowyer's Patience | Epic | Fully drawn shots pierce two extra foes. | Ranged lines; pack shots |
+| Shieldbearer | Legendary | Blocking with a shield reflects 40% and refunds stamina. | Tanking; active defence |
+| Bare-Knuckle | Legendary | Unarmed strikes are three times faster and apply every status you have. | The joke build that actually works |
+| Weaponmaster | Mythic | Your weapon counts as every family at once for talents and bonuses. | The capstone that unlocks every family talent |
+
+## 15. Defence, shields and mitigation
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Bulwark's Grudge | Epic | Far more armour and shield, far less speed. | Immovable tank chassis |
+| Stoneskin | Rare | The first blow of each combat deals 70% less. | Opener protection |
+| Aegis | Epic | Shields you gain last twice as long. | Shield stacking builds |
+| Coldblooded | Epic | Strong resistance to freeze, stun and slow. | Anti-control anchor |
+| Plaguewarden | Epic | You can stand in your own poison unharmed and hit harder for it. | Toxic builds; field control |
+| Turtle | Legendary | Standing still for 2s grants 50% damage reduction. | Positional tanking; anti-Deep Roots |
+| Absorbent | Epic | 20% of damage taken becomes shield instead. | Sustained tanking |
+| Ward of Thorns | Epic | Your shield damages whoever breaks it. | Retaliation crossover |
+| Unbreakable | Legendary | You cannot be reduced below 1 health by a single blow. | Anti-burst; brinkmanship enabler |
+| Last Bastion | Legendary | Below 20% health you gain a shield worth 40% of your health. 60s cooldown. | Emergency defence |
+| Guarded Advance | Rare | Blocking while moving costs no stamina. | Active defence; mobility |
+| Warded Flesh | Epic | Damage over time against you is halved. | Anti-status; counters DoT packs |
+| Deflection | Epic | Every fourth blow against you is fully blocked. | Rhythm crossover on defence |
+| Adamant | Mythic | Damage you take is capped at 8% of your maximum health per blow. | The tank capstone |
+
+
+## 16. Anti-elite and boss
+
+Narrow by design. These are the talents you swap in for a fight, not the ones you run always.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Giantslayer | Epic | +40% damage to foes larger than you. | Boss hunting |
+| Kingsbane | Legendary | +60% damage to Champions and Bosses, âˆ’20% to everything else. | Dedicated boss loadout |
+| Affix Breaker | Legendary | Elite affixes on your target are suppressed for 5s after a critical. | Counters Champion affixes |
+| Crownfall | Epic | Killing an elite grants every ally within 20m +10% damage for 15s. | Co-op; still fine solo, just on you |
+| Pack Leader | Rare | +20% damage while outnumbered three to one. | Solo play; explicitly rewards it |
+| Lone Wolf | Epic | +25% damage and +15% damage reduction while no ally is within 20m. | Solo identity; the counterpart to co-op talents |
+| Trophy Hunter | Epic | Elites drop an extra loot roll. | Greed; boss farming |
+| Bane of the Superior | Rare | Superior and better foes take +20% from your first strike. | Openers on elites |
+| Siegebreaker | Legendary | Your damage ignores 30% of armour. | Anti-tank; heavily armoured foes |
+| Titanfall | Mythic | Killing a Boss permanently grants +2 Power for the session. | The long-run capstone |
+
+## 17. Greed, loot and magic find
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Gravetithe | Legendary | Killing sharpens your eye for treasure for 20s. | Farming loops |
+| Prospector's Instinct | Epic | Each kill grants quantity find for 30s. | Volume farming |
+| Hollow Crown | Legendary | Far more rarity and quantity find, far less health. | Glass-cannon treasure hunting |
+| Coinsight | Rare | Foes drop 25% more coin. | Trading and economy builds |
+| Tomb Robber | Epic | Chests you open have a chance to contain a second item. | Exploration; secret hunting |
+| Scavenger | Rare | Corpses can be searched a second time. | Slow, thorough play |
+| Alchemist's Eye | Epic | Reagents and ingredients drop at twice the rate. | Crafting and alchemy |
+| Beastbane Trophy | Epic | Creature kills yield an extra hide or trophy. | Hunting and husbandry |
+| Cursed Fortune | Legendary | Doubled loot find, but foes are 20% stronger. | Risk-for-reward farming |
+| Gleaner | Rare | Automatically pick up coin and reagents within 5m. | Quality of life with a build cost |
+| Prospector's Curse | Mythic | Every item you find is one rarity higher. Your maximum health is halved. | The greed capstone |
+| Magpie | Epic | Picking up an item grants +4% movement speed for 10s, stacking. | Farming momentum |
+
+## 18. Proficiency and the world
+
+Talents for players who are not primarily here to fight. A weapon should be able to make you better at everything else.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Scholar's Edge | Rare | Even killing teaches you something: proficiency XP for 60s. | Levelling any track |
+| Toll of the Woods | Rare | Felling a tree steadies your hand for the next. | Woodcutting loops |
+| Miner's Ear | Rare | Ore veins yield an extra swing's worth. | Mining loops |
+| Green Thumb | Epic | Crops you plant mature one stage faster. | Farming |
+| Angler's Patience | Rare | Fish bite 30% faster and fight 20% less. | Fishing |
+| Cook's Instinct | Epic | Food you cook grants its buff for twice as long. | Survival; buff uptime |
+| Trailwise | Epic | Tracks and spoor stay visible three times longer. | Hunting |
+| Cartographer | Legendary | Discovering a place reveals every place within 200m. | Exploration; map filling |
+| Packmule | Rare | Carry 40% more before becoming encumbered. | Hoarding; long expeditions |
+| Tinker's Hand | Epic | Crafting has a 15% chance to cost no materials. | Crafting economy |
+| Nightworker | Epic | All proficiency gains are doubled at night. | Nocturnal play |
+| Master of Trades | Mythic | Your lowest proficiency always levels at the rate of your highest. | The alt-play capstone |
+
+## 19. Summons and spectacle
+
+The ones players talk about.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Hollow King | Mythic | The things you kill get back up, briefly, on your side. | Pack clearing; the necromancer fantasy |
+| Counting Crows | Epic | Every third kill summons a raven to harry a foe. | Chip damage; rhythm crossover |
+| Wolfcall | Legendary | Dropping below half health calls a wolf to fight for 20s. | Brinkmanship; emergency help |
+| Emberling | Epic | Burning foes that die leave a fire wisp for 10s. | Fire builds |
+| The Gallows Wind | Mythic | Enough kills in quick succession and a storm follows you. | The kill-streak capstone |
+| Effigy | Legendary | Taking fatal damage leaves a decoy that explodes. | Escape plus damage |
+| Standard Bearer | Epic | Planting your weapon grants everyone near it +15% damage for 10s. | Hold-the-line fights |
+| Swarm | Legendary | Every fifth kill releases insects that seek out three foes. | Pack clearing |
+| Bound Spirit | Epic | The first foe you kill each combat fights beside you until it dies. | Attrition; free body |
+| Skyfall | Epic | You are torn from the earth and fall back shattered by divine wrath. | Entry burst |
+| Total Eclipse | Legendary | Five kills in ten seconds by day brings on an eclipse. | Kill-rate builds; a real state change |
+| Wyrdward | Mythic | When its bearer falls, the world stops to notice. | Needs a spec; currently mood, not mechanic |
+
+## 20. Curses and amplification
+
+Make a target worse rather than your hit bigger. These are the co-op and setup talents â€” and every one still functions solo.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Deathmark | Legendary | Critical hits mark a foe: all damage to them +20%. | The premier setup talent |
+| Enfeeble | Epic | Struck foes deal 20% less damage for 6s. | Tanking; incoming reduction |
+| Sunder | Epic | Struck foes lose 25% armour for 8s, stacking twice. | Any damage build; multiplies everything |
+| Hex of Frailty | Legendary | Cursed foes take +15% from every source. | Co-op focus fire; works solo too |
+| Sap | Rare | Struck foes move 20% slower for 4s. | Kiting; control |
+| Doomtouch | Legendary | The foe you have hit most in a fight takes +30% from you. | Duelling; boss fights |
+| Blind | Epic | Critical hits blind a foe for 3s, causing them to miss. | Defensive utility |
+| Terror | Epic | Foes below 20% health flee from you. | Crowd control; a mixed blessing |
+| Mark of the Quarry | Epic | One foe at a time is your quarry: +25% damage and they cannot lose you. | Hunting; single target |
+| Shatter Armour | Legendary | Heavy blows permanently remove 10% armour, stacking three times. | Long fights; boss killing |
+| Curse of Echoes | Mythic | Damage to a cursed foe is echoed at 30% to every other cursed foe. | Multi-mark builds; the amplification capstone |
+| Weakening Presence | Rare | Foes within 8m of you deal 8% less damage. | Passive tanking aura |
+
+## 21. Mythic capstones
+
+Rule-breakers. One per weapon at most, and each should reshape a whole build.
+
+| Talent | Rarity | Effect | Synergy |
+|---|---|---|---|
+| Ascendant | Mythic | Every fifth stack of anything doubles that stack's value. | Every ramp build |
+| Compounding | Mythic | Each different status on a foe grants +20% damage to it. | Every multi-status build |
+| Perfect Strike | Mythic | Every critical hit is a critical of a critical. | Every crit build |
+| Adamant | Mythic | No single blow can take more than 8% of your health. | Every tank build |
+| Weaponmaster | Mythic | Your weapon counts as every family at once. | Unlocks every family talent |
+| Master of Trades | Mythic | Your lowest proficiency levels at the rate of your highest. | Every non-combat build |
+| Prospector's Curse | Mythic | Everything you find is one rarity higher. Half health. | Every greed build |
+| Cull | Mythic | Foes below 8% health die instantly. | Every finisher build |
+| Sixfold Curse | Mythic | Your strikes cycle every status in order. | Enables Compounding |
+| Echo | Mythic | Your Q ability has a 20% chance to cast twice. | Every ability build |
+| Solstice | Mythic | On the year's longest and shortest days every talent triggers twice. | The calendar event |
+| Martyr's Crown | Mythic | At 1 health you deal triple damage and never regenerate. | The brinkmanship endpoint |
+
+---
+
+## Counts
+
+| Section | Talents |
+|---|---|
+| Execute and opening | 14 |
+| Rhythm and counting | 14 |
+| Brinkmanship | 14 |
+| Sustain and lifesteal | 12 |
+| Ramping stacks | 14 |
+| Cooldown and uptime | 12 |
+| Chain, ricochet and spread | 14 |
+| Retaliation and thorns | 12 |
+| Mobility and repositioning | 12 |
+| Status hunters | 16 |
+| Status appliers | 14 |
+| Weather, time and season | 14 |
+| Crit architecture | 12 |
+| Weapon family identity | 14 |
+| Defence and mitigation | 14 |
+| Anti-elite and boss | 10 |
+| Greed and magic find | 12 |
+| Proficiency and the world | 12 |
+| Summons and spectacle | 12 |
+| Curses and amplification | 12 |
+| Mythic capstones | 12 |
+| **Total** | **272** (a few appear in two sections; **~256 distinct**) |
+
+## How this holds together
+
+Nothing here is a lone effect. The set is built as loops:
+
+- **Appliers feed hunters.** Section 11 exists to make section 10 pay. Hoarfrost Edge is worth little until
+  Shatterpoint is on the other weapon.
+- **Rhythm feeds everything.** A talent that fires every Nth strike is worth more on a fast weapon, so Tempo Sigil and
+  Momentum quietly raise the value of half the catalogue.
+- **Brinkmanship needs insurance.** Red Mist and Martyr's Crown are unplayable without Death's Door, Unbreakable or
+  Second Heart. That pairing is the build.
+- **Ramps need survival.** Warlord's Tally and Gathering Storm only pay if you live, which pulls a damage player
+  toward defensive talents rather than away.
+- **Solo is never the weak option.** Lone Wolf and Pack Leader explicitly reward playing alone, and every co-op-flavoured
+  talent (Transfusion, Crownfall, Hex of Frailty) still does its full job with no allies present â€” it just does it to you.
+  See [[Build Systems]].
+
+## Cut list
+
+The nine weather-plus-status talents currently in the project collapse into section 12, which does the same job with
+distinct identities. Bloodwake Reaper is Emberwake, Winterkiller is Winter's Due, and Skullcracker has no rule behind
+it. Replace, do not keep.
+
