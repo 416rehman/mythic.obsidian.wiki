@@ -14,6 +14,7 @@ This wiki serves as the Game Design Document for this project.
  - [[Affixes]]
  - [[Attribute]]
  - [[Battlecry]]
+ - [[Build Systems]]
  - [[Crime and Reputation]]
  - [[Death]]
  - [[Enemies]]
