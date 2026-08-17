@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/NPC.md",
+                "file": "Notes/Level.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "NPC"
+              "title": "Level"
             }
           }
         ],
@@ -257,6 +257,11 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Home.md.tmp.1248.c7ed5f0962e4",
+    "Notes/Affixes.md",
+    "Notes/Affixes.md.tmp.1248.fd4f834d62c7",
+    "Notes/Regions.md",
+    "Notes/NPC.md",
     "Notes/NPC.md.tmp.1248.1d78ae692365",
     "Home.md.tmp.1248.0f9fd8eb6e97",
     "Notes/Enemies.md",
@@ -271,9 +276,7 @@
     "Notes/Feedback and Game Feel.md",
     "Notes/Reactions and Status Combos.md",
     "Notes/Weather and Combat.md",
-    "Notes/Regions.md",
     "Notes/Death.md",
-    "Notes/NPC.md",
     "Notes/Crime and Reputation.md",
     "Notes/Level.md",
     "Drawings/_Leveling.svg",
@@ -284,8 +287,6 @@
     "Notes/Resource.md",
     "Notes/Glossary.md",
     "Notes/Wishlist.md",
-    "Notes/Perk.md.tmp.1248.c18d9ee6d13c",
-    "Notes/Feedback and Game Feel.md.tmp.1248.387bebe1be9a",
     "Drawings/_ItemizationExploration.md",
     "Notes/Governments.md",
     "Notes/Ability.md",
@@ -299,7 +300,6 @@
     "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHarvesting.svg",
-    "Drawings/_ItemizationAlchemy.md",
     "Drawings/_ItemizationFishing.svg",
     "Drawings/_ItemizationGear.svg",
     "Drawings/_PlayerSystems.svg",

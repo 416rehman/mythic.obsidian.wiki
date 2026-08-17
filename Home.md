@@ -11,6 +11,7 @@ This wiki serves as the Game Design Document for this project.
 
 
  - [[Ability]]
+ - [[Affixes]]
  - [[Attribute]]
  - [[Battlecry]]
  - [[Crime and Reputation]]
