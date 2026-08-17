@@ -6,3 +6,42 @@ When the player dies:
 - The equipped items and hotbar items are not lost.
 - They lose XP within their level (they do not level down)
 - They lose gold
+---
+
+## Corpses Have Consequences — the E4 triangle (IMPLEMENTED 2026-08-16)
+
+A body left on the ground is not set dressing. Corpses feed two systems at once, and the player can relieve both by
+looting, burying, burning, or simply moving on and letting decay finish.
+
+```
+        corpses rot
+        /          \
+       ▼            ▼
+  SANITATION      CARRION
+  settlements     predators
+  lose Food       are drawn in
+```
+
+### Settlement arm — sanitation
+Each simulation commit, every settlement is drained by the corpse-sanitation penalty measured around its centre.
+Leaving a massacre to rot outside the gates literally **starves the town** — its Food reserve bleeds, which the
+living-world sim then feels as population and morale pressure downstream.
+
+The drain is metered: it goes through the same coalesced, per-tick-clamped queue that player deliveries use, so a
+battlefield can't dump an unbounded famine in a single tick.
+
+### Ecology arm — carrion
+A wilderness cell with corpses in it:
+- **raises its creature target** (more animals show up), capped so a corpse pile can never exceed the per-cell entity
+  budget, and
+- **amplifies scavenger species** in the weighted spawn pick, by `(1 + carrion)`.
+
+Species opt in via `bIsScavenger` on their row. Unmarked species ignore corpses entirely.
+
+The emergent result: a big fight makes the area *more* dangerous afterward. Clearing a bandit camp and walking away
+seeds a predator problem; a hunter who guts everything and leaves builds their own ambush.
+
+> **Perf note:** both consumers early-out in O(1) when no corpses are registered anywhere, so a clean world pays
+> nothing for either system.
+
+See also: [[Crime and Reputation]], [[NPC]], [[Regions]]

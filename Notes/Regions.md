@@ -30,3 +30,23 @@ Tarsis Empire
 	Galadine: Level 91 - 100
 	Nymira: Level 91 - 100
 	Arktis: Level 91 - 100
+---
+
+## The Pacing Director — the world breathes (IMPLEMENTED 2026-08-16)
+
+The world does not spawn at a flat rate. A server-side director tracks party tension and moves through phases —
+**BuildUp → Peak → SustainPeak → Relax → Rest** — publishing a single spawn-intensity multiplier.
+
+Two systems consume it:
+- **Ambient population** — the MASS spawner scales its per-tick spawn budget by it.
+- **Encounters** — the encounter director multiplies each template's final spawn probability by it, applied *after*
+  the reputation and cargo-heat terms so it modulates the whole picture.
+
+Peak crowds the world; Rest thins it out, so a party that just survived something gets room to breathe instead of
+being immediately re-engaged. The multiplier is clamped to a configured min/max, and the spawn budget is floored at 1
+so the world never fully empties.
+
+Combined with the other two encounter terms, ambient danger is now driven by **who you are** (reputation/vendetta),
+**what you're carrying** (cargo heat), and **what you've just been through** (pacing) — all at once.
+
+See also: [[Crime and Reputation]], [[Death]]
