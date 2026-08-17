@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Ability.md",
+                "file": "Notes/Rune.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Ability"
+              "title": "Rune"
             }
           }
         ],
@@ -257,6 +257,8 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Talent.md",
+    "Notes/Ability.md",
     "Notes/Enemies.md",
     "Notes/Attribute.md",
     "Notes/Rune.md",
@@ -264,8 +266,6 @@
     "Notes/Mythic Items.md",
     "Notes/Incantations.md",
     "Notes/Proficiencies.md",
-    "Notes/Talent.md",
-    "Notes/Ability.md",
     "Notes/Build Systems.md",
     "Notes/Regions.md",
     "Notes/NPC.md",
