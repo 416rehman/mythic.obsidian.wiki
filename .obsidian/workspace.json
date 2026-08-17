@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Skill.md",
+                "file": "Notes/Build Systems.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Skill"
+              "title": "Build Systems"
             }
           }
         ],
@@ -257,6 +257,13 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Affixes.md",
+    "Notes/Build Systems.md",
+    "Notes/Build Systems.md.tmp.1248.d795a99b2893",
+    "Notes/Proficiencies.md",
+    "Notes/Rune.md",
+    "Notes/Perk.md",
+    "Notes/Skill.md",
     "Notes/Proficiencies.md.tmp.1248.2e53e2a39565",
     "Notes/Level.md.tmp.1248.5017f572fc17",
     "Notes/Skill.md.tmp.1248.ef47859bbfb3",
@@ -268,21 +275,16 @@
     "Drawings/_LootManager.md",
     "Drawings/_InventoryV2.svg",
     "Notes/Item.md",
-    "Notes/Affixes.md",
     "Notes/Skill.md.tmp.1248.8d4af49fb5ad",
     "Notes/Level.md",
-    "Notes/Perk.md",
     "Notes/Perk.md.tmp.1248.f50259480c0b",
     "Notes/Level.md.tmp.1248.3c8b2b64c4b6",
     "Notes/Level.md.tmp.1248.d5a2e69a00a3",
     "Notes/Level.md.tmp.1248.da095fe2ff35",
     "Home.md.tmp.1248.c7ed5f0962e4",
-    "Notes/Affixes.md.tmp.1248.fd4f834d62c7",
     "Notes/Regions.md",
     "Notes/NPC.md",
-    "Notes/NPC.md.tmp.1248.1d78ae692365",
     "Notes/Enemies.md",
-    "Notes/Proficiencies.md",
     "Notes/Feedback and Game Feel.md",
     "Notes/Reactions and Status Combos.md",
     "Notes/Weather and Combat.md",
@@ -295,8 +297,6 @@
     "Notes/Glossary.md",
     "Notes/Wishlist.md",
     "Drawings/_ItemizationExploration.md",
-    "Notes/Governments.md",
-    "Notes/Ability.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
     "Drawings/_ItemizationMining.svg",
