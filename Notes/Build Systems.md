@@ -8,7 +8,7 @@ of these six. If something does not fit, it belongs inside one of them, not besi
 | # | System | What it is | How you get it |
 |---|---|---|---|
 | 1 | **[[Ability|Abilities]]** (actions) | Q/E actives with cooldowns. Instant or over time. 2 equipped. | Quests, tomes, proficiency milestones |
-| 2 | **[[Perk|Perks / Runes]]** | Static always-on passives you slot. **Perks and Runes are the same system** — two names for one thing. Up to 4 slots. | Earned; slots from proficiency milestones and quests |
+| 2 | **[[Rune|Runes]]** | Static always-on passives you slot. Up to 4 slots. | Earned; slots from proficiency milestones and quests |
 | 3 | **[[Talent|Talents]]** | Passives innate to high-rarity weapons. You do not choose them — you find the weapon. | Drops |
 | 4 | **[[Affixes]]** | Rolled modifiers on items, with named tiers. Includes what gems grant when socketed. | Drops and crafting |
 | 5 | **[[Proficiencies\|Proficiency unlocks]]** | Milestone rewards on the 12 skill tracks. Slots, capabilities, recipes, attribute growth. | Doing the activity |
@@ -23,7 +23,7 @@ These words get used, so here is where each one actually lives:
 | Word | Where it lives |
 |---|---|
 | Skills | **[[Proficiencies]]**. There is no skill system and no skill points. See [[Skill]]. |
-| Runes | **Perks.** Same system, different name. |
+| Perks | **[[Rune|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, which is a naming debt, not a second system. |
 | Gems, sockets, runewords | **Affixes.** A gem grants an affix when socketed. |
 | Skill points, skill tree | Does not exist. Proficiency milestones do this job. |
 | Player level | A derived readout of proficiency progress. **Unlocks nothing.** See [[Level]]. |
