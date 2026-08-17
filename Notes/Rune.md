@@ -15,6 +15,10 @@ systems. See [[Level]].
 Specific runes are earned the same way: a rune has to be unlocked into your pool before you can
 slot it.
 
+You slot runes on the **Runes tab** of the game menu: your socketed gear on one side, your loose
+gems on the other. The runeword line updates as you go, so gem order is something you decide
+rather than something that happens to you. See [[Menus and HUD]].
+
 How it differs from its neighbours:
 
 - [[Talent]] — a passive built into a high-rarity weapon. You do not choose it, you find the weapon.
