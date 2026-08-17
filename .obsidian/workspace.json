@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Rune.md",
+                "file": "Notes/Talent.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Rune"
+              "title": "Talent"
             }
           }
         ],
@@ -257,15 +257,19 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Attribute.md",
+    "Notes/Level.md",
+    "Notes/Trading.md",
+    "Notes/Loot.md",
+    "Notes/Crime and Reputation.md",
+    "Notes/Proficiencies.md",
+    "Notes/Rune.md",
     "Notes/Talent.md",
     "Notes/Ability.md",
     "Notes/Enemies.md",
-    "Notes/Attribute.md",
-    "Notes/Rune.md",
     "Notes/Affixes.md",
     "Notes/Mythic Items.md",
     "Notes/Incantations.md",
-    "Notes/Proficiencies.md",
     "Notes/Build Systems.md",
     "Notes/Regions.md",
     "Notes/NPC.md",
@@ -291,10 +295,6 @@
     "Drawings/_LootManager.md",
     "Drawings/_InventoryV2.svg",
     "Notes/Item.md",
-    "Notes/Level.md",
-    "Notes/Feedback and Game Feel.md",
-    "Notes/Death.md",
-    "Notes/Crime and Reputation.md",
     "Drawings/_World.svg",
     "Drawings/_AI.svg",
     "Boards/GameplayLoop.canvas",
