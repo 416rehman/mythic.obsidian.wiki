@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Affixes.md",
+                "file": "Notes/Skill.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Affixes"
+              "title": "Skill"
             }
           }
         ],
@@ -257,10 +257,18 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Drawings/_Inventory.md",
+    "Drawings/_Leveling.svg",
+    "Drawings/_WeaponCrafting.md",
+    "Drawings/_GearItem.md",
+    "Drawings/_ItemComposition.md",
+    "Drawings/_LootManager.md",
+    "Drawings/_InventoryV2.svg",
+    "Notes/Item.md",
+    "Notes/Affixes.md",
     "Notes/Skill.md.tmp.1248.8d4af49fb5ad",
     "Notes/Level.md",
     "Notes/Perk.md",
-    "Notes/Affixes.md",
     "Notes/Perk.md.tmp.1248.f50259480c0b",
     "Notes/Level.md.tmp.1248.3c8b2b64c4b6",
     "Notes/Level.md.tmp.1248.d5a2e69a00a3",
@@ -273,14 +281,12 @@
     "Home.md.tmp.1248.0f9fd8eb6e97",
     "Notes/Enemies.md",
     "Notes/Enemies.md.tmp.1248.57dd23d2c5b5",
-    "Notes/NPC.md.tmp.1248.6a2d91bfd382",
     "Notes/Proficiencies.md",
     "Notes/Feedback and Game Feel.md",
     "Notes/Reactions and Status Combos.md",
     "Notes/Weather and Combat.md",
     "Notes/Death.md",
     "Notes/Crime and Reputation.md",
-    "Drawings/_Leveling.svg",
     "Drawings/_AI.md",
     "Drawings/_World.svg",
     "Drawings/_AI.svg",
@@ -291,19 +297,13 @@
     "Notes/Governments.md",
     "Notes/Ability.md",
     "Notes/Inventory.md",
-    "Notes/Attribute.md",
-    "Drawings/_DamageSystem.md",
-    "Drawings/_Combat.md",
     "Boards/GameplayLoop.canvas",
     "Boards/MVP.canvas",
-    "Boards/_Kanboard.md",
-    "Drawings/_ItemizationMining.md",
     "Drawings/_ItemizationMining.svg",
     "Drawings/_ItemizationHarvesting.svg",
     "Drawings/_ItemizationFishing.svg",
     "Drawings/_ItemizationGear.svg",
     "Drawings/_PlayerSystems.svg",
-    "Drawings/_ItemizationCooking.svg",
-    "Drawings/_ItemizationArtifacts.svg"
+    "Drawings/_ItemizationCooking.svg"
   ]
 }
