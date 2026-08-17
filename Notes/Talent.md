@@ -729,7 +729,7 @@ Rule-breakers. One per weapon at most, and each should reshape a whole build.
 | Summons and spectacle | 12 |
 | Curses and amplification | 12 |
 | Mythic capstones | 12 |
-| **Total** | **272** (a few appear in two sections; **~256 distinct**) |
+| **Total** | **272 rows — 257 distinct talents.** The 15 Mythic capstones are listed twice: once in their own archetype and once in section 21. |
 
 ## How this holds together
 
