@@ -60,3 +60,42 @@ so it is stripped on pool return and can never accumulate across reuse.
 ### Bestiary credit
 Codex intel is **killer-only** by design — unlike XP and objective credit, which are shared across the party by
 proximity. Studying a creature is earned by the player who lands the killing blow.
+
+---
+
+## Elite Affixes — IMPLEMENTED (2026-08-16)
+
+Above Normal tier, enemies roll **elite affixes** — modifiers that change how a fight is *fought*, not just how big
+the numbers are (Molten, Shielded, Frozen, Vortex, …).
+
+### Budget
+Affixes are bought from a budget, so a monster is a package rather than a pile:
+
+| Tier | Base budget |
+|---|---|
+| Normal / Superior | **0** — trash is never affixed |
+| Elite | 2 |
+| Champion | 4 |
+| Boss | 6 |
+
+**Region danger adds +1 per tier step** (Safe → Extreme). The same Champion is meaningfully scarier out on the
+frontier than one standing beside a capital — the world's danger map and its monsters are the same system.
+
+### Selection rules
+- Only affixes meeting **both** a `MinTierInt` and a `MinDanger` gate are eligible.
+- Picks are shuffled with a seeded stream, then taken greedily while they fit the budget.
+- **Incompatible pairs are never co-selected** (symmetric — either direction blocks the pair), and no affix repeats.
+- The summed cost never exceeds the budget.
+
+The roll is **deterministic per spawn** (seeded from identity + spawn location + tier + danger), so a nasty roll is
+reproducible and debuggable — but it still varies across reuses of a pooled enemy, so you don't fight the same
+Molten wolf all session.
+
+### Content
+An authored `UMonsterAffixPool` can override the set, but the **code-default pool works with zero content** — elites
+are live out of the box.
+
+> **Implementation note:** granted affixes are stripped by handle on pool return. Cancelling abilities is not enough —
+> the granted *specs* must be cleared, or a recycled enemy accumulates affixes every reuse.
+
+See also: [[Affixes]] (item affixes are a separate system), [[Regions]] for danger tiers.
