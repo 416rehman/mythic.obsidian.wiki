@@ -15,6 +15,7 @@ This wiki serves as the Game Design Document for this project.
  - [[Battlecry]]
  - [[Crime and Reputation]]
  - [[Death]]
+ - [[Feedback and Game Feel]]
  - [[Game Modifiers]]
  - [[Glossary]]
  - [[Governments]]
