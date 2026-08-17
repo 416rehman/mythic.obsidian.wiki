@@ -472,24 +472,24 @@ Being hit is a resource.
 
 Conditional on what is already on the target. These are what make status application worth building around.
 
-| Talent | Rarity | Effect | Synergy |
-|---|---|---|---|
-| Shatterpoint | Legendary | Strike something frozen and it comes apart: +150. | Freeze appliers; the Shatter payoff |
-| Bloodhound | Epic | A bleeding foe cannot get away from you. | Bleed appliers; control |
-| Cull the Sick | Rare | The poisoned take +30% from you. | Poison appliers |
-| Kindled | Epic | Burning foes take +40% from your critical hits. | Fire and crit crossover |
-| Brittle | Legendary | Frozen foes take double critical damage. | Freeze plus crit architecture |
-| Rupture | Legendary | Striking a bleeding foe with a heavy blow bursts it for 200. | Bleed builds; the burst payoff |
-| Slowfall | Rare | Slowed foes take +25% and cannot dodge. | Slow appliers; reliability |
-| Stunbreaker | Epic | Stunned foes take +50% and the stun lasts 1s longer. | Control builds |
-| Toxic Bloom | Legendary | A poisoned foe that dies leaves a lingering cloud. | Poison builds; pack clearing |
-| Compounding | Mythic | Each different status on a foe grants +20% damage to it. | Multi-status builds; the crossover capstone |
-| Frostbite | Epic | Chilled foes accumulate freeze twice as fast. | Freeze builds; faster to the payoff |
-| Wildfire Hunter | Epic | Burning foes near other burning foes take +30%. | Fire spread builds |
-| Weakened Prey | Rare | Foes under any status take +15%. | The generalist status talent |
-| Blood in the Water | Epic | +5% damage per bleeding foe on the field. | Bleed AoE builds |
-| Purge | Legendary | Striking a foe consumes one status for a burst of that status's damage. | Detonator builds; a real decision |
-| Grave Warden | Epic | The restless dead fear this weapon above all. | Undead regions; anti-family |
+| Talent             | Rarity    | Effect                                                                  | Synergy                                     |
+| ------------------ | --------- | ----------------------------------------------------------------------- | ------------------------------------------- |
+| Shatterpoint       | Legendary | Strike something frozen and it comes apart: +150.                       | Freeze appliers; the Shatter payoff         |
+| Bloodhound         | Epic      | A bleeding foe cannot get away from you.                                | Bleed appliers; control                     |
+| Cull the Sick      | Rare      | The poisoned take +30% from you.                                        | Poison appliers                             |
+| Kindled            | Epic      | Burning foes take +40% from your critical hits.                         | Fire and crit crossover                     |
+| Brittle            | Legendary | Frozen foes take double critical damage.                                | Freeze plus crit architecture               |
+| Rupture            | Legendary | Striking a bleeding foe with a heavy blow bursts it for 200.            | Bleed builds; the burst payoff              |
+| Slowfall           | Rare      | Slowed foes take +25% and cannot dodge.                                 | Slow appliers; reliability                  |
+| Stunbreaker        | Epic      | Stunned foes take +50% and the stun lasts 1s longer.                    | Control builds                              |
+| Toxic Bloom        | Legendary | A poisoned foe that dies leaves a lingering cloud.                      | Poison builds; pack clearing                |
+| Compounding        | Mythic    | Each different status on a foe grants +20% damage to it.                | Multi-status builds; the crossover capstone |
+| Frostbite          | Epic      | Chilled foes accumulate freeze twice as fast.                           | Freeze builds; faster to the payoff         |
+| Wildfire Hunter    | Epic      | Burning foes near other burning foes take +30%.                         | Fire spread builds                          |
+| Weakened Prey      | Rare      | Foes under any status take +15%.                                        | The generalist status talent                |
+| Blood in the Water | Epic      | +5% damage per bleeding foe on the field.                               | Bleed AoE builds                            |
+| Purge              | Legendary | Striking a foe consumes one status for a burst of that status's damage. | Detonator builds; a real decision           |
+| Grave Warden       | Epic      | The restless dead fear this weapon above all.                           | Undead regions; anti-family                 |
 
 
 ## 11. Status appliers and combo openers
