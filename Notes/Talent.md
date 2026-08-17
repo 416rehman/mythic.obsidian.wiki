@@ -294,22 +294,22 @@ to combine, and the ones that only work alone are the weak ones.
 
 The target's health bar is the gate. Rewards choosing *when* to swing.
 
-| Talent | Rarity | Effect | Synergy |
-|---|---|---|---|
-| Envious Edge | Epic | First blow on an unwounded foe deals +60. | Ambush and burst; pairs with anything that opens fights |
-| Executioner | Legendary | Foes under 15% health take +200. | Any pack clear; brutal with Thirdstrike |
-| Coup de Grace | Legendary | Foes under 20% health freeze where they stand. | Shatter reactions; hands frozen targets to Shatterpoint |
-| Widow's Mercy | Epic | Foes under 25% health take double status buildup. | Status appliers; guarantees a reaction on the finisher |
-| Last Word | Rare | Killing blows refund 20 stamina. | Sustained melee; funds Wellspring rotations |
-| Opening Gambit | Epic | Your first strike each combat is a guaranteed critical. | Crit architecture; opens with Deathmark |
-| Unbloodied | Rare | +35% damage to foes at full health. | Burst openers; anti-elite |
-| Vulture's Patience | Epic | +100% damage below 10% health, âˆ’15% above 50%. | Pure finisher builds; wants a partner who softens |
-| Threshold | Legendary | Reducing a foe below half health staggers them. | Control chains; sets up Shatterpoint |
-| Red Harvest | Epic | Each kill under 20% health grants +3 Power for 10s. | Ramping stacks; snowballs a pack |
-| Mercy Killing | Rare | Heal 40 on killing something below 15% health. | Sustain; rewards clean finishes |
-| First Blood | Epic | The first foe you kill each combat drops an extra loot roll. | Greed; stacks with Gravetithe |
-| Deathmark | Legendary | Critical hits mark a foe: all damage to them +20% for 5s. | Co-op focus fire; the best partner talent in the set |
-| Cull | Mythic | Foes below 8% health die instantly. 3s cooldown. | The capstone finisher; makes Vulture's Patience absurd |
+| Talent             | Rarity    | Effect                                                       | Synergy                                                 |
+| ------------------ | --------- | ------------------------------------------------------------ | ------------------------------------------------------- |
+| Envious Edge       | Epic      | First blow on an unwounded foe deals +60.                    | Ambush and burst; pairs with anything that opens fights |
+| Executioner        | Legendary | Foes under 15% health take +200.                             | Any pack clear; brutal with Thirdstrike                 |
+| Coup de Grace      | Legendary | Foes under 20% health freeze where they stand.               | Shatter reactions; hands frozen targets to Shatterpoint |
+| Widow's Mercy      | Epic      | Foes under 25% health take double status buildup.            | Status appliers; guarantees a reaction on the finisher  |
+| Last Word          | Rare      | Killing blows refund 20 stamina.                             | Sustained melee; funds Wellspring rotations             |
+| Opening Gambit     | Epic      | Your first strike each combat is a guaranteed critical.      | Crit architecture; opens with Deathmark                 |
+| Unbloodied         | Rare      | +35% damage to foes at full health.                          | Burst openers; anti-elite                               |
+| Vulture's Patience | Epic      | +100% damage below 10% health, âˆ’15% above 50%.             | Pure finisher builds; wants a partner who softens       |
+| Threshold          | Legendary | Reducing a foe below half health staggers them.              | Control chains; sets up Shatterpoint                    |
+| Red Harvest        | Epic      | Each kill under 20% health grants +3 Power for 10s.          | Ramping stacks; snowballs a pack                        |
+| Mercy Killing      | Rare      | Heal 40 on killing something below 15% health.               | Sustain; rewards clean finishes                         |
+| First Blood        | Epic      | The first foe you kill each combat drops an extra loot roll. | Greed; stacks with Gravetithe                           |
+| Deathmark          | Legendary | Critical hits mark a foe: all damage to them +20% for 5s.    | Co-op focus fire; the best partner talent in the set    |
+| Cull               | Mythic    | Foes below 8% health die instantly. 3s cooldown.             | The capstone finisher; makes Vulture's Patience absurd  |
 
 ## 2. Rhythm and counting
 
