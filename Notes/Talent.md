@@ -1379,13 +1379,13 @@ Long fights against one strong enemy. Familiarity, reading, and punishing what t
 
 | Domain | Talents |
 |---|---|
-| I â€” Core combat loops | 257 |
-| II â€” Elements, chains and reactions | 87 |
-| III â€” Weapons, tempo and stance | 87 |
-| IV â€” Defence, survival and risk | 89 |
-| V â€” Movement, the world and the hunt | 90 |
-| VI â€” Greed, professions and survival | 90 |
-| VII â€” Spectacle, curses and capstones | 80 |
+| I — Core combat loops | 257 |
+| II — Elements, chains and reactions | 87 |
+| III — Weapons, tempo and stance | 87 |
+| IV — Defence, survival and risk | 89 |
+| V — Movement, the world and the hunt | 90 |
+| VI — Greed, professions and survival | 90 |
+| VII — Spectacle, curses and capstones | 80 |
 
 A talent may appear twice on purpose: the Mythic capstones are listed in their own archetype and again in the capstone
 section, and the 18 currently-built talents appear in both the implementation table and the catalogue. Names are
@@ -1413,12 +1413,12 @@ None of this is a list of isolated effects. It is built as loops, and the loops 
   requirements. Overcast removes crit variance. Summer makes burn permanent. Winter trades regeneration for
   kill-healing.
 - **Solo is never the weak option.** Lone Wolf and Pack Leader explicitly reward playing alone, and every
-  co-op-flavoured talent â€” Transfusion, Crownfall, Hex of Frailty â€” does its full job with no allies present. It just
+  co-op-flavoured talent — Transfusion, Crownfall, Hex of Frailty — does its full job with no allies present. It just
   does it to you. See [[Build Systems]].
 
 # What the engine still needs
 
-Roughly 40% of the catalogue is marked `NEEDS:` â€” authorable design waiting on an engine hook. Ranked by how many
+Roughly 40% of the catalogue is marked `NEEDS:` — authorable design waiting on an engine hook. Ranked by how many
 talents each unlocks:
 
 | Missing hook | Roughly unlocks | Notes |
@@ -1431,7 +1431,7 @@ talents each unlocks:
 | Attack type (light / heavy / charged) and block hooks | ~28 | Stance, guard, riposte, wind-up. |
 | Status-applied-to-self event | ~20 | Most of the control and defiance cluster. |
 | Distance odometer, mounts, encumbrance | ~18 | The long-road cluster. |
-| Cheat-death with conditional resolution | ~12 | Partly solved â€” `GAS.Event.Death.Pre` now fires before the death latch commits, so a rule bound to it that heals genuinely prevents the death. |
+| Cheat-death with conditional resolution | ~12 | Partly solved — `GAS.Event.Death.Pre` now fires before the death latch commits, so a rule bound to it that heals genuinely prevents the death. |
 | Corpses as persistent objects | ~10 | Corpse explosion, harvesting, raising. |
 
 The single highest-leverage item is **non-combat events**. It is the difference between a weapon that only matters in
