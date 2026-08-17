@@ -117,10 +117,38 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 - **[[Proficiencies]]** — Resolve capacity is a natural milestone reward.
 - **Co-op** — a modifier that targets an ally makes incantations a support tool.
 
-## Still to build
+## Build status
 
-Everything. There is a `Resolve` attribute and nothing else. No word assets, no grammar
-resolution, no UI. The full word lists are being designed now.
+*Was: "Everything. There is a `Resolve` attribute and nothing else." That is out of date.*
+
+### Working
+
+- **21 word assets** in `/Game/Mythic/Witchcraft/Words/`, listed in `DA_IncantationLibrary`.
+- **Grammar resolution.** Three words compose into one `FMythicTriggerSpec` and run on the same proc engine as item
+  affixes — no parallel execution path.
+- **`UMythicWitchcraftComponent`** on the player state: known words, woven spells, Resolve budget, server RPCs,
+  replicated owner-only, no tick.
+- **Resolve is a real budget.** `GE_PlayerDefaults` grants 10; every active weave holds its cost. It never drains to
+  zero — raising Resolve lets you hold more spells at once.
+- **Hidden until cast.** A weave stores `bDiscovered = false` and only reveals itself when it actually fires.
+- **Negative weaves are possible.** Modifier words carry a target mode, and composition never corrects your sign. Aim a
+  burn at yourself with `Zaam` and you burn. Aim anything with `Nahkriin` and it hits the nearest actor of *any*
+  faction — ally, enemy or bystander. This is the rule that makes discovery a risk instead of a delayed reward.
+- **Word sources.** An **Ancient Tome** item teaches a random word you do not know (Epic, 12% from village chests,
+  consumed only if it taught something). A **Shrine** (`BP_IncantationShrine`) teaches one word per player — not
+  consumed by the first arrival, so it is worth visiting together and no worse alone.
+- **Console access** until the weaving screen exists: `Witchcraft_List`, `Witchcraft_Weave`, `Witchcraft_Unweave`,
+  `Witchcraft_Learn`. These run on the client through the server RPCs, so they exercise the real replicated path.
+
+### Not built
+
+- **No UI.** There is no weaving screen. The console commands are the only way in.
+- **No shrines placed** in the level yet — the Blueprint exists, placement is a level-design pass.
+- **Potency is not implemented.** The spec above says each word has a Resolve cost *range* and the player chooses how
+  hard to strain it. Words currently have a single fixed cost.
+- **The two-stage resolution in the full catalogue below is not built.** What exists collapses Event → Modifier →
+  Effect into one trigger spec. The spec's `FIncantationPulse` / `FIncantationResolution` split, `EventMagnitude`
+  scaling, the harmony discount and the G5–G9 nonsense rules are all still design.
 
 
 ---
@@ -257,22 +285,22 @@ resolution, no UI. The full word lists are being designed now.
 
 ### Worked spells
 
-| Name | Resolve | What it does |
-|---|---|---|
-| **FUS ROH DA — "Kill, then Stand"** | 3 Resolve (1+1+1) | On kill (FUS) → self for 3s (ROH, ×1.0) → +10% Armor (DA), multiplied by the victim's tier magnitude: +10% off a Normal, +50% off a Boss. The tutorial incantation; the one the game teaches you. |
-| **RAAK VAAK MUL — "Reaction Tithe"** | 9 Resolve (3+2+4) | On triggering a reaction (RAAK, EventMagnitude = the reaction multiplier) → self for 10s (VAAK, ×0.6) → +10% OutgoingDamageMultiplier. Final: +10% × 0.6 × reaction multiplier — roughly +7% off a Toxic Bloom, +10% off a Rupture, +1 |
-| **ZUN MID GRAH — "The Compounding"** | 8 Resolve (2+3+3) | On applying a status (ZUN) → self for 5s, scalar = the number of DISTINCT statuses on that target, capped at 4.0 (MID) → +25% IncreasedDamageToEnemiesUnderStatusEffects. At four statuses: +100%. At one status: +25%. Against a clea |
-| **YOL KEST HEIM — "Ember's Mercy"** | 6 Resolve (2+1+3) | On each Burn tick you caused (YOL, EventMagnitude 0.5) → self, instant (KEST, ×2.5) → heal 6% MaxHealth. Final: 6% × 2.5 × 0.5 = 7.5% MaxHealth per fire, throttled by HEIM's 1s internal cooldown, so up to ~7.5% MaxHealth per secon |
-| **VOTH NAHKRIIN DA — "The Gift" (TRAP)** | 4 Resolve (1+2+1) | On taking damage (VOTH, EventTarget = your attacker) → the nearest other actor, ally OR enemy, for 10s at ×1.2 (NAHKRIIN, no faction check) → +10% Armor. RESULT IN SOLO PLAY: when you get hurt, the enemy hitting you gains +12% Arm |
-| **VAHL VIING SAHLO — "The Empty Vow" (TRAP)** | 9 Resolve (3+3+3) | On an ally within 20m dropping below 50% health (VAHL) → all allies within 15m EXCLUDING you, 8s, ×1.3 (VIING) → +30% LifePerHit and +100% LifePerKill. RESULT IN SOLO PLAY: the event never fires, and even if it did the target set  |
-| **MORO VULON QO — "Warding the Pack" (TRAP)** | 9 Resolve (3+4+2) | When a Superior-or-better enemy comes within 15m (MORO, EventTarget = that enemy, magnitude up to 3.0) → ALL ENEMIES within 12m for 8s at ×0.3 (VULON) → +0.15 ApplyBurnOnHitChance. RESULT: every enemy in a 12-metre sphere gains a  |
-| **TUUR GOL FAAS — "Rout" (SOFT TRAP)** | 8 Resolve (2+4+2) | On entering combat (TUUR, ×2.0 if the nearest hostile is Elite+) → all allies within 15m including you, 6s, ×0.7 (GOL) → +0.15 ApplyTerrifyOnHitChance, so ~+10.5% (or +21% against an Elite opener). The effect works exactly as desc |
-| **KRAHN NUS TOOR — "Fracture"** | 7 Resolve (2+2+3) | On a critical hit (KRAHN, EventMagnitude = crit ÷ average hit, typically 1.5–3.0) → self, 5s window, ×2.2, 10s incantation cooldown (NUS) → detonate: add 40 buildup to the target's highest existing status. Final: roughly 88–130 bu |
-| **QETH GOL AHRK — "Kinship"** | 9 Resolve (2+4+3) | When an enemy dies within 8m that YOU did not kill (QETH, tier magnitude 1.0–5.0) → all allies within 15m including you, 6s, ×0.7 (GOL) → +20% MaxShield and instant refill. Final: +14% MaxShield to the whole party off a Normal kil |
-| **GRAV KEST HOKORON — "The Prospector's Word"** | 5 Resolve (1+1+3) | On harvesting a resource node (GRAV, EventMagnitude = node quality 1.0–3.0) → self, instant (KEST, ×2.5) → +20% ItemRarityFind and +15% ItemQuantityFind, coerced to a 1.0s window by rule G6 — which is precisely the window in which |
-| **WEN VAAK KEIZAAL — "The Angler's Patience"** | 5 Resolve (1+2+2) | On landing a fish (WEN, EventMagnitude = catch rarity 1.0–4.0) → self for 10s (VAAK, ×0.6) → +25% ProficiencyXPBonus. Final: +15% for 10s off a common catch, +60% for 10s off a legendary one. Chain-casting keeps it near-permanent. |
-| **SHUL VEN QO — "Sunwake" (HARMONY)** | 5 Resolve (2+2+2 = 6, −1 Harmony) | When the weather turns CLEAR (SHUL, authored to Clear) → self for 6s, ×1.5 because the weather matches (VEN, authored to Clear) → +0.15 ApplyBurnOnHitChance. Final: +0.225 burn chance for 6s, on top of Clear weather's own burn ×1. |
-| **UND WULD SHAAN — "Second Wind"** | 6 Resolve (2+2+2) | The instant your Stamina hits 0 (UND, EventMagnitude 1.5, 6s ICD) → self for 2s, ×3.0 (WULD) → +40% StaminaRegenRate and +25% StaminaCostReduction. Final: +180% regen and +112% cost reduction for two seconds, every time you bottom |
+| Name                                            | Resolve                           | What it does                                                                                                                                                                                                                           |
+| ----------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **FUS ROH DA — "Kill, then Stand"**             | 3 Resolve (1+1+1)                 | On kill (FUS) → self for 3s (ROH, ×1.0) → +10% Armor (DA), multiplied by the victim's tier magnitude: +10% off a Normal, +50% off a Boss. The tutorial incantation; the one the game teaches you.                                      |
+| **RAAK VAAK MUL — "Reaction Tithe"**            | 9 Resolve (3+2+4)                 | On triggering a reaction (RAAK, EventMagnitude = the reaction multiplier) → self for 10s (VAAK, ×0.6) → +10% OutgoingDamageMultiplier. Final: +10% × 0.6 × reaction multiplier — roughly +7% off a Toxic Bloom, +10% off a Rupture, +1 |
+| **ZUN MID GRAH — "The Compounding"**            | 8 Resolve (2+3+3)                 | On applying a status (ZUN) → self for 5s, scalar = the number of DISTINCT statuses on that target, capped at 4.0 (MID) → +25% IncreasedDamageToEnemiesUnderStatusEffects. At four statuses: +100%. At one status: +25%. Against a clea |
+| **YOL KEST HEIM — "Ember's Mercy"**             | 6 Resolve (2+1+3)                 | On each Burn tick you caused (YOL, EventMagnitude 0.5) → self, instant (KEST, ×2.5) → heal 6% MaxHealth. Final: 6% × 2.5 × 0.5 = 7.5% MaxHealth per fire, throttled by HEIM's 1s internal cooldown, so up to ~7.5% MaxHealth per secon |
+| **VOTH NAHKRIIN DA — "The Gift" (TRAP)**        | 4 Resolve (1+2+1)                 | On taking damage (VOTH, EventTarget = your attacker) → the nearest other actor, ally OR enemy, for 10s at ×1.2 (NAHKRIIN, no faction check) → +10% Armor. RESULT IN SOLO PLAY: when you get hurt, the enemy hitting you gains +12% Arm |
+| **VAHL VIING SAHLO — "The Empty Vow" (TRAP)**   | 9 Resolve (3+3+3)                 | On an ally within 20m dropping below 50% health (VAHL) → all allies within 15m EXCLUDING you, 8s, ×1.3 (VIING) → +30% LifePerHit and +100% LifePerKill. RESULT IN SOLO PLAY: the event never fires, and even if it did the target set  |
+| **MORO VULON QO — "Warding the Pack" (TRAP)**   | 9 Resolve (3+4+2)                 | When a Superior-or-better enemy comes within 15m (MORO, EventTarget = that enemy, magnitude up to 3.0) → ALL ENEMIES within 12m for 8s at ×0.3 (VULON) → +0.15 ApplyBurnOnHitChance. RESULT: every enemy in a 12-metre sphere gains a  |
+| **TUUR GOL FAAS — "Rout" (SOFT TRAP)**          | 8 Resolve (2+4+2)                 | On entering combat (TUUR, ×2.0 if the nearest hostile is Elite+) → all allies within 15m including you, 6s, ×0.7 (GOL) → +0.15 ApplyTerrifyOnHitChance, so ~+10.5% (or +21% against an Elite opener). The effect works exactly as desc |
+| **KRAHN NUS TOOR — "Fracture"**                 | 7 Resolve (2+2+3)                 | On a critical hit (KRAHN, EventMagnitude = crit ÷ average hit, typically 1.5–3.0) → self, 5s window, ×2.2, 10s incantation cooldown (NUS) → detonate: add 40 buildup to the target's highest existing status. Final: roughly 88–130 bu |
+| **QETH GOL AHRK — "Kinship"**                   | 9 Resolve (2+4+3)                 | When an enemy dies within 8m that YOU did not kill (QETH, tier magnitude 1.0–5.0) → all allies within 15m including you, 6s, ×0.7 (GOL) → +20% MaxShield and instant refill. Final: +14% MaxShield to the whole party off a Normal kil |
+| **GRAV KEST HOKORON — "The Prospector's Word"** | 5 Resolve (1+1+3)                 | On harvesting a resource node (GRAV, EventMagnitude = node quality 1.0–3.0) → self, instant (KEST, ×2.5) → +20% ItemRarityFind and +15% ItemQuantityFind, coerced to a 1.0s window by rule G6 — which is precisely the window in which |
+| **WEN VAAK KEIZAAL — "The Angler's Patience"**  | 5 Resolve (1+2+2)                 | On landing a fish (WEN, EventMagnitude = catch rarity 1.0–4.0) → self for 10s (VAAK, ×0.6) → +25% ProficiencyXPBonus. Final: +15% for 10s off a common catch, +60% for 10s off a legendary one. Chain-casting keeps it near-permanent. |
+| **SHUL VEN QO — "Sunwake" (HARMONY)**           | 5 Resolve (2+2+2 = 6, −1 Harmony) | When the weather turns CLEAR (SHUL, authored to Clear) → self for 6s, ×1.5 because the weather matches (VEN, authored to Clear) → +0.15 ApplyBurnOnHitChance. Final: +0.225 burn chance for 6s, on top of Clear weather's own burn ×1. |
+| **UND WULD SHAAN — "Second Wind"**              | 6 Resolve (2+2+2)                 | The instant your Stamina hits 0 (UND, EventMagnitude 1.5, 6s ICD) → self for 2s, ×3.0 (WULD) → +40% StaminaRegenRate and +25% StaminaCostReduction. Final: +180% regen and +112% cost reduction for two seconds, every time you bottom |
 
 ### Data model
 

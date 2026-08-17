@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Talent.md",
+                "file": "Notes/Incantations.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Talent"
+              "title": "Incantations"
             }
           }
         ],
@@ -257,8 +257,9 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
-    "Notes/Performance Architecture.md",
     "Notes/Talent.md",
+    "Notes/Incantations.md.tmp.1248.b240fbb889b0",
+    "Notes/Performance Architecture.md",
     "Notes/Talent.md.tmp.1248.93842dd0a9a3",
     "Notes/Talent.md.tmp.1248.3ee165164df9",
     "Notes/Level.md",
@@ -285,7 +286,6 @@
     "Notes/Incantations.md.tmp.1248.7850538f8f55",
     "Notes/Weather and Combat.md",
     "Notes/Rune.md.tmp.1248.d4b16dcd088a",
-    "Notes/Build Systems.md.tmp.1248.6546739e6d48",
     "Notes/Perk.md",
     "Notes/Skill.md",
     "Drawings/_Inventory.md",
