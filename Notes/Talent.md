@@ -1631,3 +1631,106 @@ and four of these are solo-only by design so that playing alone is a build choic
 | Shallow Bed | Legendary | Nodes you gather return in four minutes instead of their normal timer, and yield 35% less. | NEEDS: a per-player node respawn override. The circuit build — one clearing farmed all afternoon beats a region crossed once, which is the exact opposite of what Farthest Camp and Far Market pay for. |
 | Toolbound | Legendary | This tool's track levels at triple rate, and every 10 levels permanently adds +1 yield to its node type. Equipping any other tool of the same kind takes all of it away. | The single-track specialist build — it makes one pickaxe a hundred-hour project, and it is the only talent in the pool that actively punishes upgrading your own gear. |
 | Ghost Harvest | Mythic | Everything you gather is duplicated as a bound copy that may only be crafted with — never sold, traded or dropped. | NEEDS: a bound-material item flag. The crafting capstone: it doubles the entire supply side without touching the economy, so Journeyman's Hand can fail half its crafts and Iron Cauldron can batch five at a time and neither ever runs dry. |
+
+---
+
+# Counts
+
+**897 distinct talents** across 8 domains (910 rows — the 13 Mythic capstones are listed twice, once in their own
+archetype and once in the capstone section).
+
+| Domain | Talents |
+|---|---|
+| I — Core combat loops | 251 |
+| II — Elements, chains and reactions | 87 |
+| III — Weapons, tempo and stance | 87 |
+| IV — Defence, survival and risk | 89 |
+| V — Movement, the world and the hunt | 90 |
+| VI — Greed, professions and survival | 90 |
+| VII — Spectacle, curses and capstones | 80 |
+| VIII — Armour and non-weapon slots | 136 |
+
+Rarity: 105 Rare, 400 Epic, 299 Legendary, 106 Mythic (~12% Mythic).
+
+**49% of rows carry a `NEEDS:` marker** naming an engine hook that does not exist yet. That is deliberate — a good
+design with a named dependency is more useful than a weak design that happens to be buildable. The other half are
+authorable today as data.
+
+# The balance pass
+
+Every row was rewritten against one rubric: a trigger, a magnitude, a duration and a limiter. Magnitudes are
+percentages of weapon damage or of a stat, so a talent does not go obsolete by level 20. Anything that could fire on
+every hit carries a chance, an internal cooldown or a per-target restriction.
+
+The pass found and fixed real problems, not just vague wording:
+
+- **Talents that fought their own build.** One Mythic made packs flee with their loot — deleting your own kills and
+  switching off every kill-fed ramp you owned. Another cost 2% of *current* health per jump, which mathematically can
+  never kill you. A third dealt literally zero damage against a stationary target, making it unequippable in half the
+  game.
+- **States you could never occupy.** One Mythic paid out only at exactly 1 health.
+- **Exploits.** "No cooldowns, costs health" with no anti-spam rule is not a talent. It now has a
+  three-casts-in-five-seconds lockout.
+- **Effects that fought each other.** Fear scattered packs, working against every AoE talent in the game. It now herds
+  them toward the pack instead.
+- **Runaway loops.** Chains and spreads now state a generation cap, and a second-generation status cannot spread
+  again. Two amplifiers that could feed themselves are capped and count only first-generation events.
+- **Uncapped permanent ramps** were given ceilings.
+
+Three shared rules replaced per-row guesswork, so the multipliers cannot stack into holes:
+
+1. **Shared counters.** `Tempo` (+1 per hit, +3 per kill) and `Toll` (+1 per hit taken) are read by every
+   counting talent instead of each keeping a private tally. Anything that accelerates a counter retunes all of them at
+   once — that is the main theorycrafting axis, and it did not exist before.
+2. **`Trigger`-tagged damage cannot set off another `Trigger` talent.** One rule makes every cast-on-X loop terminate.
+3. **Guaranteed-crit effects share one 8s cooldown**, and talent attack-speed bonuses never stack (largest applies).
+
+# How the set holds together
+
+The catalogue is built as loops, and the loops are the design:
+
+- **Appliers feed hunters.** A status applier is nearly worthless until something pays that status off. Half the value
+  of Domain II is in the pairing, not the row.
+- **Rhythm quietly raises everything.** Every-Nth talents are worth more on a fast weapon, so one tempo talent changes
+  the value of a hundred others.
+- **Risk needs insurance.** Brinkmanship rows are labelled RISK or INSURANCE and name their partner. A brink build
+  cannot be assembled from risk halves alone.
+- **Ramps pull damage builds toward defence**, because a ramp only pays if you live.
+- **Elements have different shapes, not different tags.** Fire spreads and grows, frost locks down and detonates,
+  lightning jumps, poison is patient, bleed punishes movement.
+- **Weather changes the mechanic, not the number.** Rain extends chain range, fog removes line-of-sight requirements,
+  overcast removes crit variance, summer makes burn permanent, winter trades regeneration for kill-healing.
+- **Each armour slot answers a different question.** A helm talent should not read fine on boots. Rings are the
+  two-slot rule-bender pair; amulets are the second most build-defining slot after the weapon.
+- **Solo is never the weak option.** Talents explicitly reward playing alone, and every co-op-flavoured talent does its
+  full job with no allies present — it just does it to you. See [[Build Systems]].
+
+Mutual exclusions are stated out loud throughout, so the pool forces decisions rather than letting everything stack.
+
+# What the engine still needs
+
+Ranked by how many talents each hook unlocks:
+
+| Missing hook | Roughly unlocks |
+|---|---|
+| Forced movement — pull to, pull in, group, knock back | ~70 |
+| Non-combat events beyond proficiency XP (loot tables, coin, survival state, node geometry) | ~65 |
+| Awareness, facing and line-of-sight state | ~45 |
+| Terrain, region and height queries | ~40 |
+| Deployables — totems, banners, traps, ground sigils | ~38 |
+| A minion / pet system | ~35 |
+| Nearby-enemy and nearby-ally counts | ~30 |
+| Attack type (light / heavy / charged) and block hooks | ~28 |
+| Called-down strikes with a telegraph and a delay | ~25 |
+| Curse tags with a damage-taken multiplier | ~22 |
+| Status-applied-to-self event | ~20 |
+
+**Forced movement is now the highest-leverage hook.** Being able to group a pack makes every area talent in the
+catalogue better, which is why it appears in five different domains.
+
+# Cut list
+
+The nine weather-plus-status talents in the project collapse into Domain V, which does the same job with a distinct
+mechanic per condition. Bloodwake Reaper is Emberwake. Winterkiller is Winter's Due. Skullcracker has no rule behind
+it. Replace them; do not keep them.
+
