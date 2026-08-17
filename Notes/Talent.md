@@ -1370,3 +1370,76 @@ Long fights against one strong enemy. Familiarity, reading, and punishing what t
 | Bearer of Storms | Mythic | The sky obeys the weapon: weather becomes whatever your talents want and stays there. Enemies in the region receive the same weather bonuses you do. | NEEDS: player-driven weather control. The Weather Nomad archetype stops being a schedule and becomes a choice — Sunwrought, Gloomtithe, Stormcaller's Toll and Snowbound all run permanently. Handing the enemy the same multiplier is what stops it being free, and rain's stun bonus cuts both ways |
 | Anathema | Mythic | Everything hostile within 25m of you is permanently cursed. Cursed enemies take +25% damage from every source and deal +25% damage. Their deaths heal you 5% of your maximum health. | The curse capstone: no applier, no upkeep, no target selection — the whole field is already marked. It makes Hex of Frailty, Curse of Echoes, Kinsbane, Widow's Tithe and Slanderous Brand all fire at once, and the +25% they deal is what makes it a Mythic rather than a gift |
 | Charnel Crown | Mythic | Corpses never disappear. Every corpse within 15m grants you +2% damage, with no cap. Leaving the area drops you to nothing. | NEEDS: permanent corpse persistence. The room you have been fighting in for ten minutes is the strongest place in the world, and stepping outside it makes you ordinary. It is the anti-mobility capstone — Deep Roots, Turtle and The Hungry Ground want the same ground, and Ash and Nothing is its exact negation |
+
+---
+
+# Counts
+
+**763 distinct talents** across 7 domains and 71 sections.
+
+| Domain | Talents |
+|---|---|
+| I â€” Core combat loops | 257 |
+| II â€” Elements, chains and reactions | 87 |
+| III â€” Weapons, tempo and stance | 87 |
+| IV â€” Defence, survival and risk | 89 |
+| V â€” Movement, the world and the hunt | 90 |
+| VI â€” Greed, professions and survival | 90 |
+| VII â€” Spectacle, curses and capstones | 80 |
+
+A talent may appear twice on purpose: the Mythic capstones are listed in their own archetype and again in the capstone
+section, and the 18 currently-built talents appear in both the implementation table and the catalogue. Names are
+otherwise unique across the whole document.
+
+Rarity runs roughly 8% Rare, 45% Epic, 35% Legendary, 12% Mythic.
+
+# How the set holds together
+
+None of this is a list of isolated effects. It is built as loops, and the loops are the design:
+
+- **Appliers feed hunters.** A talent that applies a status is nearly worthless until something pays that status off.
+  Hoarfrost Edge wants Shatterpoint. Serpent's Kiss wants Toxic Bloom. Half the value of Domain II is in the pairing,
+  not the row.
+- **Rhythm quietly raises everything.** Every-Nth talents are worth more on a fast weapon, so a single tempo talent
+  changes the value of a hundred others. That is why Domain III's attack-economy cluster matters more than it looks.
+- **Risk needs insurance.** Red Mist and Martyr's Crown are unplayable on their own. Death's Door, Unbreakable and
+  Second Heart are what make them a build. Designed as pairs, deliberately.
+- **Ramps pull damage builds toward defence.** Warlord's Tally and Gathering Storm only pay out if you survive, which
+  is how a glass cannon ends up wanting armour.
+- **Elements have different shapes, not different tags.** Fire spreads and grows. Frost locks down and detonates.
+  Lightning jumps. Poison is patient. Bleed punishes movement. If two elemental talents differ only by which status
+  they name, one of them is redundant.
+- **Weather and season change the mechanic, not the number.** Rain extends chain range. Fog removes line-of-sight
+  requirements. Overcast removes crit variance. Summer makes burn permanent. Winter trades regeneration for
+  kill-healing.
+- **Solo is never the weak option.** Lone Wolf and Pack Leader explicitly reward playing alone, and every
+  co-op-flavoured talent â€” Transfusion, Crownfall, Hex of Frailty â€” does its full job with no allies present. It just
+  does it to you. See [[Build Systems]].
+
+# What the engine still needs
+
+Roughly 40% of the catalogue is marked `NEEDS:` â€” authorable design waiting on an engine hook. Ranked by how many
+talents each unlocks:
+
+| Missing hook | Roughly unlocks | Notes |
+|---|---|---|
+| Non-combat events (gather node, craft, vendor, survival state) | ~85 | Domain VI is almost entirely blocked on this. Every current proc event is a combat event. |
+| Awareness, facing and line-of-sight state | ~45 | Ambush, stealth, backstabs, the whole opener cluster. |
+| Terrain, region and height queries | ~40 | "On high ground", "in water", "underground", "far from a road". |
+| A minion / pet system | ~35 | Summons, companions, risen dead, swarms. |
+| Nearby-enemy and nearby-ally counts | ~30 | Outnumbered, solo identity, crowd scaling. |
+| Attack type (light / heavy / charged) and block hooks | ~28 | Stance, guard, riposte, wind-up. |
+| Status-applied-to-self event | ~20 | Most of the control and defiance cluster. |
+| Distance odometer, mounts, encumbrance | ~18 | The long-road cluster. |
+| Cheat-death with conditional resolution | ~12 | Partly solved â€” `GAS.Event.Death.Pre` now fires before the death latch commits, so a rule bound to it that heals genuinely prevents the death. |
+| Corpses as persistent objects | ~10 | Corpse explosion, harvesting, raising. |
+
+The single highest-leverage item is **non-combat events**. It is the difference between a weapon that only matters in
+a fight and a weapon that changes how you play the whole game.
+
+# Cut list
+
+The nine weather-plus-status talents currently in the project collapse into Domain V, which does the same job with
+distinct mechanics per condition. Bloodwake Reaper is Emberwake. Winterkiller is Winter's Due. Skullcracker has no
+rule behind it at all. Replace them; do not keep them.
+
