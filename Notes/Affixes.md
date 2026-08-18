@@ -290,6 +290,16 @@ Gems socket into items and grant affixes. An ordered sequence of gem types compl
 | **Standard Obsidian** | 3x Chipped Obsidian + 1 Flux (Crafting 8). | +18 Armor, +0.04 DecreasedDamageFromEnemiesUnderStatusEffects. |
 | **Flawless Obsidian** | 3x Standard Obsidian + 1 Prime Flux (Crafting 18, Alchemy 12). | +35 Armor, -0.03 IncomingDamageMultiplier, +0.08 DecreasedDamageFromEnemiesUnderStatusEffects. |
 
+> **Shipped now (2026-08-18).** Only two grades exist as assets: **Chipped** and **Flawless**. There is no
+> Standard grade and no Flux item, so the shipped chain is **3x Chipped -> 1x Flawless**
+> (`Recipe_ObsidianFlawless`, Smelt, 20 crafting XP) with the effects above.
+> Chipped obsidian drops from **rock at 3%**, next to ObsidianOre at 2% — there is no volcanic node type yet,
+> so "cheap and everywhere" is not true in the shipped world. Adding the Standard grade and Flux later slots in
+> between without changing either end.
+>
+> Before this, the obsidian gems had **no source at all** — no loot table, no recipe — which made
+> [[#Stoneword]] impossible to form despite being registered in code.
+
 ### Gems — Onyx (Itemization.Gem.Onyx)
 
 | Name | Cost / pattern | Effect |
