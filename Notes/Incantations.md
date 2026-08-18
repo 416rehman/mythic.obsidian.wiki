@@ -141,7 +141,10 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
   16 of 21. A player who never gets lucky can pay for the rest instead of hoping. Exploring and paying are both
   real strategies. A **Shrine** (`BP_IncantationShrine`) teaches one word per player — not
   consumed by the first arrival, so it is worth visiting together and no worse alone.
-- **Console access** until the weaving screen exists: `Witchcraft_List`, `Witchcraft_Weave`, `Witchcraft_Unweave`,
+- **The weaving screen exists**: the **Witchcraft** tab of the game menu (V, or Tab then cycle). It shows the three
+  word columns, refuses illegal combinations with a reason, and lists your weaves. An undiscovered weave shows its
+  three words and "Not yet spoken." — never what it does.
+- **Console access** remains for testing: `Witchcraft_List`, `Witchcraft_Weave`, `Witchcraft_Unweave`,
   `Witchcraft_Learn`. These run on the client through the server RPCs, so they exercise the real replicated path.
 
 - **Ten shrines are placed** across the island, in `Gameplay/Shrines`: West Summit, West Ridge, South Marsh, East
