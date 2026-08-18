@@ -12,6 +12,18 @@ milestones, quest rewards, or tag-unlock rules — never from hitting a level. P
 derived readout of proficiency progress, not an earned currency, so it does not gate core
 systems. See [[Level]].
 
+**Shipped now (2026-08-18).** The three earned slots are tag-unlock rules, one per kind of play:
+
+| Slot | Earned by |
+|---|---|
+| 2 | `Achievement.Wanderer` — discover ten places |
+| 3 | `Achievement.Slayer` — prove yourself in a fight |
+| 4 | `Achievement.Smith` — craft fifty things |
+
+Explore, fight, build. Do only one of the three and you stop at two slots, so the rune loadout pulls
+you across systems instead of down one. Until this was wired, **nothing anywhere granted a slot** —
+every player was stuck on one, choosing from a pool of 98.
+
 Specific runes are earned the same way: a rune has to be unlocked into your pool before you can
 slot it.
 
