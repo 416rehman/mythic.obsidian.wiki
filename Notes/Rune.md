@@ -27,10 +27,16 @@ every player was stuck on one, choosing from a pool of 98.
 Specific runes are earned the same way: a rune has to be unlocked into your pool before you can
 slot it.
 
-> **Naming, so nobody confuses the two.** The menu tab showing socketed gear, gems and runewords is
-> now labelled **Sockets** — that is the gem/[[Affixes|runeword]] system. It is NOT this one. These
-> passive rune slots currently have **no screen at all**; you can earn them but not see or fill them
-> in game yet. See [[Menus and HUD]].
+You slot runes on the **Runes** tab of the game menu: your slots on the left, the runes you may wear on
+the right. Pick a slot, then a rune. Clicking a filled slot empties it.
+
+Locked slots are **shown, not hidden** — "Slot 3 — not yet earned". Knowing a fourth slot exists is what
+makes earning it a goal. A rune already worn elsewhere is marked with its slot rather than removed from
+the list, so you can see where it went.
+
+> **Naming, so nobody confuses the two.** The tab showing socketed gear, gems and runewords is
+> **Sockets** — that is the gem/[[Affixes|runeword]] system, on an item. **Runes** is this screen, the
+> character's own passive slots. See [[Menus and HUD]].
 
 How it differs from its neighbours:
 

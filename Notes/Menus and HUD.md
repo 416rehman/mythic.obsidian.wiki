@@ -22,8 +22,11 @@ not the HUD, so CommonUI only listens for those keys while the menu is actually 
 
 ## The tabs
 
-Character, [[Rune|Runes]], Skills ([[Proficiencies]]), [[Incantations|Witchcraft]], [[Crafting]],
-Map, Journal.
+Character, [[Rune|Runes]], Sockets, Skills ([[Proficiencies]]), [[Incantations|Witchcraft]],
+[[Crafting]], Map, Journal.
+
+**Runes** is the character's own passive slots. **Sockets** is gems and runewords on an item. Two
+different systems — do not let them share a name.
 
 Build first, then world. Character and Runes are about what you *are*; Map and Journal are about
 where you are and what you owe someone.
