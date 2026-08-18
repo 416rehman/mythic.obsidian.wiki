@@ -28,6 +28,82 @@ how many you can keep active at once. Resolve comes from levelling and from [[Ru
 
 ---
 
+## What ships today
+
+Everything below this line is live in the build. The longer spec further down is the fuller design
+and is **not** what the code does yet.
+
+35 words: **5 Event x 13 Modifier x 17 Effect = 1,105 spells.** Nothing enumerates them. The word set
+is the whole design surface.
+
+A weave composes into exactly one `FMythicTriggerSpec` — the same struct an item's rule uses — so a
+player-authored spell runs on the proc engine that already carries every weapon in the game. There is
+no second execution path.
+
+### Event words (5) — when it wakes
+
+`Fus` on a kill · `Vaan` on hit · `Kaal` when you are hit · `Sul` when you heal someone ·
+`Mor` on your death
+
+### Modifier words (13) — the gates, and WHO it lands on
+
+Nine shape the numbers: `Roh` plain, `Zaam` ×1.2, `Nahkriin` ×1.4, `Vok` ×1.5, `Zul` ×2 at half odds,
+`Grah` ×2.5 on a long leash, `Nir` ×3 but only on a critical, `Gol` ×0.7, `Vulon` ×0.6.
+
+Four decide who it lands on. These are the ones that change what a spell *is*:
+
+| Word | Aims at |
+|---|---|
+| `Nol` | You |
+| `Aan` | Everyone at your side, you included |
+| `Ru` | Every hostile close by |
+| `Laas` | The nearest living thing. **It does not check whose side they are on.** |
+
+### Effect words (17) — what happens
+
+Statuses: `Yol` burn · `Iiz` freeze · `Krii` bleed · `Ven` slow · `Rii` stun · `Zun` poison in an area
+
+Damage: `Dun` flat · `Aus` a share of the blow that woke it · `Qeth` leaps between three bodies
+
+Boons — these help whoever they land on: `Ahrk` armour · `Tiid` attack speed · `Miin` critical chance ·
+`Diiv` speed · `Hah` mends · `Lok` loosens cooldowns
+
+Force: `Bex` drags bodies to you · `Fah` throws them away
+
+### The spell you did not mean to make
+
+Nothing in the pipeline corrects the sign. Ever. A boon word still lands wherever the modifier points
+it, and that is the only reason a weave can be a bad weave:
+
+| Weave | What you get |
+|---|---|
+| `Fus` + `Nol` + `Ahrk` | On a kill, **you** gain armour. What you were after. |
+| `Kaal` + `Roh` + `Ahrk` | When you are hurt, **your attacker** gains armour. |
+| `Sul` + `Roh` + `Krii` | When you heal an ally, **you make them bleed**. |
+| `Fus` + `Laas` + `Yol` | On a kill, set fire to whoever is nearest. Sometimes that is your friend. |
+
+`FMythicWitchcraftRules::ClassifyWeave` works this out from the three words — Beneficial, Offensive,
+Backfires, or Unpredictable — so the reveal text can be honest once you have cast the thing. It is
+worked out, never authored per combination, because 1,105 combinations cannot be hand-written.
+
+### Where words come from
+
+Ancient Tomes carry a pool of 29. Ten shrines stand in the world with 6–9 words each, and the four
+targeting words sit on four **different** shrines. No single shrine hands you a finished idea, and
+finding a second one always changes what you can build.
+
+### Rules for adding words
+
+- **Give boons and harms to the same slots.** The moment every Effect word is harmful, every weave is
+  strictly good and discovery collapses into a delayed reward. This is exactly what happened: for a
+  long while all seven Effect words were harmful and `bBoonToTarget` was never true anywhere.
+- **A Modifier word that only changes a multiplier is barely a word.** Seven of the original nine were
+  the same word with a different number on it. The interesting ones change who, when, or whether.
+- **Never add a faction check.** Not to a word, not to a verb, not anywhere. It reads like a bug fix
+  and it deletes the whole premise.
+
+---
+
 ## The two rules that make it interesting
 
 **1. A new incantation's effect is hidden until you use it.** You can see the words. You cannot
