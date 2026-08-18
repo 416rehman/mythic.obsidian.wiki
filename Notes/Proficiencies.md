@@ -49,6 +49,29 @@ the track generator needs to build a 30-level track. The actual rewards in the t
 have not been authored as milestone reward assets yet. Woodcutting and Mining keep their
 original authored goals — those two were not overwritten.
 
+### Which tracks can actually earn XP (audited 2026-08-18)
+
+Ten of the twelve have a working XP source, verified link by link:
+
+| Track | Earns from |
+|---|---|
+| Mining, Woodcutting, Harvesting | resource nodes — `ResourceType` tag + the config map + the node's `OnKillRewards.XPReward` |
+| Combat | kills |
+| Crafting | all 8 conversion recipes |
+| Trading | vendor transactions |
+| Farming | farm plots |
+| Fishing | the fishing ability |
+| Construction | homestead build and repair |
+| Hunting | reading tracks, skinning |
+
+**Cooking and Alchemy earn nothing.** No code path grants them XP, and every conversion recipe credits
+`Crafting_Proficiency`. Both sit at level 1 forever while still appearing on the stat sheet. They need
+cooked-food and potion items plus recipes that credit those tracks — content, not wiring.
+
+A note on the milestones above: a milestone with no authored rewards is **not** dead. `GenerateTrack`
+adds an attribute reward at every level from `AttributeGoals` regardless, so the track still progresses;
+the milestone simply carries no extra payload beyond its name.
+
 Also fixed: Woodcutting and Mining both had their display `Name` set to "Combat", a
 copy-paste error. Both now read correctly.
 
