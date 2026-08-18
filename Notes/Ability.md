@@ -79,8 +79,10 @@ from a level. See [[Level]].
 > Cleave sits unlocked and waiting. Nothing had ever called `ServerGrantSkillSlot`, so E was previously
 > impossible to unlock at all.
 >
-> **There is still no skills screen.** You cannot change what is on Q, or choose what goes in E once you
-> earn it. The equip RPCs exist; the UI does not.
+> **The Abilities tab** of the game menu is where you change them: two slots on the left, the skills you
+> have learned on the right. Pick a slot, then a skill; clicking a filled slot empties it. The E slot
+> reads "not yet earned" until you have it, and a skill already on the other slot is marked "(on Q)"
+> rather than hidden — the same skill cannot sit in both.
 
 All of them carry a full status mapping, so whatever your on-hit rolls produce actually lands and
 can feed a [[Reactions and Status Combos|reaction]].
