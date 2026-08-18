@@ -428,7 +428,94 @@ Gems socket into items and grant affixes. An ordered sequence of gem types compl
 | **Discovery, never announced** | Nothing mechanical — the cost is that players must experiment or trade knowledge. | Runewords are silent. On first activation, play the existing GC_Item_Corrupted_AddSocket-style cue variant, reveal the name on the tooltip, and record the tag in a per-save DiscoveredRunewords set. Ne |
 | **Gem fusion bench** | 9 Chipped per Standard, 27 Chipped per Flawless, plus 4 Flux and 1 Prime Flux. | 3x Grade N of type T + Flux → 1x Grade N+1 of type T. Flux at Crafting 8, Prime Flux at Crafting 18 + Alchemy 12. Fusion is the ONLY way to Flawless — no Flawless gem drops from any enemy. |
 
+## Item rules (trigger affixes)
+
+Three layers sit on an item and they do different jobs:
+
+| Layer | Fragment | What it is | Where it comes from |
+|---|---|---|---|
+| Numbers | `AffixesFragment` | +10-25% Bonus Dagger Damage | Rolled from a pool |
+| Random rules | `TalentFragment` | Whatever the item happened to roll | Rolled from `TalentPool_Default` |
+| **Fixed identity** | **`TriggerAffixFragment`** | **What this named item always does** | **Hand-authored, never rolled** |
+
+The third layer is why an Ashen Longsword is an Ashen Longsword no matter what it rolled. Every named
+weapon, armour piece, accessory and tool carries one or more authored rules.
+
+A rule is: an event that arms it, gates that must all pass, and a verb. Nothing about it is bespoke
+code — the same nineteen fields cover "backstabs bite deeper", "every fifth blow is enormous" and
+"mining gives your wind back".
+
+### The roster
+
+**Weapons**
+
+| Item | Rule |
+|---|---|
+| Bearded Waraxe | Every third strike shoves everything within 4.5m away from the target |
+| Twin Fangs | +150% damage from behind. A kill knocks 1.5s off everything cooling down |
+| Ironfall Maul | Against a foe above 90% health: +200% damage and a stun. 6s between |
+| Reaper's Crescent | Cutting a foe below 30% health mends you. A kill grants +15% attack speed for 5s |
+| Thornpike | 1 in 5 strikes drags every enemy within 6m into reach |
+| Ashen Longsword | A kill sets fire to everything within 4m. Crits set the target alight |
+| Obsidian Blade | Below 35% health, +40 armour for 6s. Crits freeze. A kill shatters into 3 nearby foes |
+
+**Armour**
+
+| Item | Rule |
+|---|---|
+| Ironbound Cuirass | Every blow taken thickens the plate: +8 armour for 4s, stacking |
+| Warden's Helm | Below 30% health, mends you for 60. Once every 25s |
+| Strider Greaves | A kill carries you: +20% sprint for 4s |
+| Pathworn Boots | Any productive work grants +12% sprint for 15s |
+
+**Accessories**
+
+| Item | Rule |
+|---|---|
+| Band of Embers | 1 in 5 strikes sets the target alight |
+| Hoarfrost Signet | A kill freezes the air within 3.5m |
+| Amulet of the Vigil | Being hurt grants +12 armour for 5s — **and 15% of the time slows the nearest person, whoever that is** |
+| Bracers of the Hunt | A kill grants +4% crit for 8s. 1 in 10 strikes closes the gap for you |
+| Torc of Patience | Every fifth blow lands at +250% |
+
+**Tools** — these are the reason a gathering tool is a build choice.
+
+| Item | Rule |
+|---|---|
+| Iron Axe | Felling a tree grants +10% proficiency XP for 30s |
+| Iron Pickaxe | Mining restores 10 stamina |
+| Iron Sickle | Harvesting grants +10% item quantity find for 25s |
+
+### Why these particular rules
+
+They are written to **combine**, not to be individually strong.
+
+- **Grouping enables everything.** Thornpike pulls a pack together; the Waraxe scatters it; Ashen and
+  Hoarfrost both hit an area. Carrying a puller alongside an area effect is a build, and nobody
+  authored that build — it falls out of two rules sitting next to each other.
+- **Crits become elemental.** Ashen and Obsidian both key off crits, so stacking crit chance quietly
+  turns into stacking status application, which then feeds [[Reactions and Status Combos]].
+- **Gathering feeds combat.** The Sickle's item-quantity buff is read off the **killer's** stats when
+  loot rolls. Harvest, then kill something within 25 seconds, and you loot more. Two systems that
+  never referenced each other now have a loop between them.
+- **One rule is a trap.** The Amulet of the Vigil slows *the nearest person of any faction*. Usually
+  that is what hurt you. In co-op it is sometimes your friend. There is no faction sanity pass
+  anywhere in this pipeline, deliberately — it is the only reason an item can turn out to be a bad
+  item.
+
+### Rules for authoring more
+
+- **Prefer % of the triggering hit to a flat number.** Flat bonus damage is meaningful at level 5 and
+  noise at level 50. `BonusDamagePct` stays relevant for the life of the weapon.
+- **Gate, do not just add.** A gate is what turns a bonus into something a player builds around.
+  Health thresholds, facing, every-Nth and event tags all cost nothing and all change how a fight is
+  played.
+- **Say the radius out loud.** `NearestOther` and the "around" target modes fall back to a hidden
+  1500cm when no radius is authored. Author one.
+- **Everything is server-authoritative.** The gate, the RNG roll and every verb run on the authority;
+  movement verbs reach clients through ordinary character-movement replication.
+
 ## Related
 
 [[Item]] · [[Item Composition]] · [[Talent]] · [[Rune]] · [[Ability]] · [[Enemies]] ·
-[[Reactions and Status Combos]]
+[[Reactions and Status Combos]] · [[Proficiencies]] · [[Loot]]
