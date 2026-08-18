@@ -134,8 +134,12 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 - **Negative weaves are possible.** Modifier words carry a target mode, and composition never corrects your sign. Aim a
   burn at yourself with `Zaam` and you burn. Aim anything with `Nahkriin` and it hits the nearest actor of *any*
   faction — ally, enemy or bystander. This is the rule that makes discovery a risk instead of a delayed reward.
-- **Word sources.** An **Ancient Tome** item teaches a random word you do not know (Epic, 12% from village chests,
-  consumed only if it taught something). A **Shrine** (`BP_IncantationShrine`) teaches one word per player — not
+- **Word sources.** An **Ancient Tome** item teaches a random word you do not know (Epic, value 350, consumed only
+  if it taught something). It comes from four places, each with a different feel:
+  **village chests 12%**, **world loot 4%**, and **stocked by the general vendor at 30%** — plus the shrines below.
+  The vendor entry matters: ten shrines teach one word each and you start knowing six, which caps a playthrough at
+  16 of 21. A player who never gets lucky can pay for the rest instead of hoping. Exploring and paying are both
+  real strategies. A **Shrine** (`BP_IncantationShrine`) teaches one word per player — not
   consumed by the first arrival, so it is worth visiting together and no worse alone.
 - **Console access** until the weaving screen exists: `Witchcraft_List`, `Witchcraft_Weave`, `Witchcraft_Unweave`,
   `Witchcraft_Learn`. These run on the client through the server RPCs, so they exercise the real replicated path.
