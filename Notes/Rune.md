@@ -2,7 +2,7 @@
 
 # Rune
 
-Live since 2026-08-17. 18 runes authored and bound to the player state.
+Live since 2026-08-17. **98 runes** authored in `DA_PerkPool_Default` and bound to the player state.
 
 A rune is a static, always-on passive. You slot it into one of up to **4 slots**. No tree, no
 ranks, no points. Just which rune sits in which slot.
@@ -27,9 +27,10 @@ every player was stuck on one, choosing from a pool of 98.
 Specific runes are earned the same way: a rune has to be unlocked into your pool before you can
 slot it.
 
-You slot runes on the **Runes tab** of the game menu: your socketed gear on one side, your loose
-gems on the other. The runeword line updates as you go, so gem order is something you decide
-rather than something that happens to you. See [[Menus and HUD]].
+> **Naming, so nobody confuses the two.** The menu tab showing socketed gear, gems and runewords is
+> now labelled **Sockets** — that is the gem/[[Affixes|runeword]] system. It is NOT this one. These
+> passive rune slots currently have **no screen at all**; you can earn them but not see or fill them
+> in game yet. See [[Menus and HUD]].
 
 How it differs from its neighbours:
 
