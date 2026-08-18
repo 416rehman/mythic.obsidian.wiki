@@ -70,21 +70,62 @@ Boons — these help whoever they land on: `Ahrk` armour · `Tiid` attack speed 
 
 Force: `Bex` drags bodies to you · `Fah` throws them away
 
+### Which verbs read the aim, and which ignore it
+
+This is the one thing you must know before authoring an Effect word, because getting it wrong means
+describing a spell the engine will not cast.
+
+| Verb | Lands on |
+|---|---|
+| `SelfAttributeBuff`, `RefundCooldown`, `DashToTarget` | **Always you.** The aim is ignored entirely. |
+| `ChainDamage`, `AoEPulse` | **Always hostiles** around the target. The aim is ignored. |
+| `LifeSteal` | You, unless a modifier aims it somewhere — then it mends whoever it points at. |
+| Everything else | Whoever the modifier aims at. |
+
+So `Ahrk`, `Tiid`, `Miin`, `Diiv` and `Lok` help you no matter what modifier you pair them with. They
+cannot backfire. `Hah` can, because it reads the aim.
+
 ### The spell you did not mean to make
 
-Nothing in the pipeline corrects the sign. Ever. A boon word still lands wherever the modifier points
-it, and that is the only reason a weave can be a bad weave:
+Nothing in the pipeline corrects the sign. Ever. A harmful word aimed at your own side really does land
+on your own side, and that is the only reason a weave can be a bad weave:
 
 | Weave | What you get |
 |---|---|
-| `Fus` + `Nol` + `Ahrk` | On a kill, **you** gain armour. What you were after. |
-| `Kaal` + `Roh` + `Ahrk` | When you are hurt, **your attacker** gains armour. |
+| `Fus` + `Roh` + `Ahrk` | On a kill you gain armour. The aim does not matter — a self buff is a self buff. |
+| `Fus` + `Nol` + `Yol` | On a kill, **you catch fire**. |
+| `Vaan` + `Aan` + `Krii` | On hit, **everyone at your side starts bleeding**. |
+| `Fus` + `Ru` + `Hah` | On a kill, **mend every enemy near you**. |
 | `Sul` + `Roh` + `Krii` | When you heal an ally, **you make them bleed**. |
 | `Fus` + `Laas` + `Yol` | On a kill, set fire to whoever is nearest. Sometimes that is your friend. |
 
 `FMythicWitchcraftRules::ClassifyWeave` works this out from the three words — Beneficial, Offensive,
-Backfires, or Unpredictable — so the reveal text can be honest once you have cast the thing. It is
-worked out, never authored per combination, because 1,105 combinations cannot be hand-written.
+Backfires, or Unpredictable — and it checks the verb's aim first, because a verb that ignores the
+modifier decides the answer on its own. It is worked out, never authored per combination, because 1,105
+combinations cannot be hand-written.
+
+### What the reveal actually says
+
+Until a weave has fired once, the row reads **"Not yet spoken."** and nothing else. No hint, no warning,
+not even that it is bad.
+
+After it fires, the screen composes the very spec the engine runs and reads the real, modifier-scaled
+numbers off it:
+
+> **On a kill, 50% of the time: Inflict Burn on yourself.**
+
+written in red, because the outcome came back `Backfires`. The colour is the point — you should be able
+to see the mistake before you have finished reading it. Reciting the effect word's flavour text
+("Sets things alight") would have told the player nothing about who it landed on.
+
+### Starting words
+
+A new character knows seven: `Fus`, `Kaal`, `Roh`, `Zul`, `Yol`, `Ven`, `Nol`.
+
+`Nol` is in there on purpose. Without it every starting weave is free upside, and the first thing
+witchcraft would teach is that weaving carries no risk — a bad lesson to learn right before you find
+`Laas` and gamble with a friend standing next to you. With `Nol`, setting yourself on fire is available
+from the first minute, and it is entirely your own doing.
 
 ### Where words come from
 
