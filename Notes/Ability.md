@@ -71,6 +71,17 @@ Abilities are Q/E actives. **Only 2 equipped at a time**, so each one has to be 
 not a small upgrade. Earned from quests, tomes and [[Proficiencies|proficiency]] milestones — never
 from a level. See [[Level]].
 
+> **Shipped now (2026-08-18).** You start with **Evade and Cleave unlocked**, and **Evade is equipped to
+> Q automatically** on a new character — before this, both slots were empty and pressing Q or E did
+> nothing, which made the whole system read as broken.
+>
+> **The E slot is earned**, not given: the `Achievement.BossHunter` unlock rule grants it. Until then
+> Cleave sits unlocked and waiting. Nothing had ever called `ServerGrantSkillSlot`, so E was previously
+> impossible to unlock at all.
+>
+> **There is still no skills screen.** You cannot change what is on Q, or choose what goes in E once you
+> earn it. The equip RPCs exist; the UI does not.
+
 All of them carry a full status mapping, so whatever your on-hit rolls produce actually lands and
 can feed a [[Reactions and Status Combos|reaction]].
 
