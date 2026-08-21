@@ -32,48 +32,4 @@ Names to stop using, and what they actually are:
 | [[Talent\|Talents]] / Battlecrys as attribute sources | Talents are real. **"Battlecry" is the retired *name*, not a cut system** — it is now [[Incantations]], which is build system 7. The word appears nowhere in `Source/Mythic`; search for Witchcraft instead. The [[Build Systems]] list is the canonical seven |
 
 Diminishing returns are real but they are **built into the Armor mitigation curve**, not a global rule
-applied to every attribute. See the Armor section below.
-
-## Calculations 
-Hidden calculations, not visible to the player, that are result of an equation involving Base attributes. Used for gameplay purposes. Some examples include
-
-> **Superseded pseudocode.** The block below scales damage off Strength, which does not exist. The real
-> pipeline is the GAS damage execution (`MythicDamageApplication`): `Power × DamagePerHit`, then the
-> weapon-class and skill bonuses, then crit, then the status and weather multipliers, then Armor
-> mitigation (capped at 85%) and `MinChipDamage`. Kept for the shape of the intent — read the execution
-> for the truth.
-
-```python
-# Can be used when hitting an enemy to determine the damage.
-CalculateHitDamage(Item, target):
-	BaseHitDamage = RandomInRange(item.dmg.min, item.dmg.max) # items have a dmgMin and dmgMax
-	ScaledHitDamage = ScaleToStrength(BaseHitDamage)
-	FinalHitDamage = HandleExtraDmg(ScaledHitDamage, Item.type, target)
-	return TryApplyCriticalDamage(ScaledHitDamage)
-
-# Scales the dmg to the strength of the character.
-ScaleToStrength(Dmg):
-	return Dmg + (Strength * (Dmg * DmgIncreasePerStrength))
-
-# Applies extra damage
-HandleExtraDmg(Dmg, Target, Using):
-	Switch Target:
-		Case monster:
-			Dmg += ExtraDmgToMonster
-		Case ghost:
-			# more
-
-	Switch Using:
-		Bow:
-			Dmg += ExtraDmgUsingBow
-		Axe:
-			# more
-
-# Applies CritDmg based on CritChance
-TryApplyCriticalDamage(Dmg):
-	bApplyCrit = getRandomBoolWeight(CriticalHitChance)
-	if bApplyCrit:
-		return Dmg * (1 + CriticalHitDamage)
-	else:
-		return Dmg
-```
+applied to every attribute.
