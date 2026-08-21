@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Rune.md",
+                "file": "Notes/Build Systems.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Rune"
+              "title": "Build Systems"
             }
           }
         ],
@@ -257,6 +257,8 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Resource.md.tmp.496.86fde5b17354",
+    "Notes/Rune.md",
     "Notes/Resource.md.tmp.496.9aedbed5ae46",
     "Notes/Attribute.md.tmp.496.d9b3dbaa8930",
     "Notes/World Lighting and Fog.md.tmp.496.52b08149e424",
@@ -267,7 +269,6 @@
     "Notes/Unlocks.md.tmp.496.5df501ba7e52",
     "Notes/Unlocks.md.tmp.496.9f76dd68b48f",
     "Notes/Rune.md.tmp.496.6dde5dc7ce67",
-    "Notes/Affixes.md.tmp.496.2c07f90abd5e",
     "Notes/Affixes.md",
     "Notes/Incantations.md",
     "Notes/Menus and HUD.md",
@@ -281,7 +282,6 @@
     "Notes/Attribute.md",
     "Notes/Ability.md",
     "Notes/Proficiencies.md",
-    "Notes/Rune.md",
     "Notes/Mythic Items.md",
     "Notes/Build Systems.md",
     "Notes/Regions.md",

@@ -19,8 +19,14 @@ Initially only the mesh from the DataAsset is loaded in the world, via a LootMan
 
 ## Mining
 
-**The materials below now exist and drop.** See [[Loot]] for the live tables and exact amounts. The tool
-requirements are still design only — nothing gates gathering by tool yet.
+**The materials below now exist and drop.** See [[Loot]] for the live tables and exact amounts.
+
+*Corrected 2026-08-20 — this used to end "the tool requirements are still design only, nothing gates
+gathering by tool yet". **Tool gating is live**, at `MythicResourceManagerComponent.cpp:214`
+(`FMythicGatherRules::CanGather(GetEquippedToolProbe(...), ResourceISM->RequiredToolTag)`, early return on
+fail). What is still design is the specific tool named on each row below: `RequiredToolTag` is authored
+only on `ISMC_Trees_Ancient` and `ISMC_Rocks_Rich`, and an empty tag always passes, so tier-0 nodes
+deliberately gather with anything. See "Tool gating — LIVE (2026-08-17)" further down.*
 
 The player can gather resources from many different sources, and each source will require a tool, and will yield different results.
 
