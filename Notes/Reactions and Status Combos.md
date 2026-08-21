@@ -5,9 +5,40 @@ Live since 2026-08-17. Six config rows. No assets, no code.
 Hitting a target that already has one status with a second status triggers a reaction:
 bonus damage, an extra status, or an area effect.
 
+## Two status vocabularies. Do not mix them.
+
+This is the single easiest thing to get wrong in this document set.
+
+| | Verb form — **appliable** | Participle form — **readable** |
+|---|---|---|
+| Namespace | `Status.Type.*` | `GAS.Debuff.*` |
+| The set | **Exactly six:** Bleed, Burn, Freeze, Poison, Slow, Stun | **Eight:** Bleeding, Burning, Frozen, Poisoned, Slowed, Stunned, Terrified, Weakened |
+| What it is | What `StatusToApply` / `ApplyStatus` can put on a target. Each has a buildup attribute and a resistance | What a tag gate reads off a body. What the reaction rows below are keyed on |
+
+Three consequences worth stating plainly:
+
+- **There is no `Status.Type.Terrify` and no `Status.Type.Weaken`.** Terrified and Weakened are readable
+  only. They are applied by an explicit damage-container mapping (`WeakenEffect` / `TerrifyEffect`), have
+  no buildup and no resistance, and appear in **no reaction row**.
+- **No buff can be applied by `ApplyStatus`.** The buff tags — `GAS.Buff.{Enlighten,Fortify,Haste,Healing,
+  Invincible,Rage}` plus `GAS.Buff.Gameplay.{ConduitOfLightning,Gambit}` — live in a different space
+  entirely. (`GAS.Buff.Enlighten` currently has no producer anywhere: the read exists, nothing grants it.)
+- The reaction rows and the weather rows are both written in the **readable** vocabulary; the
+  follow-up statuses they *apply* are written in the **appliable** one. That mixture is deliberate,
+  and it is why the table below says "Bleeding" but Toxic Bloom applies `Status.Type.Poison`.
+
 ## Buildup is a resource
 
-Statuses arrive as buildup on a 0–100 scale. The threshold is `100 + Resistance × 2`.
+Statuses arrive as buildup on a 0–100 scale. The threshold is `100 + Resistance × 2` — and
+**Resistance is clamped to 0–1**, so the threshold is only ever between 100 and 102. A resistance value
+is a fraction, not a point total; it barely moves the bar. What resistance actually buys is elsewhere in
+the damage pipeline.
+
+**Stun and Freeze do not follow that rule alone.** Hard crowd control carries a per-target rolling window:
+each successive stun or freeze inside the window needs a progressively higher effective threshold, and a
+target can enter an outright hard-CC immunity state where the buildup rolls over and nothing lands. The
+escalation is tier-scaled, deterministic and server-authoritative. Without it, a coordinated party could
+perma-lock anything, boss included.
 
 Buildup now decays at 6 per second, so a full bar drains in about 17 seconds.
 
@@ -59,12 +90,18 @@ player has to land Freeze and another has to land Stun before the buildup decays
 ## What feeds it
 
 - **[[Ability]] choice.** Cleave, Nova and Dash Strike all carry a full status mapping, so
-  whatever the on-hit roll produces actually lands.
-- **[[Rune]] choice.** Kindling, Frostbite and Venomancer each raise one element's on-hit
-  chance. They decide which reaction you can start. Opportunist (+25% against
-  status-afflicted targets) makes all of them better.
+  whatever the on-hit roll produces actually lands. Reactions resolve off that explicit mapping,
+  not off the buildup crossing — an ability with no mapping can never start one.
+- **On-hit chance.** The eight `Apply*OnHitChance` attributes decide which reaction you can start.
+  Anything that raises `IncreasedDamageToEnemiesUnderStatusEffects` makes all of them better.
+  **NEEDS REVIEW:** this used to name Kindling, Frostbite, Venomancer and Opportunist as the [[Rune|runes]]
+  that do this. All four are retired `GE_Perk_*` stat-boosters — perks are not a system (see
+  [[Build Systems]]) and none of those names exists in the current rune set. Which runes now cover
+  on-hit application is not established.
 - **Enemy elite affixes.** Molten and Frozen elites apply statuses to you, so the table
-  runs both ways. Unbreakable is the rune that answers that.
+  runs both ways. Molten applies **Burning**; the affix called Frozen applies **Slowed**, not Frozen.
+  **NEEDS REVIEW:** "Unbreakable is the rune that answers that" — Unbreakable is another retired perk,
+  and no current rune is known to fill that role.
 
 ## Related
 

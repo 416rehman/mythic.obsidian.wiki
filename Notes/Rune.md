@@ -326,3 +326,9 @@ tags needs redirects, so it is a deliberate job rather than a free change.
 - **No struck-through overridden stats.** Four runes in the retired set switched a mechanic off
   entirely (crit chance, dodge chance, health regen, Resolve). The character page has no way to show
   you that your crit chance is now zero. That affordance is not optional; the keystone tier depends
+  on it, and the 210-rune set keeps the switch-a-mechanic-off shape.
+
+## Related
+
+[[Build Systems]] · [[Talent]] · [[Ability]] · [[Affixes]] · [[Attribute]] ·
+[[Reactions and Status Combos]] · [[Proficiencies]] · [[Level]]

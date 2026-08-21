@@ -184,7 +184,11 @@ So two players with the same three words can build different spells. That is the
 
 ---
 
-## Where words come from
+## Where words come from (older draft)
+
+> **Superseded 2026-08-20 by "Where words come from" under *What ships today*.** Kept for the record. What is
+> actually built: an Ancient Tome teaches one *random* unknown word from a 29-word pool, so word fragments are not
+> targeted; there are no NPC drops beyond the general vendor stocking the tome. Only the last line below still holds.
 
 - **Ancient Tomes** and **Shrines**.
 - Loot and NPC drops.
@@ -195,9 +199,11 @@ Words are unlocked **permanently** once read.
 
 ---
 
-## Example word tables
+## Example word tables (superseded draft)
 
-These are the current draft, not the full list. The full exhaustive set is in design.
+> **Superseded 2026-08-20.** This used to read "These are the current draft". It is not: none of these words exists.
+> The shipped word set is the 35 words listed under *What ships today*, and the fuller proposal is the *Full
+> catalogue* below. Kept as the record of an early pass at the grammar.
 
 ### Event words
 
@@ -233,7 +239,9 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 
 ## Rules
 
-- All incantations share a **5 second cooldown**.
+- All incantations share a **5 second cooldown**. **NEEDS REVIEW** — unverified. There is no shared cooldown in
+  code; the only throttle is per-weave (`FMythicIncantationPayload::InternalCooldownSeconds`, default 0), set by
+  the modifier word.
 - A nonsense combination still resolves to something. It is never a no-op, because a no-op teaches
   the player nothing.
 
@@ -243,8 +251,9 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 
 - **[[Reactions and Status Combos|Reactions]]** — an effect word that applies a status turns an
   incantation into a combo opener.
-- **[[Rune|Runes]]** — `Attuned` buys Resolve, which buys spell capacity. A rune slot spent on
-  Resolve is a real trade against a combat rune.
+- **[[Rune|Runes]]** — a Resolve rune buys spell capacity (`DA_Rune_ResoluteChannel`, `DA_Rune_HollowVessel`). A
+  rune slot spent on Resolve is a real trade against a combat rune. *(Corrected 2026-08-20: this used to credit the
+  `Attuned` **perk**, which is not a rune and not part of any current system.)*
 - **[[Proficiencies]]** — Resolve capacity is a natural milestone reward.
 - **Co-op** — a modifier that targets an ally makes incantations a support tool.
 
@@ -485,4 +494,4 @@ CONVENTION FOR needs_new_code IN THIS DOC: false = the word is PURE DATA once th
 
 ## Related
 
-[[Build Systems]] · [[Rune]] · [[Ability]] · [[Proficiencies]] · [[Reactions and Status Combos
+[[Build Systems]] · [[Rune]] · [[Ability]] · [[Proficiencies]] · [[Reactions and Status Combos]]
