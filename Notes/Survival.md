@@ -108,6 +108,14 @@ gather, eat, keep moving.
   yet.
 - The numbers above are a first pass. They have not been played.
 - No HUD readout for the four bars is wired here — the states announce themselves via callouts only.
+- **Nothing outside this system reads the survival states.** `Status.Starving`, `Status.WellFed`,
+  `Status.Dehydrated` and `Status.Cold` are granted here and consumed here. Outside
+  `World/Survival/` the only other reference in the project is the codex term
+  `Codex.Term.Status.Starving`. No ability, rune, affix or world gate keys off being starving or
+  cold. So the layer is live but sealed: it changes your stats and nothing else in the game
+  notices. Note also that `RequiredWorldTags` only resolves weather, time-of-day, season, rift
+  modifiers and famine — a survival state put there would **fail closed**, so anything that wants
+  to read one has to ride an event payload instead.
 
 ## Related
 

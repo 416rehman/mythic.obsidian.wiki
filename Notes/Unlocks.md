@@ -11,8 +11,12 @@ A `MythicUnlockRule` is a data asset with four parts:
 - **`RuleId`** — a stable `Unlock.Rule.*` tag, persisted so a rule never fires twice across a save-load.
 - **`Precondition`** — a condition over the player's owned tags. **Empty means it fires immediately**, which is how
   you author a starter unlock.
-- **`Effect`** — one of: GrantTitle, GrantCosmetic, UnlockRecipe, UnlockPerk, UnlockSkill, UnlockFastTravel,
-  GrantReward.
+- **`Effect`** — one of **nine**: GrantTitle, GrantCosmetic, UnlockRecipe, UnlockPerk, UnlockSkill,
+  UnlockFastTravel, GrantReward, **GrantPerkSlot**, **GrantSkillSlot**. The last two were appended to
+  `EMythicUnlockEffect` (never inserted mid-enum — that would silently repoint every authored rule).
+  **Read "Perk" as "Rune" throughout.** There is no Perk system; `UMythicPerkComponent` is the rune component
+  under a legacy class name — its own delegate is `OnRuneUnlocked`, and the enum comments `GrantPerkSlot` as
+  "one extra RUNE SLOT, not a rune".
 - **`EffectPayloadTag`** — what the effect operates on.
 
 A `MythicUnlockRuleSet` groups them. The project default comes from `DefaultUnlockRuleSet`.
@@ -36,8 +40,10 @@ write "at Woodcutting 10, unlock X" as an unlock rule. That connection does not 
 |---|---|
 | GrantTitle / GrantCosmetic | works — adds the tag to the replicated granted set |
 | UnlockRecipe | works — `ServerLearnRecipe`, persisted and asserted on the schematics ASC |
-| UnlockPerk | calls `ServerUnlockPoolPerk` — but see the caveat below |
+| UnlockPerk | calls `ServerUnlockPoolPerk` — widens the **rune** pool; see the caveat below |
 | UnlockSkill | calls `ServerUnlockSkill` on the ability loadout |
+| GrantPerkSlot | calls `ServerGrantPerkSlot(1)` — one more **rune slot**, monotonic and clamped to `MaxPerkSlots` (4) |
+| GrantSkillSlot | calls `ServerGrantSkillSlot()` — the second ability slot (E); a fresh character has Q only |
 | GrantReward | works — gives the reward payload |
 | UnlockFastTravel | **stub.** Logs a line and does nothing. The integration one-liner is written in a comment. |
 
@@ -49,6 +55,9 @@ until unlock content exists, so it was deliberately left as-is.
 
 The chain is authored and wired. Achievements feed the owned-tag set, rules gate on those tags, and titles give the
 grants somewhere to land.
+
+**Amended 2026-08-20: authored and wired, but mostly unable to start.** The structure below is correct. What it
+rests on is not — see the counter audit under the achievement table.
 
 **Achievements** (`DA_AchievementSet_Default`) — every one carries a real stat clause, because an all-empty
 condition passes *immediately*:
@@ -64,26 +73,50 @@ condition passes *immediately*:
 | Survivor | `Stat.Death` ≥ 10 | — |
 | Cook | `Stat.Cooking.DishesCooked` ≥ 25 | — |
 
-Every `Stat.*` counter is native, so none of this needed new plumbing — 44 counters already tick, from
-`Stat.Kill.Boss` to `Stat.Trade.ContrabandSold`.
+**Corrected 2026-08-20 — this section previously read "44 counters already tick". Both halves were wrong.**
+`Docs/Design/VERIFIED_STATE.md` records **29** registered `Stat.*` leaves, and **12 of them are never
+recorded**: `Kill.Generic`, `Kill.Boss`, `Death`, `Item.Looted`, `Item.Gathered`, `Item.Crafted`, `Discovery`,
+`Distance.Traveled`, `Gold.Earned`, `Quest.Completed`, `Deed.Mercy`, `Deed.Violence`. Every peaceful system
+records; every combat and exploration counter is dead. Being registered is not the same as ticking.
 
-**Rules** (`DA_UnlockRuleSet_Default`) — each has a real precondition, because an empty one fires once immediately:
+**Six of the eight achievements above therefore cannot fire.** Only **Delver** (`Stat.Secrets.Found`) and
+**Cook** (`Stat.Cooking.DishesCooked`) rest on a counter that is actually recorded. Slayer, Boss Hunter,
+Wanderer, Forager, Smith and Survivor are gated on dead counters, and every rule chained behind them is dead
+with them. Each needs a `RecordStat` call site at the point the thing happens — that is the fix, not a
+threshold change.
 
-| Rule | Needs | Grants |
-|---|---|---|
-| TitleSlayer | Achievement.Slayer | Title **the Slayer** |
-| TitleBossHunter | Achievement.BossHunter | Title **the Boss Hunter** |
-| TitleForager | Achievement.Forager | Title **the Forager** |
-| TitleSmith | Achievement.Smith | Title **the Smith** |
-| ObsidianSmithing | Achievement.Wanderer | the Obsidian Blade recipe |
+**Rules** (`DA_UnlockRuleSet_Default`) — each has a real precondition, because an empty one fires once
+immediately. The set holds **nine** rules; this table used to list five. The "Fires?" column follows each rule
+back to its counter.
+
+| Rule | Needs | Grants | Fires? |
+|---|---|---|---|
+| TitleSlayer | Achievement.Slayer | Title **the Slayer** | no — `Stat.Kill.Generic` is never recorded |
+| TitleBossHunter | Achievement.BossHunter | Title **the Boss Hunter** | no — `Stat.Kill.Boss` is never recorded |
+| TitleForager | Achievement.Forager | Title **the Forager** | no — `Stat.Item.Gathered` is never recorded |
+| TitleSmith | Achievement.Smith | Title **the Smith** | no — `Stat.Item.Crafted` is never recorded |
+| ObsidianSmithing | Achievement.Wanderer | the Obsidian Blade recipe | no — `Stat.Discovery` is never recorded |
+| RuneSlot2 | Achievement.Wanderer | one more rune slot | no — same dead counter |
+| RuneSlot3 | Achievement.Slayer | one more rune slot | no — same dead counter |
+| RuneSlot4 | Achievement.Smith | one more rune slot | no — same dead counter |
+| SkillSlot2 | Achievement.BossHunter | the second ability slot (E) | no — same dead counter |
+
+**NEEDS REVIEW.** `Docs/Design/VERIFIED_STATE.md` records two of the four rune sockets as reachable and names
+RuneSlot2 and RuneSlot4 as the dead-gated pair. Reading the rule assets, RuneSlot3's precondition is
+Achievement.Slayer, whose counter is also on the never-recorded list — so which chain supplies the second
+reachable socket is unverified. Resolve against the live editor before relying on either number.
 
 **Titles** (`DA_TitleRegistry_Default`) — the Slayer, the Boss Hunter, the Exalted, the Forager, the Smith, each
 with flavour.
 
 ### The third rule is the interesting one
 
-Two title rules are self-contained: kill things, get called a name. The third crosses systems. Exploring ten places
-teaches you to forge the Obsidian Blade — an exploration goal paying out into the [[Crafting]] chain.
+The four title rules are self-contained: kill things or gather things, get called a name. ObsidianSmithing
+crosses systems. Exploring ten places teaches you to forge the Obsidian Blade — an exploration goal paying out
+into the [[Crafting]] chain.
+
+(Corrected 2026-08-20: this read "two title rules … the third". There are four title rules and nine rules in
+total. The point about crossing systems still stands — ObsidianSmithing is the only one that does.)
 
 It also uses `UnlockRecipe` deliberately. Of the non-title effects, that is the one verified to actually do
 something (`ServerLearnRecipe`). `UnlockPerk` would have been the obvious choice for a "build option" reward, but
@@ -91,8 +124,10 @@ rune slotting does not check the unlocked set, so it would have been a reward th
 
 ## Known gaps
 
-- 36 of the 44 stat counters are still unused — trade, husbandry, farming, beekeeping, construction, mounts and
-  quests all tick and nothing reads them. Each is a one-asset achievement.
+- **The dead-counter problem comes first.** 12 of the 29 registered `Stat.*` leaves have no `RecordStat` call
+  site, and six of the eight achievements sit on them. Until those call sites exist, most of this page describes
+  a chain that is authored but cannot start. The counters that DO record and that nothing reads yet — trade,
+  husbandry, farming, beekeeping, construction, mounts — are each a one-asset achievement.
 - `Stat.Distance.Traveled` was skipped on purpose: its unit is undocumented, so any threshold would be a guess.
 - `UnlockFastTravel` is a stub — needs the fast-travel subsystem call wiring in. Note the project rule that fast
   travel only goes to discovered points.
@@ -164,6 +199,10 @@ Completing all eight grants **4000** — which crosses Friendly and switches on 
 is deliberate: the first pass totalled 1650, which stalls in Neutral and never reaches a tier, so the reward would
 have been invisible. Sizing it against the real thresholds is the difference between "renown goes up" and "renown
 does something".
+
+**Amended 2026-08-20:** six of the eight achievements are gated on `Stat.*` counters that are never recorded, so
+the reachable total today is Delver + Cook = **750**, which stalls in Neutral. The 4000 figure is the design
+target, not the current payout.
 
 All of it uses `Renown.Scope.Global` — world reputation rather than any one faction. Faction-scoped renown needs
 its own 8 `Renown.<Faction>.*` mirror tags registered first, or the component warns and drops the mirror silently.

@@ -23,8 +23,11 @@ Three words make a spell:
 *Fus Roh Da* = **Fus** (on kill) + **Roh** (you gain, 3s) + **Da** (+10% Armor).
 
 Every word costs **Resolve**. Your Resolve pool is limited, so the total cost of a spell decides
-how many you can keep active at once. Resolve comes from levelling and from [[Rune|Runes]] — the
-`Attuned` rune grants +3.
+how many you can keep active at once. Resolve comes from levelling and from [[Rune|Runes]] — two rune assets
+touch the attribute, `DA_Rune_ResoluteChannel` and `DA_Rune_HollowVessel`.
+
+**Corrected 2026-08-20 — this used to read "the `Attuned` rune grants +3".** `Attuned` is a `DA_Perk_*` /
+`GE_Perk_Attuned` asset from the retired Perk system, not a rune. There are no Perks — see [[Build Systems]].
 
 ---
 
@@ -140,7 +143,7 @@ from the first minute, and it is entirely your own doing.
 
 ### Where words come from
 
-Ancient Tomes carry a pool of 29. Ten shrines stand in the world with 6–9 words each, and the four
+Ancient Tomes carry a pool of 29. Ten shrines stand in the world with eight or nine words each, and the four
 targeting words sit on four **different** shrines. No single shrine hands you a finished idea, and
 finding a second one always changes what you can build.
 
@@ -260,13 +263,15 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
   zero — raising Resolve lets you hold more spells at once.
 - **Hidden until cast.** A weave stores `bDiscovered = false` and only reveals itself when it actually fires.
 - **Negative weaves are possible.** Modifier words carry a target mode, and composition never corrects your sign. Aim a
-  burn at yourself with `Zaam` and you burn. Aim anything with `Nahkriin` and it hits the nearest actor of *any*
+  burn at yourself with `Nol` and you burn. Aim anything with `Laas` and it hits the nearest actor of *any*
   faction — ally, enemy or bystander. This is the rule that makes discovery a risk instead of a delayed reward.
+  *(Corrected 2026-08-20: this bullet used to name `Zaam` and `Nahkriin` as the targeting words. In the shipped set
+  those two are magnitude modifiers; the four targeting words are `Nol`, `Aan`, `Ru` and `Laas`.)*
 - **Word sources.** An **Ancient Tome** item teaches a random word you do not know (Epic, value 350, consumed only
   if it taught something). It comes from four places, each with a different feel:
   **village chests 12%**, **world loot 4%**, and **stocked by the general vendor at 30%** — plus the shrines below.
-  The vendor entry matters: ten shrines teach one word each and you start knowing six, which caps a playthrough at
-  16 of 21. A player who never gets lucky can pay for the rest instead of hoping. Exploring and paying are both
+  The vendor entry matters: ten shrines teach one word each and you start knowing seven, which caps a playthrough at
+  17 of 35. A player who never gets lucky can pay for the rest instead of hoping. Exploring and paying are both
   real strategies. A **Shrine** (`BP_IncantationShrine`) teaches one word per player — not
   consumed by the first arrival, so it is worth visiting together and no worse alone.
 - **The weaving screen exists**: the **Witchcraft** tab of the game menu (V, or Tab then cycle). It shows the three
@@ -275,20 +280,25 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 - **Console access** remains for testing: `Witchcraft_List`, `Witchcraft_Weave`, `Witchcraft_Unweave`,
   `Witchcraft_Learn`. These run on the client through the server RPCs, so they exercise the real replicated path.
 
-- **Ten shrines are placed** across the island, in `Gameplay/Shrines`: West Summit, West Ridge, South Marsh, East
-  Highland, East Coast, North Vale, Northwest Wood, Southeast Shore, Far East Point, Northeast Cape. Each carries a
-  themed word pool of six or seven words rather than the full list, so where you are decides what you can learn. Every
-  one of the 21 words is taught by at least two different shrines, so no word is locked behind a single place. The three
+- **Ten shrines are placed** across the island as `BP_IncantationShrine` actors in `IslandMap_WP`: West Summit, West
+  Ridge, South Marsh, East Highland, East Coast, North Vale, Northwest Wood, Southeast Shore, Far East Point,
+  Northeast Cape. Each carries a
+  themed word pool of eight or nine words rather than the full list, so where you are decides what you can learn. All
+  35 words are taught by at least one shrine, but **eight sit on a single shrine each** — `Aan`, `Aus`, `Bex`,
+  `Diiv`, `Fah`, `Laas`, `Lok`, `Ru`. Those eight are all in the Ancient Tome pool, so they are still reachable
+  another way, but a player who never finds that one shrine depends on the tome. The three
   nearest the village each favour a different kind — South Marsh leans Event, West Summit Effect, East Highland Modifier
   — so a player who finds those three can weave for the first time.
 
 ### Not built
 
-- **No UI.** There is no weaving screen. The console commands are the only way in.
-- **Players start knowing nothing.** `StartingWords` on the witchcraft component is empty and is never set in code, so
-  a new character cannot weave until they have found three shrines (or tomes) covering an Event, a Modifier and an
-  Effect. Empty is a valid configuration and the shrines now make every word reachable, so this is a pacing decision
-  rather than a defect — but it is a deliberate cold start, and worth a look before it ships.
+**Superseded 2026-08-20 — two entries came off this list.**
+
+- *Was: "**No UI.** There is no weaving screen. The console commands are the only way in."* The Witchcraft page
+  ships — see "The weaving screen exists" above and "The page, at rest".
+- *Was: "**Players start knowing nothing.** `StartingWords` on the witchcraft component is empty and is never set in
+  code."* It is empty in the C++ header, but `BP_PSMythic` authors seven: `Fus`, `Kaal`, `Nol`, `Roh`, `Ven`, `Yol`,
+  `Zul`. A new character can weave immediately.
 - **Potency is not implemented.** The spec above says each word has a Resolve cost *range* and the player chooses how
   hard to strain it. Words currently have a single fixed cost.
 - **The two-stage resolution in the full catalogue below is not built.** What exists collapses Event → Modifier →
@@ -475,4 +485,4 @@ CONVENTION FOR needs_new_code IN THIS DOC: false = the word is PURE DATA once th
 
 ## Related
 
-[[Build Systems]] · [[Rune]] · [[Ability]] · [[Proficiencies]] · [[Reactions and Status Combos]]
+[[Build Systems]] · [[Rune]] · [[Ability]] · [[Proficiencies]] · [[Reactions and Status Combos

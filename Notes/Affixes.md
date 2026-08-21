@@ -12,6 +12,19 @@ Distinguish from the neighbours:
 - [[Rune]] — a passive you slot on your character, not on an item.
 - **Monster affix** — the elite modifiers on enemies. Same word, different system. See [[Enemies]].
 
+> **Perks are retired — 2026-08-20.** The **Works with** column of the catalogue below repeatedly
+> names *perks*: Kindling, Frostbite, Venomancer, Opportunist, GiantSlayer, Executioner, Duelist,
+> Warbringer, Ironhide, Bulwark, Vampiric, Unbreakable, Evasive, Windrunner, Quickened,
+> TreasureHunter, Scholar, Attuned. **There is no Perk system.** The canonical build systems are
+> Abilities, Runes, Talents, Affixes, Proficiency unlocks, Mythic items and Incantations — see
+> [[Build Systems]]. [[Rune|Runes]] took over the slot mechanic; the C++ still says
+> `PerkComponent`, which is naming debt, not a second system.
+>
+> Those eighteen names do still exist as `Perk.*` identity tags in `Config/DefaultGameplayTags.ini`,
+> and none of the 210 authored runes carries any of them. **NEEDS REVIEW:** which rune (if any)
+> replaces each named perk is recorded nowhere. Read every "perk" below as a build role, not as a
+> system that exists.
+
 ---
 
 ## How a roll works
@@ -34,6 +47,11 @@ Rarity decides how many affixes an item gets. Item level decides which tiers are
 ## The current weapon pool
 
 Nine definitions: five prefixes, four suffixes.
+
+**NEEDS REVIEW (2026-08-20):** the Pools table further down says the weapon pool holds **21**
+definitions. The two numbers cannot both be current. "Nine" reads as the original hand-authored set
+(the Jarring entry in the catalogue calls it "the existing nine"), and 21 as the count after the
+tiered pool landed. `DA_AffixPool_Weapon` was not opened to settle it.
 
 | Prefix | Modifies | Tiers |
 |---|---|---|
@@ -77,8 +95,13 @@ So a "Blazing Axe of Opportunity" is worth more than the sum of its two affixes,
 tells the player that. They work it out by reading the name and noticing the numbers. That is
 the kind of discovery the whole item system should aim for.
 
-It is also the item-level echo of the `Opportunist` [[Rune|rune]], which means a player who found
-that weapon has a reason to build into that rune, and vice versa.
+It is also the item-level echo of `Opportunist`, which means a player who found that weapon has a
+reason to build the same condition into the rest of their kit, and vice versa.
+
+**Corrected 2026-08-20.** This used to call `Opportunist` a [[Rune|rune]]. It is not one — it is a
+retired perk name (`Perk.Offense.Opportunist`), and no rune in the 210-rune set is called
+Opportunist. **NEEDS REVIEW:** whether a rune now covers "damage against the afflicted" is
+unverified.
 
 ---
 
@@ -88,7 +111,11 @@ Three verbs all read the affix pool, so authoring one asset lights up all of the
 
 - **Add affix** — rolls a new one onto an item.
 - **Upgrade tier** — bumps an existing affix up a tier. Honed becomes Masterwork.
-- **Corruption** — the gamble. See [[Item]] and the corruption outcome table.
+- **Corruption** — the gamble. Outcomes are `EMythicCorruptOutcome`
+  (`Source/Mythic/Itemization/Crafting/MythicItemCorruption.h`); [[Proficiencies]] records that the
+  roll runs on a shortened, visible table and that a bricked item now leaves a 'Cinder' material
+  instead of vanishing. **NEEDS REVIEW:** no wiki note holds the outcome table itself. The old
+  pointer here said "See [[Item]]", and [[Item]] has never had one.
 
 That is why tier names matter for crafting too: "Honed → Masterwork" is a readable result. "+3
 Power" is not.
@@ -118,7 +145,12 @@ always helps a sword build even before random affixes roll.
 
 ## Still to do
 
-- No armour or accessory **items** exist yet, so those two pools have nothing to roll on.
+- ~~No armour or accessory **items** exist yet, so those two pools have nothing to roll on.~~
+  **Fixed — they do now.** Four armour pieces (`Gear_IronboundCuirass`, `Gear_WardensHelm`,
+  `Gear_StriderGreaves`, `Gear_PathwornBoots`) and five accessories (`Acc_AmuletOfTheVigil`,
+  `Acc_BandOfEmbers`, `Acc_BracersOfTheHunt`, `Acc_HoarfrostSignet`, `Acc_TorcOfPatience`) exist in
+  `Content/Mythic/Itemization/ItemDefinitions/`. See [[Loot]] — they were the "15 authored items
+  that could not drop" and are now in `EnemyGear_LT` and the global table.
 - `JohnsWeapon` has no affix fragment, so it can never roll anything.
 
 
@@ -160,7 +192,7 @@ Affixes roll on items with named tiers. The tier name is what makes a drop reada
 | **Steadfast / of the Anchored Mind (suffix)** | Additive StunResistance +0.10 / +0.20 / +0.32. Slots: Helm, Chest, Amulet. Tiers: iLvl 8 w10, iLvl 30 w4, iLvl 55 w1. | Boss-fight frontliner | Stun is the status that takes your inputs away, so this is the highest-value resistance in Champion and Boss content and the one that protects a Block | ready |
 | **Stormborn / of the Thunderhead (suffix)** | UTriggerAffixFragment ProcSpec — TriggerEvent GAS.Event.Dmg.Delivered, RequiredWorldTags Environment.Weather.Rain, Verb ApplyStatus (Status.Type.Stun), ProcChance 0.20 / 0.35, Inte | Weather opportunist / control | Free weather conditionality — FMythicTriggerSpec.RequiredWorldTags already gates on live world tags, so this costs no new code. In Rain, stun is x1.25 | ready |
 | **Swordsman's / Bladelord's (prefix)** | Additive BonusSwordDamage +0.10 / +0.20. Slots: Gloves, Ring, Belt (weapon-class bonus on ACCESSORIES so it is a build commitment, not a weapon tax). Tiers: iLvl 5 w8, iLvl 35 w2. | Sword specialist / balanced duelist | Sword is the balanced mid-speed base, so it is the class where Duelist and Opportunist both fire consistently; a Bladelord's ring plus a Blazing sword | ready |
-| **Vital / Stalwart / Titanic (prefix)** | Additive MaxHealth +40 / +90 / +160 (base 500). Slots: Chest, Belt, Amulet, Ring. Tiers: iLvl 1 w10, iLvl 25 w4, iLvl 50 w1, LevelScaling 1.2. | Any survival build / Champion+ content | Raw health is the only defense that scales against every damage type including status ticks, so it is the correct partner to Plated for deep-danger re | ready |
+| **Vital / Stalwart / Titanic (prefix)** | Additive MaxHealth +40 / +90 / +160 (base 500). Slots: Chest, Belt, Amulet, Ring. Tiers: iLvl 1 w10, iLvl 25 w4, iLvl 50 w1, LevelScaling 1.2. | Any survival build / Champion+ content | Raw health is the only defense that scales against every source of damage including status ticks, so it is the correct partner to Plated for deep-danger re | ready |
 | **Warded / Aegis-Bearing / of the Standing Ward (prefix)** | Additive MaxShield +30 / +65 / +110. Slots: Chest, Amulet, Cloak. Tiers: iLvl 15 w8, iLvl 35 w3, iLvl 60 w1, LevelScaling 0.5. | Shield-recharge caster / Attuned build | Shield refills between fights and never needs healing items, which makes it the correct defense for a skill-caster running of Channeling and of Haste  | ready |
 | **Warlord's / Conqueror's / Godslayer's (prefix)** | Additive Power +8 / +18 / +32 (base 100). Slots: Chest, Amulet, Belt — explicitly NOT Weapon (the weapon Power prefix already exists). Tiers: iLvl 1 w10, iLvl 25 w4, iLvl 50 w1, Le | Generalist damage / any archetype's floor | Moves Power off the weapon so a player can keep a Blazing or Frostbitten weapon prefix for reaction setup and still scale raw damage from their chest  | ready |
 | **of Assassination / of the Silent Verdict (suffix)** | Additive CriticalHitDamage +0.25 / +0.45 (base multiplier). Slots: Amulet, Ring, Cloak — NOT Weapon. Tiers: iLvl 20 w6, iLvl 50 w1. | Crit assassin | The accessory half of the crit pair with Deadeye's; together they let a Dagger build with the Cutthroat's suffix and the Opportunist perk turn every b | ready |
@@ -298,7 +330,8 @@ Gems socket into items and grant affixes. An ordered sequence of gem types compl
 > between without changing either end.
 >
 > Before this, the obsidian gems had **no source at all** — no loot table, no recipe — which made
-> [[#Stoneword]] impossible to form despite being registered in code.
+> **Stoneword** (see [[#Runewords — 2 gems (ships as flat affixes, zero code)]]) impossible to form
+> despite being registered in code.
 
 ### Gems — Onyx (Itemization.Gem.Onyx)
 

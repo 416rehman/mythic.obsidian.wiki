@@ -62,7 +62,7 @@ Rumble follows the same rule and never plays in world space.
 
 ## Element colours
 
-Shakes tell you what is happening to you. They don't tell you an enemy is Chilled — and
+Shakes tell you what is happening to you. They don't tell you an enemy is Frozen — and
 the co-op combo loop needs that.
 
 So each status also spawns a coloured burst from `/Game/Mythic/VFX/Niagara/Status/`,

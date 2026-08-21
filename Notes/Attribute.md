@@ -1,67 +1,47 @@
 #gameplay/stats 
-The player attributes system involves many values and equations that play a part in how the gameplay feels. Some of these include:
-1. Main Attributes
-2. Attributes
-3. Calculations
-4. Summaries
+The player attributes system involves many values and equations that play a part in how the gameplay feels.
 
-## MainAttributes
-The player will have 3 main attributes that will increase as the player levels up, and by [Item](Notes/Item.md) / [Talents](Talent.md) / [Battlecrys](Battlecry.md) affixes. These mainAttributes trickle down their affects to other player attributes.
+## The five attribute sets
 
-- **Strength:** Physical power, allowing the player to deal more damage with melee attacks and carry heavier equipment. Each Strengh point increases the player's damage by 10%. Enhances player dealt damage. **DEFAULT: 1**
+**There are no main attributes.** Strength, Dexterity and Vitality do not exist and never shipped —
+nothing in the project defines them, and nothing trickles down into anything else. Every stat is a flat
+attribute on one of five sets, moved directly by [[Item|items]], [[Affixes|affixes]] and
+[[Talent|talents]].
 
-- **Dexterity:** Player's durability and ability to withstand attacks, reducing the damage they take from enemies and making them harder to kill. Increases **Armor** attribute by 0.8. **DEFAULT: 1**
+| Set | What lives there |
+|---|---|
+| `UMythicAttributeSet_Life` | MaxHealth, Health, plus the two meta attributes Damage and Healing |
+| `UMythicAttributeSet_Offense` | Power, DamagePerHit, AttackSpeed, CriticalHitChance, CriticalHitDamage, OutgoingDamageMultiplier, BonusSkillDamage, the six per-weapon-class bonuses (Sword, Axe, Dagger, Hammer, Sickle, Spear), BonusDamageToSuperiorEnemies, IncreasedDamageToEnemiesUnderStatusEffects, and the eight `Apply*OnHitChance` rolls |
+| `UMythicAttributeSet_Defense` | Armor, DodgeChance, IncomingDamageMultiplier, DecreasedDamageFromEnemiesUnderStatusEffects, HealthRegenRate, MaxShield / Shield / ShieldRegenRate, LifePerHit, LifePerKill, six `*Resistance` and six `*Buildup` |
+| `UMythicAttributeSet_Utility` | Resolve, MaxStamina, CurrentStamina, StaminaRegenRate, StaminaCostReduction, CooldownReduction, MaxCooldownReduction, ProficiencyXPBonus, BonusSprintSpeed, ItemRarityFind, ItemQuantityFind |
+| `UMythicAttributeSet_Proficiencies` | Current + Max for each of the 12 [[Proficiencies|proficiency]] tracks, plus OverallXp / OverallXpMax |
 
-- **Vitality**: Overall health, increasing their maximum health and allowing them to survive longer in combat. Increases MaximumLife attribute by 10. **DEFAULT: 10**
+Names to stop using, and what they actually are:
 
-## Attributes
-These are the detailed attributes of the player and can be increased/decreased by [Item](Notes/Item.md) / [Talents](Talent.md) / [Battlecrys](Battlecry.md) affixes. Attributes give Diminishing Returns, i.e A player may have 10 Armor, granting them 10% damage reduction, however if the player has 100 Armor, due to diminishing returns they will not have 100% damage reduction.
+| Old name in this note | Reality |
+|---|---|
+| Strength / Dexterity / Vitality | Do not exist. Damage is `Power × DamagePerHit`; Armor is a flat attribute; health is MaxHealth |
+| PhysicalResistance, ColdResistance, FireResistance, LightningResistance, BlackMagicResistance | Do not exist. **There is no damage-type taxonomy at all** — `GAS.DamageType` and `Damage` are both empty tag roots, so "+X% Fire damage" cannot be written. The six real resistances are per-**status**: Burn, Bleed, Poison, Slow, Freeze, Stun |
+| StunReduction / SlowReduction / FreezeReduction | `StunResistance` / `SlowResistance` / `FreezeResistance`, and they raise a status **buildup threshold**, they do not reduce damage |
+| BonusDamageToElites, EliteDmgReduction | `BonusDamageToSuperiorEnemies`. The tier ladder is Normal / Superior / Elite / Champion / Boss — see [[Enemies]] |
+| BonusDmgUsingBow | No bow. Weapon-class bonuses are Sword, Axe, Dagger, Hammer, Sickle, Spear |
+| BonusAbilityDmg / BonusWeaponDmg | `BonusSkillDamage` |
+| MaximumLife | `MaxHealth` |
+| LifeOnHit / LifeOnKill / LifeRegen | `LifePerHit` / `LifePerKill` / `HealthRegenRate` |
+| The Tools block (PickaxeUseSpeed, ScytheYieldBonus, …) | None of these exist. Gathering speed and yield come from proficiency milestones |
+| [[Talent\|Talents]] / Battlecrys as attribute sources | **Battlecries were cut** — there is no Battlecry system anywhere in code or content, and no `Battlecry` note. The [[Build Systems]] list is the canonical seven |
 
-Some examples include:
-- Life:
-	- MaxHealth - Maxium health
-	- Health - Current Health (Min: 100, Max: MaxHealth)
-	- HealthRegenRate - Percentage of health increased per sec.
-	- MaxShield - Maximum Shield
-	- Shield - Current Shield (Min: 0, Max: MaxShield)
-- Defense:
-	- Armor (reduce damage from same level enemies): `Dexterity * ArmorIncreasePerDexterity` 
-	- ArmorIncreasePerDexterity: 0.8%
-	- PhysicalResistance: 1
-	- ColdResistance: 1
-	- FireResistance: 1
-	- LightningResistance: 1
-	- PoisonResistance: 1
-	- BlackMagicResistance: 1
-	- StunReduction: 1
-	- SlowReduction: 1
-	- FreezeReduction: 1
-	- EliteDmgReduction: 1
-- Offense:
-	- DamageIncreasePerStrength: 8%
-	- CriticalHitChance: 5
-	- CriticalHitDamage: 50%
-	- BonusDamageToElites: 0
-	- BonusDmgUsingBow: 0
-	- BonusDmgUsingAxe: 0
-	- BonusAbilityDmg: 0
-	- BonusWeaponDmg: 0
-- Recovery:
-	- MaximumLife: `Vitality * LifeIncreasePerVitality`
-	- LifeIncreasePerVitality: 10
-	- LifeOnHit: 0
-	- LifeOnKill:0
-	- LifeRegen:0
-- Tools:
-	- PickaxeUseSpeed: 60
-	- ScytheUseSpeed: 60
-	- HatchetUseSpeed: 60
-	- PickaxeYieldBonus: 0%
-	- ScytheYieldBonus: 0%
-	- HatchetYieldBonus: 0%
+Diminishing returns are real but they are **built into the Armor mitigation curve**, not a global rule
+applied to every attribute. See the Armor section below.
 
 ## Calculations 
 Hidden calculations, not visible to the player, that are result of an equation involving Base attributes. Used for gameplay purposes. Some examples include
+
+> **Superseded pseudocode.** The block below scales damage off Strength, which does not exist. The real
+> pipeline is the GAS damage execution (`MythicDamageApplication`): `Power × DamagePerHit`, then the
+> weapon-class and skill bonuses, then crit, then the status and weather multipliers, then Armor
+> mitigation (capped at 85%) and `MinChipDamage`. Kept for the shape of the intent — read the execution
+> for the truth.
 
 ```python
 # Can be used when hitting an enemy to determine the damage.
@@ -99,15 +79,21 @@ TryApplyCriticalDamage(Dmg):
 ```
 
 ## Summarized Values
+
+> **NEEDS REVIEW — never built.** Nothing in the project defines Toughness, Recovery, a DPS interface or
+> any "summarized value". This section is an undated proposal that reads as settled design; treat it as a
+> wishlist item, not a description of the game. `MythicStatDisplay` is what actually decides how a stat is
+> named and how its number reads, and it has no such rollups.
+
 Summarized Values use Calculations to show a quick summary of player's most important stats condensed into single values. These cannot be directly modified as these are the results calculations. Includes:
 1. Damage
 2. Toughness
 3. Recovery
 
 ### 1. Damage
-Uses the CalculatedAttribute Damage along with the BaseAttributes Critical Hit Chance/Damage, AttackSpeed, All [Ability](Ability.md) / [Battlecry](Battlecry.md) / [Runes](Rune.md) damage effects. 
+Uses the CalculatedAttribute Damage along with the BaseAttributes Critical Hit Chance/Damage, AttackSpeed, All [[Ability]] / [[Rune|Runes]] damage effects. 
 
-***DPS** is the a summarizedValue specific available on every ability, weapon, battlecry, and rune, through the DPS interface, and is a calcuation of *`(damage * attack speed) / cooldown?`.*
+***DPS** is the a summarizedValue specific available on every ability, weapon, and rune, through the DPS interface, and is a calcuation of *`(damage * attack speed) / cooldown?`.*
 
 ```python
 AverageOverallDPS = {Ability,Weapon,Battlecry,Rune}.DPS  / {Ability,Weapon,Battlecry,Rune}.size()
@@ -243,8 +229,12 @@ exactly the wrong place. Fixed.
 
 Damage is `Power x DamagePerHit`. Power is not a bonus, it is the multiplier.
 
-That matters because everything that grants Power grants it in whole numbers — a perk gives +10, a runeword +15, a
-perfect ruby +20, standing with three allies +18. Against a baseline of 1, **one perk is eleven times damage**.
+That matters because everything that grants Power grants it in whole numbers — an [[Affixes|affix]] gives +10, a
+runeword +15, a perfect ruby +20. Against a baseline of 1, **one +10 roll is eleven times damage**.
+
+(The version of this line that read "standing with three allies +18" is dead twice over: perks are retired,
+and `PerAllyBonus` ships at **0** in `DefaultGame.ini` with the config's own comment saying ally count must
+not feed raw stats. Solo play is never diminished — see [[Build Systems]].)
 
 Either the intended baseline is much higher (making those into sensible percentages) or the grants should be
 fractions. Nothing has been changed — it needs playing, not reading. Flagged here so the next person sizing a

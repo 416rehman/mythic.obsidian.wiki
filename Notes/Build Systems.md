@@ -9,7 +9,7 @@ of these **seven**. If something does not fit, it belongs inside one of them, no
 |---|---|---|---|
 | 1 | **[[Ability|Abilities]]** (actions) | Q/E actives with cooldowns. Instant or over time. 2 equipped. | Quests, tomes, proficiency milestones |
 | 2 | **[[Rune|Runes]]** | **Passive abilities.** A rule the player causes, at a moment they can name: a trigger they produce on purpose, a gate they can read off their own body or off the sky, and a payload that changes *what happens* rather than *how much*. Up to 4 slots, swapped freely. **Not stat boosters.** | **Permanent unlocks, gated behind tags.** Earn one once by a named deed and it is yours forever; slots come from proficiency milestones and quests |
-| 3 | **[[Talent|Talents]]** | Passives innate to high-rarity weapons. You do not choose them — you find the weapon. | Drops |
+| 3 | **[[Talent|Talents]]** | Passives innate to a high-rarity item. You do not choose them — you find the item. Rare, Epic and Legendary roll one; Mythic rolls two; Common rolls none. Weapons draw from `TalentPool_Default`; armour, jewellery and tools each draw from their own slot pool. | Drops |
 | 4 | **[[Affixes]]** | Rolled modifiers on items, with named tiers. Includes what gems grant when socketed. | Drops and crafting |
 | 5 | **[[Proficiencies\|Proficiency unlocks]]** | Milestone rewards on the 12 skill tracks. Slots, capabilities, recipes, attribute growth. | Doing the activity |
 | 6 | **Mythic items** | Named top-rarity items. Each carries a guaranteed **unique talent** found on no other item. | Rare drops |

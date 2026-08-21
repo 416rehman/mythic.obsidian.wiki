@@ -1,11 +1,21 @@
 #technical #itemization 
 
-**`ItemDefinitions`** are composed of one or more **`FragmentDefinitions`**.
+**`UItemDefinition`** is composed of one or more **`UItemFragment`** subobjects, held in its
+**`Fragments`** array. Those authored fragments are templates, not a separate definition type.
 
-`ItemDefinitions` are used to create `ItemInstances`
+`UItemDefinition` is used to create `UMythicItemInstance`.
 
-When an **Item Instance** is created from an ItemDefinition, it loops through all its FragmentDefinitions and creates an instance of the **FragmentInstanceClass** defined in the FragmentDefinition. 
+When an **Item Instance** is created from an ItemDefinition, `Initialize` loops through
+`ItemDef->Fragments` and calls `AddFragment` on each. `AddFragment` builds a **new object of the
+same fragment class**, using the definition's fragment as the archetype — there is no separate
+`FragmentInstanceClass`.
 
-The FragmentInstance is then passed to the ItemInstance which adds it to it's **ItemFragmentInstances** array and calls the **FragmentInstance**'s OnInstanced function, which by default sets the FragmentInstance's ItemInstance property to the owning ItemInstance.
+The new fragment is added to the ItemInstance's **`ItemFragments`** array (server-authoritative,
+replicated), and its `OnInstanced` is called. The base implementation sets the fragment's
+`ParentItemInstance` to the owning ItemInstance; subclasses override it for their own setup.
+
+> **Names corrected 2026-08-20.** This note used to say `FragmentDefinitions`,
+> `FragmentInstanceClass` and `ItemFragmentInstances`. None of those exist in the source. The shape
+> of the flow was right; only the names were stale.
 
 ![](Drawings/_ItemComposition.svg)

@@ -2,11 +2,22 @@
 
 # Talent
 
-A talent is a passive innate to a high-rarity weapon. You do not choose it — you find the weapon. That is why a talent
+A talent is a passive innate to a high-rarity item. You do not choose it — you find the item. That is why a talent
 can be stranger and more build-defining than anything the player picks: it is the reason a weapon is worth keeping.
+Weapons are the headline case, but armour, jewellery and tools carry talents too — 22 slot talents ship under
+`Content/Mythic/Itemization/Talents/Slots/`, and Domain VIII below is written for them.
 
-Talents roll on **Legendary** and **Mythic** items. Mythic talents are unique to their item and cannot be extracted or
-swapped; Legendary talents can be extracted and moved onto another Legendary. Each item type draws from its own pool.
+Talents roll on **Rare and better**, one each on Rare, Epic and Legendary and **two on Mythic** — Common rolls none.
+That is `UMythicLootSettings::TalentCountByRarity`, `{0, 1, 1, 1, 2}`, and it is not overridden in `DefaultGame.ini`.
+Each definition also carries its own `MinRarity`, so an individual talent can still be gated higher than the item is.
+Each item type draws from its own pool.
+
+*(Superseded 2026-08-20: this used to say talents roll only on Legendary and Mythic. The owner-corrected model in the
+loot settings is Rare-and-better, which is also what the rarity columns in the tables below already assume.)*
+
+**NEEDS REVIEW — talent extraction.** This note used to claim Mythic talents cannot be extracted while Legendary
+talents can be moved onto another Legendary. Nothing named extraction exists in `Source/Mythic`. Unverified whether
+extraction is planned, cut, or simply unbuilt.
 
 The quality bar is Diablo 3's unique legendary affixes — *"Every third attack deals triple damage"*, *"Enemies killed
 explode"*, *"Teleport no longer has a cooldown but costs resource"*. Not *"+15% damage"*.
@@ -39,8 +50,10 @@ Four rules follow from that one:
 ---
 # Implementation status
 
-*Reconciled against the project by scanning every `TalentDefinition` asset **by class**, not by name. 38 exist, all
-present in `TalentPool_Default` with no nulls.*
+*Reconciled against the project by scanning every `TalentDefinition` asset **by class**, not by name. **82 exist.**
+60 of them sit in `TalentPool_Default` with no nulls; the remaining 22 are the armour and tool-slot talents under
+`Content/Mythic/Itemization/Talents/Slots/`, which feed the per-slot pools (`TalentPool_Ring`, `TalentPool_Amulet`,
+`TalentPool_Chest` and the rest) rather than the weapon pool. Counts last checked 2026-08-20.*
 
 ## What changed: talents are data now
 
@@ -71,6 +84,9 @@ The vocabulary was the real limit, not the list. It knew three verbs, so everyth
 | `PullToward` | Drag recipients toward you at N cm/s | **Grouping a pack** when aimed at enemies nearby |
 | `PushAway` | Shove recipients away | Scattering, and buying space when cornered |
 | `DashToTarget` | Move YOU to the event target | Gap-closing off a rule instead of a button |
+| `ChainDamagePct` | A chain whose every jump deals a fraction of the triggering hit | A chain that does not go obsolete as the build scales |
+
+That is **thirteen verbs**, all in `EMythicProcVerb` (`GAS/Abilities/Affix/MythicTriggerGate.h`).
 
 **Targeting.** A rule also chooses WHO the verb lands on: the event's other party, yourself, the nearest actor of *any*
 faction (no friend/foe check), all allies nearby including you, or all enemies nearby. Composition never corrects your
@@ -88,21 +104,33 @@ beekeeping, hunting, skinning, taming, trading, building, reviving — already f
 track's own tag. Combined with the `RequiredEventTags` gate, "when you fell a tree" and "when you land a fish" are
 authorable data. Before this, every gameplay event was a combat event, so a weapon could only ever matter in a fight.
 
-Five other non-combat events already existed and are emitted: item acquired, item used, item equipped, reached a
-location, talked to an NPC.
+Seven other non-combat events already existed and are emitted: item acquired, item used, item equipped, reached a
+location, talked to an NPC, delivered, destructible damaged. The three item events now carry the definition's
+**type, rarity and quality tier**, not type alone.
 
 Still missing, and worth building: `SummonMinion`, and a conditional damage multiplier inside the damage
 execution (`DamageAmp`).
 
 Gates: `ProcChance`, `bRequiresCrit`, `EveryNthTrigger`, `TargetHealthBelowPct`, `TargetHealthAbovePct`,
-`SelfHealthBelowPct`, `RequiredWorldTags`, `TargetTagQuery`, `RequiredEventTags`, `InternalCooldownSeconds`.
+`SelfHealthBelowPct`, `RequiredFacing`, `RequiredWorldTags`, `TargetTagQuery`, `RequiredEventTags`,
+`InternalCooldownSeconds`.
+
+`RequiredWorldTags` is narrower than it looks: it resolves **only** weather, time of day, season, rift modifiers
+and famine. `Farming.Stage.*`, the other `LivingWorld.Event.*` beats, `Itemization.Quality.*` and
+`Itemization.Station.*` all **fail closed** there and must ride the event payload instead.
 
 `RequiredEventTags` gates on what the event was *about*, as opposed to `TargetTagQuery` which gates on the other party.
-It is what turns one broad event into many specific ones.
+It is what turns one broad event into many specific ones. It is **`HasAll` only** — no OR, no negation — so "any skill
+except X" is unrepresentable, and a rule that needs one has to be split or re-cut.
 
 ## Live — data-authored (30)
 
-**Combat (18)** and **non-combat (12)**. All are in `TalentPool_Default` (50 entries, no nulls).
+**Combat (18)** and **non-combat (12)**. All are in `TalentPool_Default`, which now holds **60 entries, no nulls**.
+
+The 30 below plus the 20 ability-based talents make 50. The other 10 entries are the positional and forced-movement
+talents authored after this list was written — Backstabber, Blind Side, Deadstop, Dragnet, Eye to Eye, Gaff Hook,
+Hooked Beard, Parting Shove, Sidewinder, Stutter Step. **NEEDS REVIEW** — those ten have no rows here; their rules
+were read from the assets, not from a design write-up.
 
 ### Non-combat — proof the new hook works
 
@@ -181,8 +209,8 @@ Nothing has been deleted. These are proposals.
 
 Every session logged "Failed to load talent pool", and talents never rolled.
 
-The pool was fine. `TalentPool_Default` holds about twenty talents, and all eight weapons that can roll one point
-at it correctly.
+The pool was fine. `TalentPool_Default` held about twenty talents at the time, and all eight weapons that can roll
+one pointed at it correctly.
 
 The problem was the **healing potion**. It carried four fragments — affixes, talent, attack and consumable — when
 only the consumable one belongs on a potion. The other three were copied from whatever weapon it was duplicated
@@ -210,11 +238,29 @@ not just the ones the system is "about", is what found it.
 **Reading a row.** *Effect* is the mechanic — concrete, with numbers. *Synergy* names what it wants to be paired with
 and why.
 
+**This whole catalogue is a design proposal, not a shipped set.** 82 `TalentDefinition` assets exist in the project
+(see Implementation status above). Nothing below is built unless it also appears in one of the live lists.
+
 A Synergy cell beginning **`NEEDS:`** marks a talent the current proc vocabulary cannot express yet, and names the
 missing mechanic. Those are design, not deliverables — they tell us which engine hook unlocks the most content. The
 ones without that marker are authorable today as a row of data.
 
-The catalogue is grouped into seven domains. Within a domain, sections are clusters of related ideas meant to be read
+> **Superseded 2026-08-20 — forced movement shipped.** Every `NEEDS:` marker below that asks only for a pull, a
+> shove, a drag or a gap-close is **satisfied**. `PullToward`, `PushAway` and `DashToTarget` are live verbs in
+> `EMythicProcVerb`, and a `RequiredFacing` gate ships with them. Ten talents built on them are already in
+> `TalentPool_Default` — Gaff Hook, Hooked Beard, Dragnet, Deadstop, Parting Shove, Stutter Step, Backstabber,
+> Blind Side, Sidewinder, Eye to Eye. Rows whose marker asks for forced movement **plus** something else (ground
+> volumes, chain topology, a charge-hold timer) are still blocked on that other half. Individual rows have not been
+> re-marked one by one.
+
+> **There is no damage-type taxonomy.** `GAS.DamageType` and `Damage` are both empty tag roots — "+X% Fire damage",
+> "immune to one element" and "the last damage type that hit you" are **not expressible at all** today. A handful of
+> rows below are written against damage types (Sworn Element, What You Will Not Take, Ring of Borrowed Harm,
+> Oathbound Guard's reflect clause). Treat every one of them as carrying an unwritten
+> `NEEDS: a damage-type taxonomy`, whatever its Synergy cell says. Statuses are the only element-shaped axis the
+> game actually has, and there are exactly six that can be inflicted: Bleed, Burn, Freeze, Poison, Slow, Stun.
+
+The catalogue is grouped into eight domains. Within a domain, sections are clusters of related ideas meant to be read
 together, because half the value is in the pairings.
 
 | Domain | What it covers |
@@ -226,6 +272,7 @@ together, because half the value is in the pairings.
 | V — Movement, the world and the hunt | Mobility, ambush, weather, seasons, terrain, travel, tracking |
 | VI — Greed, professions and survival | Loot, gathering, crafting, trade, expeditions, farming, proficiency |
 | VII — Spectacle, curses and capstones | Summons, hexes, transformations, fate, death, and the rule-breakers |
+| VIII — Armour and the non-weapon slots | Helm, chest, gloves, boots, belt, shoulders and cloak, off-hand, rings, amulets, tools |
 
 
 
@@ -1714,20 +1761,27 @@ Ranked by how many talents each hook unlocks:
 
 | Missing hook | Roughly unlocks |
 |---|---|
-| Forced movement — pull to, pull in, group, knock back | ~70 |
+| ~~Forced movement — pull to, pull in, group, knock back~~ | **SHIPPED 2026-08-20** — `PullToward`, `PushAway`, `DashToTarget` |
+| ~~Awareness and facing state~~ | **SHIPPED 2026-08-20** — the `RequiredFacing` gate. Line-of-sight is still missing |
 | Non-combat events beyond proficiency XP (loot tables, coin, survival state, node geometry) | ~65 |
-| Awareness, facing and line-of-sight state | ~45 |
 | Terrain, region and height queries | ~40 |
 | Deployables — totems, banners, traps, ground sigils | ~38 |
 | A minion / pet system | ~35 |
-| Nearby-enemy and nearby-ally counts | ~30 |
+| Nearby-enemy counts | ~30 |
 | Attack type (light / heavy / charged) and block hooks | ~28 |
 | Called-down strikes with a telegraph and a delay | ~25 |
 | Curse tags with a damage-taken multiplier | ~22 |
 | Status-applied-to-self event | ~20 |
+| **A damage-type taxonomy** — `GAS.DamageType` and `Damage` are both empty tag roots | ~4, and it blocks the whole "elements as damage" framing |
 
-**Forced movement is now the highest-leverage hook.** Being able to group a pack makes every area talent in the
-catalogue better, which is why it appears in five different domains.
+**Nearby-*ally* counts are not on this list and will not be built.** Ally count must not feed effects — solo play
+is never allowed to be the weak option — and the same request was declined for a world rune on the same grounds.
+Express solitude through things the game already tracks (distance from a settlement, an unexplored region, time
+since you last spoke to anyone), never by counting bodies. See [[Build Systems]].
+
+**Deployables are now the highest-leverage remaining hook.** Ground volumes, totems and banners appear in five
+different domains, and forced movement — the hook that used to top this table — landed on 2026-08-20 as three
+verbs plus a facing gate.
 
 # Cut list
 

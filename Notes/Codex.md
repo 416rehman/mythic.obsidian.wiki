@@ -25,9 +25,15 @@ more of a thing:
 
 | Tier | Needs | Shows |
 |---|---|---|
-| Sighted | first kill | silhouette only |
-| Basic | 5 kills | portrait, lore, drop hint |
-| Full | 25 kills | resistances and weaknesses |
+| Sighted | encountered — seen or fought, no kill required | silhouette + name |
+| Basic | `KillThresholdBasic` kills, default **1** | portrait, lore, drop hint |
+| Full | `KillThresholdFull` kills, default **10** | resistances and weaknesses |
+
+**Corrected 2026-08-20.** This table used to read "Sighted / first kill", "Basic / 5 kills", "Full / 25 kills".
+All three were wrong. Sighted is an *encounter*, not a kill — `FMythicBestiaryRules::TierForKills` takes a
+`bEncountered` flag, so watching a creature is enough for the silhouette page. The two kill thresholds are
+per-entry fields on `UMythicBestiaryEntry` (`KillThresholdBasic` = 1, `KillThresholdFull` = 10 by default), so
+they are content knobs, not fixed numbers — a specific archetype can raise them.
 
 That is knowledge as a reward for engagement. You learn what a thing is weak to by fighting it repeatedly, not by
 reading a wiki.

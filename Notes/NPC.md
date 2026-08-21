@@ -130,12 +130,22 @@ default stance. Traits are tags on the definition. NPCs belong to a family. Soci
 real reactions — Warm, Neutral, Cold, Intimidated, Angered, CallGuards — picked by the same
 vent weights that drive everything else.
 
+**Also works now — NPCs do remember you.** ~~Relationships are faction-level only. No NPC remembers
+*you* specifically.~~ **Superseded 2026-08-20.** `UMythicAcquaintanceComponent` lives on the
+PlayerState (replicated owner-only, because your social memory is private) and keeps a per-player,
+per-NPC warmth ledger. Meeting, trading with and killing an NPC all move it; a kill also writes a
+grudge record. It is persisted through `CharacterData`, so a reload does not wipe it, and it is
+bounded (LRU ~64). Warmth resolves to an `Npc.Warmth.*` tier tag injected into the tag set that
+authored dialogue graphs evaluate, so a stranger reads as `Npc.Warmth.Stranger` and writers gate
+lines on familiarity with no dialogue-core changes. Full detail in [[Crime and Reputation]].
+
 **What does not work, and should be fixed:**
 
-- **Relationships are faction-level only.** No NPC remembers *you* specifically. The blacksmith
-  you saved and the blacksmith you robbed are the same blacksmith as far as the code is
-  concerned, as long as they share a faction standing. This is the single biggest gap between
-  what we have and Witcher/RDR-grade NPCs.
+- **Acquaintance does not reach attitude.** The ledger above is real, but nothing under `AI/` reads
+  it — no acquaintance or warmth reference exists in the AI module at all. So an NPC *greets* you
+  differently based on your history and then *decides how it feels about you* purely from faction
+  standing. The blacksmith you saved and the blacksmith you robbed still fight you identically. The
+  ledger exists; the last hop into the attitude check does not.
 - **`FlightOrFightOverrides` is dead data.** The drawing's friend-or-foe matrix is authorable on
   the definition and gets copied onto the runtime NPC — and then nothing ever reads it. Either
   wire it into the attitude check or delete the field, because right now it silently does nothing.
@@ -149,9 +159,10 @@ The drawing's warning still holds and matters more now: **add a faction and ever
 entry for it.** Missing entries should default to hostile and flee, so an unconfigured faction
 is treated with suspicion rather than silently befriended.
 
-**Next job on this system:** one per-player standing value that the scattered parts feed into —
-acquaintance warmth from trade and talk, crime notoriety, faction reputation, social verb
-outcomes — so an individual NPC can hold an opinion about an individual player.
+**Next job on this system:** the scattered parts now exist separately — acquaintance warmth from
+trade and talk, crime notoriety, faction reputation, social verb outcomes. What is still missing is
+folding them into **one per-player standing value the attitude check reads**, so an individual NPC
+can hold an opinion about an individual player rather than only greeting them like one.
 
 ---
 
@@ -199,9 +210,20 @@ The food chain from the drawing is the design: carnivores eat omnivores and herb
 herbivores graze, predators prefer other species. Related systems already run — corpses draw
 scavengers, over-hunting raises regional pressure, spoor lets you track a wounded animal.
 
-Species are tagged `Animal.Carnivore.Wolf`, `Animal.Herbivore.Sheep` and so on, and those tags
-feed the same affiliation and friend-or-foe maps as people. "Wolves hunt sheep" is the same
-rule as "bandits raid villagers", not a special case.
+Species are tagged `AI.Affiliation.Animal.Carnivore.Wolf`, `AI.Affiliation.Animal.Herbivore.Deer`
+and so on, under the same `AI.Affiliation.*` root as people (`AI.Affiliation.Human.Bandit`,
+`AI.Affiliation.Monster.Undead.Skeleton`). The intent is that "wolves hunt deer" is the same rule as
+"bandits raid villagers", not a special case.
+
+*Corrected 2026-08-20: the tags were written here without their `AI.Affiliation.` root, and there is
+no `Animal.Herbivore.Sheep` — the authored herbivores are Deer and Rabbit.*
+
+**But the tags are inert.** All 19 `AI.Affiliation.*` tags are registered and sit on enemy ASCs, and
+**nothing reads them.** The only reference outside the tag definitions is a combat-scaling unit test
+using one as an arbitrary non-tier tag; no content asset references the root at all. So there is no
+affiliation-driven friend-or-foe map today — predator/prey and bandit/villager hostility both have
+to come from somewhere else, or be built. This is the same hole as `FlightOrFightOverrides` above:
+authorable, copied around, never consulted.
 
 ---
 
@@ -244,20 +266,30 @@ everything at once.
 |---|---|
 | Warriors | [[Ability]] — Q/E actives |
 | Wizards | [[Incantations]] — witchcraft and incantations |
-| Archaeologists | [[Rune]] |
 
 Each gives a beginner version. More come from levelling or from other NPCs of the same type.
 
-*Corrected: the old note said archaeologists unlock Runes. [[Rune]] slots
-come from player level, not from a quest.*
+*Corrected 2026-08-20.* This table used to carry a third row, **Archaeologists → [[Rune]]**, directly
+above a note saying that row was wrong — the correction had been written but the row never removed.
+The row is gone now.
+
+Rune slots do **not** come from a quest, and they do not come from player level either. They are
+`FMythicAchievementCondition` unlocks: `DA_Unlock_RuneSlot2` gates on the `Stat.Discovery` counter
+and `DA_Unlock_RuneSlot4` on `Stat.Item.Crafted`. **Neither counter has a `RecordStat` call site**,
+so of the four designed sockets only two are reachable in the build. If runes are meant to be a
+quest reward from anyone, that is a design decision nobody has made — do not read it into this
+table. See [[Rune]] and [[Unlocks]].
 
 ---
 
 ## 11. What is missing
 
-- **Per-player standing**, with the Friendliness and Aggression inputs from the drawing. Today
-  an NPC can only have an opinion about your faction, not about you.
+- **Per-player standing in the attitude check**, with the Friendliness and Aggression inputs from
+  the drawing. The per-NPC ledger now exists (acquaintance warmth, §5) and reaches dialogue, but
+  attitude still resolves from faction standing alone.
 - **`FlightOrFightOverrides` is never read.** Wire it or remove it.
+- **`AI.Affiliation.*` is never read.** 19 registered tags, zero consumers. Same call: wire it or
+  remove it.
 - **Meaningful activities are thin.** The framework and gating exist; the library of actual
   activities is small, and that library is most of what sells a living town.
 - **Crowd density.** The tier system supports far more ambient bodies than are currently placed.

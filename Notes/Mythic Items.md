@@ -14,6 +14,26 @@ Three rules hold across the whole set:
 
 **109 items designed.** "Needs code" means the talent cannot be expressed with attribute modifiers alone.
 
+> **Perks are retired — 2026-08-20.** The **Works with** and **Drawback** lines throughout this note
+> name *perks*: Kindling, Frostbite, Venomancer, Opportunist, GiantSlayer, Executioner, Duelist,
+> Warbringer, Ironhide, Bulwark, Vampiric, Unbreakable, Evasive, Windrunner, Quickened,
+> TreasureHunter, Scholar, Attuned. **There is no Perk system.** The canonical build systems are
+> Abilities, Runes, Talents, Affixes, Proficiency unlocks, Mythic items and Incantations — see
+> [[Build Systems]]. [[Rune|Runes]] took over the slot mechanic; the C++ still says `PerkComponent`,
+> which is naming debt, not a second system. There are also **no gear sets** — where a build note
+> below says "the whole gear set" or "a full support accessory set" it means a loadout, not a set
+> bonus.
+>
+> Those eighteen names do still exist as `Perk.*` identity tags in `Config/DefaultGameplayTags.ini`,
+> and none of the 210 authored runes carries any of them. **NEEDS REVIEW:** which rune (if any)
+> replaces each named perk is recorded nowhere. Read every "perk" below as a build role, not as a
+> system that exists.
+>
+> **NEEDS REVIEW — name collision.** Two different items are both called **Cairnbreaker**: an Axe
+> (Fault Line — detonates Shatter on Frozen enemies) and a Hammer (The Long Wind — banks Weight
+> stacks for one loaded swing). Every cross-reference to "a Cairnbreaker" elsewhere in this note is
+> therefore ambiguous. One of them needs renaming.
+
 ---
 
 ## Swords, Axes and Daggers
@@ -498,7 +518,7 @@ Three rules hold across the whole set:
 - **Slot:** Weapon — Sickle (one-handed)
 - **Last Cut:** The blade retains the sap of the last plant species you harvested and coats itself for 90s or 40 hits, whichever ends first. Nightshade: ApplyPoisonOnHitChance +0.50. Emberbloom: ApplyBurnOnHitChance +0.50. Frostmoss: ApplyFreezeOnHitChance +0.50. Bloodthistle: ApplyBleedOnHitChance +0.50. Dreamer's Cap: ApplyTerrifyOnHitChance +0.40. Marshcreep: ApplySlowOnHitChance +0.50. Only one coating at a time; a new cut wipes the old.
 - **Also rolls:** BonusSickleDamage 0.40, AttackSpeed 0.25, IncreasedDamageToEnemiesUnderStatusEffects 0.30, ProficiencyXPBonus 0.25, LifePerHit 5, DodgeChance 0.06
-- **Build:** The pharmacist. You choose your damage type per fight by choosing what to cut on the way in, and you plant gardens near the content you intend to farm so the right coating is always within 90 seconds. Against a Molten Champion you cut Frostmoss; against a Frozen one you cut Emberbloom; against a party running Kindling you cut Bloodthistle and let them Rupture. This is the single most theorycraftable item in the category — the build is 'a supply chain'.
+- **Build:** The pharmacist. You choose your *status* per fight by choosing what to cut on the way in (there is no damage-type taxonomy in Mythic — the coating picks which status you apply, not which element you deal), and you plant gardens near the content you intend to farm so the right coating is always within 90 seconds. Against a Molten Champion you cut Frostmoss; against a Frozen one you cut Emberbloom; against a party running Kindling you cut Bloodthistle and let them Rupture. This is the single most theorycraftable item in the category — the build is 'a supply chain'.
 - **Works with:** Every live reaction is reachable: Bloodthistle into a Kindling ally is Rupture x1.60; Emberbloom into a Venomancer ally is Blood Boil x1.35; Nightshade under Overcast (poison x1.10) into a fire source is Toxic Bloom; Frostmoss into an Anvilfall aftershock or Cairnbreaker's guaranteed stun is Shatter x2.00; Marshcreep into a Frostbite ally is Deep Freeze. Alchemy and Harvesting proficiency directly extend your options.
 - **Drawback:** Uncoated, the Crescent has zero status application and OutgoingDamageMultiplier -0.25 — worse than a Legendary sickle. The 90s / 40-hit timer means long fights strip you mid-boss with no herb in reach, and the wrong coating (Frostmoss on a Frozen-immune elite) is a fully wasted weapon slot. You are permanently dependent on the world's flora, which weather and your own Culler-style ecological damage can remove.
 - **Status:** needs code
@@ -973,6 +993,7 @@ Three rules hold across the whole set:
 
 - **Slot:** Ring
 - **The Fifth Seat:** Grants a FIFTH Perk slot. At every in-world dawn, the perk occupying that slot is replaced at random with a different perk you have unlocked. You cannot choose it, cannot reroll it, and cannot leave it empty.
+- **NEEDS REVIEW (2026-08-20):** this whole entry is built on the retired Perk system and on a fixed four-slot loadout. The slots now belong to [[Rune|Runes]], and per `Docs/Design/VERIFIED_STATE.md` the rune design is four sockets of which **only two are currently reachable** — so "a fifth seat" has no floor to stand on. Whether the item survives as "a fifth *rune* slot with a daily reroll" is a design call nobody has made.
 - **Also rolls:** Resolve +20, ProficiencyXPBonus +0.20, MaxHealth +200, Armor +100, CooldownReduction +0.10
 - **Build:** The gambler's chassis. Because you get a random fifth perk every single day, the correct build is one that is ROBUST rather than optimal — you deliberately choose four perks that are strong on their own and construct a kit where no single fifth perk is wasted. That inverts normal perk theorycrafting, which is all about narrow stacking. It also creates the game's only daily-variance loop: some mornings you wake up as a burn build, some mornings as an executioner, and the day plays differently. Unlocking MORE perks makes the roll less predictable, so 'should I unlock that perk' becomes a real question.
 - **Works with:** Every perk in the game by definition — Kindling, Frostbite, Venomancer, Opportunist, GiantSlayer, Executioner, Duelist, Warbringer, Ironhide, Bulwark, Vampiric, Unbreakable, Evasive, Windrunner, Quickened, TreasureHunter, Scholar, Attuned. In co-op, two Oath wearers can cover each other's bad mornings by splitting roles reactively.

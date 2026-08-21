@@ -1,4 +1,16 @@
 #gameplay 
+
+> **Superseded — the original sketch below is kept as history, not as design.**
+> Replaced by "The 16 built" further down this note. What changed:
+> - **Nothing unlocks at a level.** Player level unlocks nothing at all — see [[Level]] and
+>   [[Build Systems]]. Abilities come from quests, tomes and [[Proficiencies|proficiency]] milestones.
+> - **Abilities have no levels and no gold upgrades.** There is no 1-to-5 ability rank and no Warrior
+>   upgrade vendor. A skill is one fixed data-only CDO variant of an archetype.
+> - **You equip them in the Abilities tab of the game menu**, not in the inventory.
+> - Bubble, Dash and Impale were never built. The shipped set is the sixteen listed below.
+
+## Original sketch (superseded)
+
 The Abilities feature in our game allows players to access powerful moves that can be used to gain an advantage in combat. This feature is unlocked at level 3, and is unlocked through a quest given by a Warrior [[NPC]].
 
 Players can use abilities by equipping them in the abilities section of their inventory, and activating them by pressing either Q or E. These abilities have a cooldown before they can be used again.
@@ -18,6 +30,20 @@ Players can earn ability scrolls through various means, such as looting them fro
 Abilities are Q/E actives with cooldowns. Only 2 equipped, so each is an identity pick.
 
 **41 designs. 20 can be authored with the systems that exist today; 21 need new code.** "Needs code" means a plain attribute modifier cannot express it — usually a trigger, a stacking counter, or a conditional.
+
+> **Read the "Works with" column with two corrections.**
+> 1. **Every name it calls a "perk" is retired.** Bulwark, Ironhide, Vampiric, Executioner, Windrunner,
+>    Evasive, Duelist, Opportunist, TreasureHunter, Scholar, Quickened, Attuned, GiantSlayer, Warbringer,
+>    Kindling, Frostbite, Venomancer and Unbreakable are the eighteen old `GE_Perk_*` stat-booster assets.
+>    Perks are not a system — see [[Build Systems]] — and stat-booster runes were cut on 2026-08-20. None of
+>    these names appears in the current 210-rune design or in the 80 `DA_Rune_*` assets.
+>    **NEEDS REVIEW:** which current [[Rune|rune]] (if any) fills each of those roles is not established
+>    anywhere. Do not assume a rename happened.
+> 2. **Weaken and Terrify are mapping-only.** `StatusEffects.WeakenEffect` and `StatusEffects.TerrifyEffect`
+>    are real fields on the damage container, but they have no buildup attribute and there is no
+>    `Status.Type.Weaken` or `Status.Type.Terrify`. They land as the readable tags `GAS.Debuff.Weakened`
+>    and `GAS.Debuff.Terrified` and take part in no reaction row. See
+>    [[Reactions and Status Combos]] for the two status vocabularies.
 
 | Name                      | Effect                                                                                                                                                                               | Build                                              | Works with                                                                                                                                             | Status     |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
@@ -87,6 +113,26 @@ from a level. See [[Level]].
 All of them carry a full status mapping, so whatever your on-hit rolls produce actually lands and
 can feed a [[Reactions and Status Combos|reaction]].
 
+### Three archetypes are the whole vocabulary
+
+The fourteen `GA_Skill_*` Blueprints are **data-only CDO variants with empty graphs**. Every one of them
+is one of three C++ archetypes, and there are no others:
+
+| Archetype | Class | Section below |
+|---|---|---|
+| Arc sweep | `UGA_MeleeCleave` | Sweeps |
+| Radial blast | `UGA_AreaNova` | Blasts |
+| Dash | `UGA_DashStrike` | Dashes |
+
+Evade and Block are their own C++ abilities (`GA_Evade`, `GA_Block`), which is why they need no content.
+That is 14 + 2 = the sixteen.
+
+A skill is also described by five taxonomy tag axes, all registered and applied:
+`GAS.Ability.Shape.{Cone,Radial,Path,None}`, `GAS.Ability.Focus.{Single,Area}`,
+`GAS.Ability.Reach.{Self,Remote}`, `GAS.Ability.Motion.{Static,Traversal}` and
+`GAS.Ability.Guard.{None,Evasive,Fortify}`. The older `GAS.Ability.Type.Skill` predates all of them and
+still just means "skill, not basic attack".
+
 ### Sweeps — arc in front of you
 
 | Ability | Targets | Reach | Arc | For |
@@ -100,6 +146,11 @@ can feed a [[Reactions and Status Combos|reaction]].
 Riposte Slash is the odd one: small and weak, but it has **charges**. That makes it the ability
 for a status build, because three cheap hits roll your on-hit chances three times.
 
+**Whirlwind is in this table but is not a cone.** It is a `UGA_MeleeCleave` with `ArcDegrees=360`, and at
+360 the facing test never rejects anything — mechanically it is a radial, and it carries
+`GAS.Ability.Shape.Radial`. It sits here because it is built on the sweep archetype, not because it
+sweeps in front of you.
+
 ### Blasts — radial
 
 | Ability | Radius | Centred on | For |
@@ -110,8 +161,10 @@ for a status build, because three cheap hits roll your on-hit chances three time
 | Maelstrom | 600 | your target | reach out 12m |
 | Meteor | 500 | where you aim | ranged, 20m |
 
-Meteor is the only genuinely ranged option in the set. Maelstrom centres on a target instead, so
-it hits a back line without you walking into it.
+**Meteor is the only ability that resolves where the player is not.** Its `Origin` is `Impact` with
+`MaxCastDistance=2000`, so it lands on a free world point 20m away whether or not anything is standing
+there. Maelstrom's `Origin` is `Target`: it still reaches out, but it centres on an enemy the game picks
+for you, so it needs something to aim at. Everything else in the set is anchored on you.
 
 ### Dashes — mobility that hurts
 
@@ -181,8 +234,12 @@ many you can use *in a row*, across both slots. So a big-and-big loadout (Shockw
 to think about your two picks together instead of separately.
 
 Costs go through the project's own stamina cost object, which means **`StaminaCostReduction`
-applies**. The `Windrunner` [[Rune|rune]] (+20% cost reduction) is a genuine build enabler, not a
-small stat — it moves you a whole extra cast per bar.
+applies**. Anything that moves that stat is a genuine build enabler rather than a small number — enough
+cost reduction moves you a whole extra cast per bar.
+
+**NEEDS REVIEW:** this used to credit "the `Windrunner` rune (+20% cost reduction)". Windrunner is one of
+the retired `GE_Perk_*` stat-boosters, not a rune, and no current rune is known to grant
+`StaminaCostReduction`. Which source of it survives is unverified.
 
 Running out shows the standard cost-failure notify, so the player gets told why nothing happened.
 
@@ -218,7 +275,10 @@ decide, not reading.
 
 ## Still missing
 
-- No ability icons.
-- No ability selection UI.
+- **Icons exist but are not wired.** All sixteen are drawn — `Content/Mythic/UI/Icons/Skill/T_Skill_*` —
+  but `DA_SkillRegistry_Default` references no texture at all, so every entry's `Icon` is still unset.
+  The job is wiring, not art.
+- ~~No ability selection UI.~~ Done — the menu's Abilities tab (`MythicSkillsPageWidget`) is the
+  selection screen, described in the 2026-08-18 block above.
 
 ## Related

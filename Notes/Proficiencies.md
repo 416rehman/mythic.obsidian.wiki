@@ -545,8 +545,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 >   single sample, and no set definition asset is authored in `Content/`. Set references below are marked.
 >
 > **NEEDS REVIEW — the rune-slot arithmetic does not close.** `UMythicPerkComponent` ships `MaxPerkSlots = 4`
-> and `StartingPerkSlots = 1`, so four sockets exist in total. The L10 rows below hand out sockets numbered
-> **#1 to #5**, and the L20 rows hand out three more on top. Which of these the design keeps is unverified.
+> and `StartingPerkSlots = 1`, so four sockets exist in total, one of them free at character creation. The L10
+> rows below hand out sockets numbered **#1 to #5**, and the L20 rows hand out more again — each is worded as
+> "one of three lifetime grants", yet an L20 row appears on all ten listed tracks. Which of these the design
+> keeps is unverified.
 >
 > **Coverage gap:** the per-track tables cover **10 of the 12 tracks**. Construction and Harvesting have no
 > milestone entries here at all.

@@ -157,8 +157,13 @@ budget is floored at 1, so the world never fully empties.
 
 ## Still to do
 
-- The 15 named regions and three governments in [[Governments]] need re-describing by identity,
-  ecology and resources instead of level bands.
+- The 15 named regions have no home. They are not in [[Governments]] — that note holds three
+  *design-only* governments and no region list at all. Wherever they end up, they need describing
+  by identity, ecology and resources instead of level bands.
+- The three governments in [[Governments]] are **not** the three factions the build actually runs.
+  Live is Azrian Republic, Blackrose Company and Freehands (`DA_FactionDatabaseSettings`); only
+  `Faction.AzrianRepublic` is a registered tag. Faction-held territory — the input this whole
+  danger model reads — resolves against those, not against Aurelia / Vale / Tarsis.
 - Only one settlement is currently live; a second exists but has an invalid faction tag and
   never populates.
 - Region-unique resources are the main missing pull. Without them, danger has no reward and

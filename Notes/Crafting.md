@@ -69,7 +69,8 @@ Gather with a tool, smelt what you mine, forge a better tool. Every step already
 rocks drop materials ([[Resource]]), gathering levels Mining and Woodcutting ([[Proficiencies]]), and crafting now
 levels Crafting. Nothing new had to be built for that to connect; the pieces just were not pointed at each other.
 
-The one thing missing to make it a real loop is **tool gating** — see below.
+The thing that makes it a real loop rather than a set of optional recipes is **tool gating** — see below.
+It is live.
 
 ## Bug fixed: duplicate recipe id
 

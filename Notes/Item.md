@@ -1,5 +1,28 @@
 #gameplay #itemization
 
+> **Superseded — 2026-08-20.** Everything below the line describes the original *component* model. It
+> shipped as the **fragment** model instead: an item is a `UItemDefinition` carrying a `Fragments`
+> array of `UItemFragment` subobjects. See [[Item Composition]] for how definitions, fragments and
+> instances actually fit together. The section is kept because the roles it names — sellable,
+> stackable, usable, dismantleable, equippable — are still the roles the fragments fill, and the
+> worked examples are still the clearest statement of the intent.
+>
+> None of `SellableComponent`, `StackableComponent`, `UsableComponent`, `DismantleableComponent`,
+> `EquippableComponent` or `bMarkedAsJunk` exist in the source. What `UItemDefinition` actually
+> carries is: `Name`, `Description`, `ItemType` (a gameplay tag), `Rarity`, `RequiredEquipTag`,
+> `WorldMesh`, `EquippedMesh`, `Icon2d`, `StackSizeMax`, `Weight`, `Value` and `Fragments` — so
+> stacking, price and equip-slot are fields on the definition, not separate components.
+>
+> The shipped passive fragments are `Affixes`, `AspectSlot`, `Bait`, `Craftable`, `Durability`,
+> `MythicGem`, `Perishable`, `Placeable`, `RiftKey`, `Sockets`, `Talent`, `TreasureMap`,
+> `TriggerAffix`, `Trophy` and `YieldQuality`; the actionable ones are `Attack`,
+> `ConsumableAction`, `ConsumableEffect` and `IncantationTome`.
+>
+> **NEEDS REVIEW:** there is no shipped fragment for selling or dismantling. Whether those verbs were
+> folded into `Value` and the crafting system or were simply never built is not recorded anywhere.
+
+---
+
 Anything the player can have in their inventory is called an Item. All items will have the following properties:
 - Name
 - Description

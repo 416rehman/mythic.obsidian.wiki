@@ -23,7 +23,9 @@ you are overall. You never "gain XP" toward it — it moves because a proficienc
 3. Apply a breadth multiplier.
 4. Map the result onto 1–60.
 
-Level = `floor((OverallXp / OverallXpMax) × 60)`, clamped to at least 1.
+Level = `floor((OverallXp / OverallXpMax) × MaxLevel)`, clamped to at least 1. `MaxLevel` is
+`UMythicDeveloperSettings::MaxLevel`, set to **60** in `Config/DefaultGame.ini` — read the ini, not the header.
+An un-progressed character whose `OverallXpMax` is still 0 returns level 1 rather than dividing by zero.
 
 ### Weights
 
@@ -42,15 +44,20 @@ Not all tracks count equally toward level.
 
 The curve deliberately rewards being well-rounded:
 
-- 3 or more tracks above 75% → +15%
-- 6 or more above 50% → +10%
-- 9 or more above 25% → +5%
+- 3 or more tracks at 75% or above → +15%
+- 6 or more in the 50-75% band → +10%
+- 9 or more in the 25-50% band → +5%
 
-These stack, so a genuinely broad character gets up to +30%.
+**Corrected 2026-08-20: the bands are exclusive, not cumulative.** `CalculateOverallXp` sorts each track into
+exactly one bucket with an `else if` chain, so a track at 80% counts toward the High tally *only* — it does not
+also count toward the 50% or 25% tallies. Getting all three bonuses therefore needs at least 18 tracks in the
+right spread, and there are only 12. In practice the +5% low-tier bonus is unreachable alongside the other two.
+
+The three multipliers do add together where they are all earned, for up to +30%.
 
 ### One-trick penalty
 
-If you have exactly one track above 75% and no more than two above 50%, you take **−20%**.
+If you have exactly one track at 75% or above and no more than two in the 50-75% band, you take **−20%**.
 
 ---
 
@@ -75,22 +82,34 @@ And it is **not** used for:
 
 ### What unlocks things instead
 
-**[[Proficiencies|Proficiency]] milestones do.** You get better at a thing by doing it, and the
-track hands you capability as you go. Quests and world events also grant unlocks directly.
+**[[Proficiencies|Proficiency]] milestones and the tag-unlock engine do.** You get better at a thing by doing
+it, and the track hands you capability as you go. Quests and world events also grant unlocks directly.
 
 There are no skill points and no skill tree.
 
-| Unlock | Comes from |
-|---|---|
-| A [[Rune]] slot | a proficiency milestone, a quest reward, or a tag-unlock rule |
-| A specific rune | the same, into your choosable pool |
-| An [[Ability]] | a Warrior's quest, an ancient tome, a milestone |
-| The second ability slot (E) | earned the same way |
-| A second [[Rune]] slot | a proficiency milestone, e.g. "Rune-Obsessed" |
-| Backpack size, fast travel, camping | proficiency milestones |
+| Unlock | Comes from | Built? |
+|---|---|---|
+| A [[Rune]] slot | a tag-unlock rule (`EMythicUnlockEffect::GrantPerkSlot`) | yes — `DA_Unlock_RuneSlot2/3/4` |
+| A specific rune | a tag-unlock rule (`UnlockPerk` → `ServerUnlockPoolPerk`) | yes, but inert: slotting checks the pool asset, not the unlocked set |
+| An [[Ability]] | a Warrior's quest, an ancient tome, a milestone | `UAbilityReward` exists, so a milestone can grant one |
+| The second ability slot (E) | a tag-unlock rule (`GrantSkillSlot`) | yes — `DA_Unlock_SkillSlot2` |
+| Backpack size, fast travel, camping | design only | **no** — see below |
 
-You start with **one rune slot** and a small starting ability set, so nothing is empty on a
-fresh character. Everything after that is earned by playing.
+**Corrected 2026-08-20 — a proficiency milestone cannot grant a slot.** `FMilestone::Rewards` holds
+`URewardBase*`, and the only seven subclasses are `UAttributeReward`, `UAbilityReward`, `UItemReward`,
+`ULootReward`, `UXPReward`, `URenownReward`, `UParagonXpReward`. None grants a slot, a recipe, a title or a
+fast-travel node. Milestones also emit no gameplay tags, so they cannot drive an unlock rule either — see
+[[Unlocks]]. "Rune-Obsessed" and the rest of that catalogue in [[Proficiencies]] are design, not wiring.
+
+You start with **one rune slot** (`UMythicPerkComponent::StartingPerkSlots` = 1, cap `MaxPerkSlots` = 4) and a
+small starting ability set, so nothing is empty on a fresh character. Everything after that is earned by playing.
+
+**NEEDS REVIEW — the earned slots may all be unreachable.** Every slot rule chains through an achievement, and
+each of those achievements rests on a `Stat.*` counter that has no `RecordStat` call site: RuneSlot2 ←
+Achievement.Wanderer ← `Stat.Discovery`; RuneSlot3 ← Achievement.Slayer ← `Stat.Kill.Generic`; RuneSlot4 ←
+Achievement.Smith ← `Stat.Item.Crafted`; SkillSlot2 ← Achievement.BossHunter ← `Stat.Kill.Boss`.
+`Docs/Design/VERIFIED_STATE.md` records two of the four rune sockets as reachable; which chain supplies the
+second reachable socket is unverified here.
 
 Slots only ever go **up**. Grants are monotonic and clamped, so a slot can never be taken back
 and granting the same quest reward twice is harmless.
@@ -131,7 +150,7 @@ Level is a ratio against `OverallXpMax`, and that maximum is computed from the p
 Raise any track's max level in a data asset and **every existing character's level drops**,
 because the denominator grew and their total did not.
 
-This used to be dangerous because level gated unlocks. It no longer is — slots and skills are
+This used to be dangerous because level gated unlocks. It no longer is — slots and abilities are
 granted and monotonic, so a level drop cannot take anything away. Displayed level and loot
 rarity would still shift under existing saves.
 
@@ -172,7 +191,7 @@ Three actors under the outliner folder `Gameplay/StarterArea`:
 - `RockSpawner_Main` — carries the rock PCG graph
 - `CraftingStation_Start` — near the PlayerStart
 
-**The crafting station works.** All seven recipes now have somewhere to run.
+**The crafting station works.** All eight conversion recipes now have somewhere to run (the count moved from seven when `Recipe_ObsidianBlade` was added for the ObsidianSmithing unlock — see [[Unlocks]]).
 
 ### PCG still produces nothing
 

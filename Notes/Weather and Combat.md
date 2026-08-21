@@ -36,8 +36,12 @@ The player sentence we want is "wait for the storm before I open with the shatte
 ## How it connects
 
 - Weather comes from `AMythicEnvironmentController`, already placed in `IslandMap_WP`.
-- Fire builds (the `Kindling` rune) are genuinely weaker in rain. That is what makes a
-  second loadout worth having.
+- Fire builds are genuinely weaker in rain. That is what makes a second loadout worth having.
+  *(Corrected: this used to name "the `Kindling` rune". There is no Kindling rune. It belonged to
+  the superseded 23-rune proposal; the only Kindling left in the project is
+  `UMythicPerkEffect_Kindling`, and Perks are a retired system. In the current 210-rune set the
+  runes that key on weather are **Conduit Tap** (rain) and **Cold Hearth** (snow) — see
+  `Docs/Design/runes/status.json`.)*
 - Enemies apply statuses too, so weather cuts both ways. A Molten elite is less dangerous
   in rain. A Frozen one is worse in snow.
 

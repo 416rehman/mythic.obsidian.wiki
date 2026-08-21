@@ -15,7 +15,7 @@ The resource data asset has the following structure.
 - MaxHealth
 
 ## Spawning
-Initially only the mesh from the DataAsset is loaded in the world, via a LootManager. When the player is within range, the mesh is swapped with the [Resource](Notes/Resource.md) BP. The Resource BP handles all interactions with the player.
+Initially only the mesh from the DataAsset is loaded in the world, via a LootManager. When the player is within range, the mesh is swapped with the Resource BP. The Resource BP handles all interactions with the player.
 
 ## Mining
 
@@ -176,8 +176,13 @@ The rock tag is fixed. `Destructible.Rock`, `Destructible.Ore` and `Destructible
 carry `Destructible.Rock`, and `ResourceToProficiency` was rebuilt in the same pass. That map is an **exact** match,
 not hierarchical, so a retag without a matching map edit silently switches gathering bonuses off. Keep them together.
 
-Still open: `RequiredToolTag` is `None` everywhere and the gate is not wired in C++, so anything still gathers
-anything.
+~~Still open: `RequiredToolTag` is `None` everywhere and the gate is not wired in C++, so anything still gathers
+anything.~~ **Corrected — this was already false when it was written.** The gate *is* wired:
+`UMythicResourceManagerComponent::AddToDestroyedResources` calls
+`FMythicGatherRules::CanGather(GetEquippedToolProbe(PlayerController), ResourceISM->RequiredToolTag)` and returns
+early on a fail. And `RequiredToolTag` is not `None` everywhere — it is authored on `ISMC_Trees_Ancient` and
+`ISMC_Rocks_Rich`. It is `None` on the tier-0 nodes **on purpose**, because an empty tag always passes; see "Tool
+gating — LIVE" above for why the common nodes are deliberately ungated.
 
 ---
 
