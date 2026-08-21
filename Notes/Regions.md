@@ -168,3 +168,37 @@ budget is floored at 1, so the world never fully empties.
 
 [[Level]] · [[NPC]] · [[Enemies]] · [[Governments]] · [[Crime and Reputation]] ·
 [[Reactions and Status Combos]] · [[Weather and Combat]] · [[Death]]
+
+## The territory grid must match the world — fixed 2026-08-18
+
+`DA_TerritoryGridSettings` drives the world map, the faction territory simulation, and the HUD compass (via
+`MythicWarMap::NormalizedToWorld`). All three read the same grid.
+
+| | value |
+|---|---|
+| GridWidth / GridHeight | 128 x 128 |
+| WorldOrigin | (-63700, -63690) — the island's minimum corner |
+| CellWorldSize | **1000** (was 5000) |
+
+At 5000 the grid covered **640,000** units while IslandMap spans only about **127,500**, so the world sat in the
+first fifth of the grid and every map marker and territory region bunched into the bottom-left corner. At 1000 the
+grid spans -63,700 → +64,300 and matches the island.
+
+**Cell count is unchanged**, so the territory sim costs the same — the cells simply stop covering empty space.
+
+**If the island is ever resized, this asset must be resized with it.** `WorldOrigin` is the bottom-left corner, not
+the centre, and `GridWidth * CellWorldSize` must cover the full span.
+
+### The war map draws faction control, not terrain
+
+`FMythicWarMapStyle::UnclaimedColor` is `FColor(0,0,0,0)` — **transparent by design**. The texture carries faction
+colours and border shading only; the parchment behind it is the widget's own background. Unclaimed land is *meant*
+to read as bare.
+
+So the Map page is a war map ("Powers of the World"), not a topographic one. The island's shape is not drawn
+anywhere — that wants **map artwork**, or a biome underlay.
+
+**The biome layer is the cheap option.** `UMythicTerritoryGrid::GetBiomeAtCell` is pure and lock-free (a
+deterministic function of cell + world seed, so clients need no replication), and biome already drives creature
+spawning, patrol strength, region naming and activity eligibility. Tinting unclaimed cells by biome would make the
+map readable *and* truthful about where wildlife lives. It needs a colour palette, which does not exist yet.

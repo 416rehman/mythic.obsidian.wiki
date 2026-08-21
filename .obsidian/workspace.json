@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Incantations.md",
+                "file": "Notes/Affixes.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Incantations"
+              "title": "Affixes"
             }
           }
         ],
@@ -255,12 +255,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5188c644b6c24194",
+  "active": "5fcdbb56e3414699",
   "lastOpenFiles": [
+    "Notes/Incantations.md",
     "Notes/Menus and HUD.md",
     "Notes/Menus and HUD.md.tmp.1248.4df8bf110d52",
     "Notes/Talent.md",
-    "Notes/Incantations.md",
     "Notes/Incantations.md.tmp.1248.a042b766c3a5",
     "Notes/Talent.md.tmp.1248.703386e33631",
     "Notes/Incantations.md.tmp.1248.b240fbb889b0",

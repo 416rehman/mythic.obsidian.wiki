@@ -14,3 +14,24 @@ This section has 4 slots:
 - Feet
 
 Each of these 4 slots can house a corresponding type of [Item](Notes/Item.md) . The items put in this slot affect the players stats, and some of the items may even have Talents.
+
+## The inventory panel is sized by a HUD grid cell — 2026-08-18
+
+`BP_PCMythic::AddInventoryWidgetToHUD` creates `WBP_Inventory` and adds it as a child of
+`MythicHUDLayout::GetInventorySlot`, which resolves to **`WBP_PlayerHUD:WidgetTree.GridPanel_138.GridSlot_16`**.
+
+That grid cell decides how wide the inventory can be. The grid is **7 equal columns** (`columnFill` all 1), so at
+1920 each column is ~274px.
+
+`InventorySlot` was `column 0, columnSpan 3` = ~823px, while the content needs ~1040. It is now **`columnSpan 4`**
+(~1097px). Column 3 was free — `SupplementarySlot`, which hosts station panels, starts at column 4.
+
+**A `SizeBox` inside `WBP_Inventory` cannot fix this** — a SizeBox only sets *desired* size and a grid column never
+allots more than its share. Change the span on the HUD grid instead.
+
+Widening it revealed two things that had been clipped off-panel: the tab labelled "R" is **Resources**, and a
+fourth tab, **Exploration**, was invisible entirely. The tabs are Equipment / Consumables / Resources /
+Exploration.
+
+The panel itself now has a background plate (`PanelPlate`, added 2026-08-18). Before that it had none at all, and
+the green and red debug cubes in the level showed straight through the Accessories and Tools areas.

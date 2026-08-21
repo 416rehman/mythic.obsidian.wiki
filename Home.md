@@ -30,9 +30,9 @@ This wiki serves as the Game Design Document for this project.
  - [[Item]]
  - [[Level]]
  - [[Loot]]
- - [[Menus and HUD]]
  - [[Mythic Items]]
  - [[NPC]]
+ - [[Performance Architecture]]
  - [[Proficiencies]]
  - [[Reactions and Status Combos]]
  - [[Regions]]
@@ -46,6 +46,7 @@ This wiki serves as the Game Design Document for this project.
  - [[Unreal Systems]]
  - [[Weather and Combat]]
  - [[Wishlist]]
+ - [[World Lighting and Fog]]
 
 
 ## Drawings

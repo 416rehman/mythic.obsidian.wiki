@@ -791,3 +791,33 @@ These were originally sketched as a skill-point tree. There are no skill points 
 | **Weatherwitch** | Perform a 20-second ritual to shift LOCAL weather one step (Clear ↔ Overcast ↔ Rain, or Clear ↔ Snow) within 300m for 10 minutes. Costs 60 Resolve plus reagents. |
 | **Effigy** | Place a camp effigy that stores up to 120 Resolve donated by any player and lets any party member draw from it (10 Resolve per draw, 5s each). |
 | **Blood Pact** | Instantly restore a fallen party member to 40% Health at any range within the region, bypassing revive timers entirely. No cooldown. |
+
+## Milestones exist in data but not on screen — 2026-08-18
+
+`UProficiencyDefinition::KeyMilestones` is an array of `FMilestone` (Icon, Name, Rewards), and every track has
+milestones authored — Alchemy has Mixer / Toxicologist / Grand Alchemist, Construction has Builder / Wright /
+Keepwarden, and so on.
+
+**FIXED 2026-08-18.** The page now shows a fourth column: `Next: <name>  (Lv N)`, or "All milestones earned".
+
+`FProficiencySummary` gained `NextMilestoneName` and `NextMilestoneLevel`, filled in
+`UProficiencyComponent::GetSummary` by walking the generated `Track` forward from the current level to the first
+entry that carries a name. The summary is all the page ever receives, so the data had to travel there — the page
+cannot reach the definition itself.
+
+Still missing: **what a milestone grants**. The column names the milestone but not its reward, and nine of twelve
+tracks have no rewards authored anyway.
+
+### Test data cleaned out — 2026-08-18
+
+`Combat`, `Mining` and `Woodcutting` were identical copies of the same placeholder set: four milestones named
+**"Joe Mama"**, icons pointing at `/Engine/EditorMaterials/Anchor` and an **IES light profile**, and combat
+rewards (LifeOnKill, Fly) sitting on gathering tracks.
+
+Engine *editor* assets referenced from game content do not cook, so this was a packaging failure as well as joke
+text. Real progressions were authored and icons repointed at a project texture. All twelve tracks now have zero
+`/Engine/` references.
+
+**Rewards were left as authored.** Mining and Woodcutting still grant LifeOnKill and Fly, which is wrong, but only
+15 reward assets exist and none suit a gathering milestone — that needs new reward assets, not a rename. Nine of
+twelve tracks have milestones with no rewards at all.

@@ -104,6 +104,17 @@ Backfires, or Unpredictable — and it checks the verb's aim first, because a ve
 modifier decides the answer on its own. It is worked out, never authored per combination, because 1,105
 combinations cannot be hand-written.
 
+### The page, at rest (round-4 item 10)
+
+The Witchcraft tab opens calm, not in an error state. "Pick one word of each kind." is guidance in Subtle ink —
+the Weave button is disabled until a weave is complete, so the player can never have tried and failed at it;
+the red is kept for a real refusal (not enough Resolve, a duplicate, no free slot), which only exists after a
+choice. Resolve is a gauge in the header right — the kit bar (`WBP_MythicBar`, 200×8) filled by what is SPENT
+beside "Resolve  0 / 10", so a full bar means nothing left to weave with. Each column header carries a "Cost"
+sub-label and the numbers sit in the kit's value ink, not amber. The woven list has a heading ("Your weavings")
+and the kit empty-state block (ring sigil, "Nothing woven yet", the one-line hint) instead of a grey sentence
+over a void; `FMythicUIStyle::ShowEmptyState` shows and hides it.
+
 ### What the reveal actually says
 
 Until a weave has fired once, the row reads **"Not yet spoken."** and nothing else. No hint, no warning,

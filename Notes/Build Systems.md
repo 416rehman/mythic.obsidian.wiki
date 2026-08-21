@@ -3,12 +3,12 @@
 # Build Systems — the canonical list
 
 **This is the complete list. Do not add systems.** Every build-crafting idea must fit into one
-of these six. If something does not fit, it belongs inside one of them, not beside them.
+of these **seven**. If something does not fit, it belongs inside one of them, not beside them.
 
 | # | System | What it is | How you get it |
 |---|---|---|---|
 | 1 | **[[Ability|Abilities]]** (actions) | Q/E actives with cooldowns. Instant or over time. 2 equipped. | Quests, tomes, proficiency milestones |
-| 2 | **[[Rune|Runes]]** | Static always-on passives you slot. Up to 4 slots. | Earned; slots from proficiency milestones and quests |
+| 2 | **[[Rune|Runes]]** | **Passive abilities.** A rule the player causes, at a moment they can name: a trigger they produce on purpose, a gate they can read off their own body or off the sky, and a payload that changes *what happens* rather than *how much*. Up to 4 slots, swapped freely. **Not stat boosters.** | **Permanent unlocks, gated behind tags.** Earn one once by a named deed and it is yours forever; slots come from proficiency milestones and quests |
 | 3 | **[[Talent|Talents]]** | Passives innate to high-rarity weapons. You do not choose them — you find the weapon. | Drops |
 | 4 | **[[Affixes]]** | Rolled modifiers on items, with named tiers. Includes what gems grant when socketed. | Drops and crafting |
 | 5 | **[[Proficiencies\|Proficiency unlocks]]** | Milestone rewards on the 12 skill tracks. Slots, capabilities, recipes, attribute growth. | Doing the activity |
@@ -24,7 +24,8 @@ These words get used, so here is where each one actually lives:
 | Word | Where it lives |
 |---|---|
 | Skills | **[[Proficiencies]]**. There is no skill system and no skill points. |
-| Perks | **[[Rune|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, which is a naming debt, not a second system. |
+| Perks | **[[Rune|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, `UMythicPerkDefinition` and `UnlockedPoolPerks`, which is a naming debt, not a second system. |
+| Stat-booster runes | **Cut, 2026-08-20, by owner direction.** All 98 of the old rune and perk definitions are retired. A rune that only moves a number is not a rune. If a rune moves a number at all, that number must be **gated** by a condition the player controls, **converted** — paid for by something else going away — or **scaled** to the blow that caused it. |
 | Gems, sockets, runewords | **Affixes.** A gem grants an affix when socketed. |
 | Skill points, skill tree | Does not exist. Proficiency milestones do this job. |
 | Player level | A derived readout of proficiency progress. **Unlocks nothing.** See [[Level]]. |
@@ -39,7 +40,10 @@ it?" and "how much control do I have over it?":
 
 - **Incantations** — you author them yourself. Total control, but the result is hidden until you try it.
 - **Abilities** — you choose, 2 at a time. Highest control.
-- **Runes** — you choose, 4 at a time. High control.
+- **Runes** — you earn them one at a time by doing a named thing, then choose 4 of everything you
+  have earned. Highest control of all, because the unlock is permanent and the loadout is free to
+  swap. Four slots stay a real decision only because runes are rules rather than numbers: two
+  numbers on the same axis just add, but two rules that fire on the same moment compete for it.
 - **Proficiency unlocks** — you earn by playing. Medium control, you pick what to do.
 - **Affixes** — random, but you can craft and reroll. Low control, high volume.
 - **Talents** — random, tied to a weapon you found. Low control.
@@ -60,6 +64,9 @@ harder to read.
 in C++ is dead weight and should be removed. Remove set references from docs on sight.
 
 **Skill points and skill trees are cut.** Proficiency milestones do that job.
+
+**Stat-booster runes are cut.** See the table above. Full design in
+`Docs/Design/RUNE_SYSTEM_SPEC.md` — read its §10 corrections first.
 
 ## Related
 

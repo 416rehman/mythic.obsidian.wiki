@@ -2,27 +2,94 @@
 
 # Rune
 
-Live since 2026-08-17. **98 runes** authored in `DA_PerkPool_Default` and bound to the player state.
+> ## SUPERSEDED 2026-08-20 — owner direction
+>
+> **Everything below the "What a rune is now" section is the retired stat-booster set.** It is kept
+> only as a record of what was cut. Do not author from it, and do not cite it.
+>
+> The owner's words: *"Most if not all these runes are just stat boosters, we want runes to be
+> passive abilities/effects, not just attribute boosters, so ALL of them have to be redone... Runes
+> are perma unlocks... the unlocks should be gated behind tags."*
+>
+> **Current design: `Docs/Design/RUNE_SYSTEM_SPEC.md`.** Read its §10 corrections first — an
+> adversarial review found five runes that cannot ship as written and four deeds that can never
+> fire. Canonical placement: [[Build Systems]].
+
+---
+
+## What a rune is now
+
+A rune is a **passive ability**: a rule the player causes, at a moment they can name. A trigger they
+produce on purpose, a gate they can read off their own body or off the sky, and a payload that
+changes **what happens** rather than **how much**.
+
+**If a rune moves a number at all, that number must be one of three things:**
+
+- **gated** — behind a condition the player controls,
+- **converted** — paid for by something else going away, or
+- **scaled** — to the blow that caused it, so it never goes obsolete.
+
+An unconditional, unpaid, permanent number is not a rune. The old set scored 84 of 84 failing that
+test, which is why all 98 are retired.
+
+**Two more rules.** No dice: randomness lives in the loot roller, the affix roller and the reaction
+matrix, never in a rune — a rune is a choice you live with for two hundred hours, and a choice
+deserves a rule rather than a lottery ticket. And it must be **perceivable**: you can tell it fired
+without reading a combat log.
+
+### Permanent, tag-gated unlocks
+
+**You earn a rune once, by a named deed, and it is yours forever.** Kill five hundred lesser things
+and you learn how a crowd moves. Die ten times and the tenth one leaves something behind. The deed
+lives on the rune itself, as a tag clause plus stat thresholds, and it costs **zero extra assets**.
+
+Unlocks are **additive and never shrink**. Losing a tag never re-locks a rune, and the earned set
+persists through the save. Once earned, a rune is free to slot and unslot at any time — the
+permanence is in *owning* it, not in *wearing* it.
+
+Locked runes are **shown, not hidden**, with the deed in place of the rule. A locked rune is the
+most motivating row on the screen.
+
+### Slots
+
+Up to **4 slots**, swapped freely. You start with one and earn the other three from
+[[Proficiencies|proficiency]] milestones, quest rewards or tag-unlock rules — never from hitting a
+level. Player level is a derived readout of proficiency progress, not an earned currency, so it does
+not gate core systems. See [[Level]].
+
+| Slot | Earned by | State |
+|---|---|---|
+| 1 | starting | live |
+| 2 | `Achievement.Wanderer` — discover ten places | **unreachable** — gates on `Stat.Discovery`, which nothing records |
+| 3 | `Achievement.Slayer` — prove yourself in a fight | live |
+| 4 | `Achievement.Smith` — craft fifty things | **unreachable** — gates on `Stat.Item.Crafted`, which nothing records |
+
+**A player has two slots today, not four.** The rules exist and the counters behind two of them were
+never written. Two lines of code stand between this and the slot pressure the whole design assumes.
+That is work item S0 in the spec and it goes first.
+
+Explore, fight, build. Do only one of the three and you stop short, so the rune loadout pulls you
+across systems instead of down one.
+
+### Why four slots stays a decision
+
+Ninety-eight additive stat runes collapse into one correct loadout, because numbers on the same axis
+just add — the audit measured critical damage stacking to +4.15 across seven sources. Rules cannot
+collapse that way, because **two rules that fire on the same moment compete for that moment**. You
+cannot wear two answers to "the opening blow" and feel both. Some pairs are built to make each other
+*worse*, on purpose: drag a pack toward you and they end up facing you, so the rune that only pays
+from behind stops paying.
+
+---
+
+## RETIRED BELOW — the stat-booster set, kept as a record
+
+*Nothing past this line is current. See the banner at the top.*
+
+### The old framing
 
 A rune is a static, always-on passive. You slot it into one of up to **4 slots**. No tree, no
 ranks, no points. Just which rune sits in which slot.
-
-**You start with one slot and earn the other three.** Slots come from [[Proficiencies|proficiency]]
-milestones, quest rewards, or tag-unlock rules — never from hitting a level. Player level is a
-derived readout of proficiency progress, not an earned currency, so it does not gate core
-systems. See [[Level]].
-
-**Shipped now (2026-08-18).** The three earned slots are tag-unlock rules, one per kind of play:
-
-| Slot | Earned by |
-|---|---|
-| 2 | `Achievement.Wanderer` — discover ten places |
-| 3 | `Achievement.Slayer` — prove yourself in a fight |
-| 4 | `Achievement.Smith` — craft fifty things |
-
-Explore, fight, build. Do only one of the three and you stop at two slots, so the rune loadout pulls
-you across systems instead of down one. Until this was wired, **nothing anywhere granted a slot** —
-every player was stuck on one, choosing from a pool of 98.
 
 Specific runes are earned the same way: a rune has to be unlocked into your pool before you can
 slot it.
@@ -99,11 +166,14 @@ be weaker in a fight to progress faster. That trade is the point.
 
 ---
 
-## Reactive designs, not yet built
+## Reactive designs — the "needs code" table is obsolete
 
-These are stronger than flat modifiers because they pay off when something happens. Most need a
-trigger or a stacking counter rather than a plain infinite effect, so they need code — worth
-building, because triggered passives are where build identity comes from.
+**The trigger system has landed.** `FMythicTriggerSpec` + `UGA_TriggeredAffix` ship thirteen verbs
+and a full gate set, and `UMythicPerkComponent::ApplyPerkPayload` already grants one triggered
+ability per authored spec with its own trigger event. Everything below that was blocked on "needs
+code" is now one row of data — and most of it is retired anyway for failing the no-flat-number rule.
+
+Kept as a record of the shape:
 
 | Name | Effect |
 |---|---|
@@ -194,9 +264,18 @@ tank server frame time in this codebase — do not do it.
 ## Implementation
 
 - Pool: `/Game/Mythic/Progression/Perks/DA_PerkPool_Default`, bound to the rune component on
-  `BP_PSMythic`.
-- Each payload is an **infinite** effect with **fixed** magnitudes. No SetByCaller.
+  `BP_PSMythic`. It references all 98 retired definitions and must be rewritten wholesale.
+- The definitions themselves are in **four** folders, not one: 80 `DA_Rune_*` in
+  `Content/Mythic/Progression/Runes/`, 66 `GE_Rune_*` in `Content/Mythic/GAS/Runes/`, 14 `GA_Rune_*`
+  in `Content/Mythic/GAS/Runes/Procs/`, 18 `DA_Perk_*` in `Content/Mythic/Progression/Perks/` and 18
+  `GE_Perk_*` in `Content/Mythic/GAS/Perks/`.
+- A passive payload is an **infinite** effect with **fixed** magnitudes. No SetByCaller.
 - Chance attributes clamp to 0–1, so on-hit chances are written as fractions.
+- **Retiring a rune keeps its tag.** All 80 `Rune.*` tags stay registered in
+  `DefaultGameplayTags.ini` — an unregistered tag in a `SaveGame` array deserialises as `None`, and a
+  `None` slot entry is a row the UI has to special-case. Cheaper to keep the string.
+- **Do not map old runes to new ones.** There is no correct mapping from "+15% Burn Chance" to "kill
+  something burning and the fire spreads". Prune the orphaned slot and let the player choose again.
 
 **Naming debt:** the C++ is still called `UMythicPerkComponent` with `Perk.*` tags, and the assets
 are still under `.../Perks/`. That is one system with an old name, not two systems. Renaming the
@@ -204,17 +283,36 @@ tags needs redirects, so it is a deliberate job rather than a free change.
 
 ## Still missing
 
-- No rune icons.
-- No rune selection UI. Runes work, but you can only reach them from code right now.
+- **No rune icons.** The replacement set is 23 textures — full-colour carved stone with molten light
+  in the cut, not white silhouette masks. One line in `RuneRow_SetMark` currently multiplies the icon
+  by the kit's ink brown and has to stop.
+- **The rune screen cannot describe a rune that is not a stat.** Every row is built from
+  `SummariseEffectPlain(PassiveEffect)`, a function that summarises attribute modifiers and can
+  therefore only ever describe attribute modifiers. Ship a behaviour-based set against that code and
+  eighteen of twenty-three rows go blank.
+- **The screen cannot say "not earned".** A refusal comes back as `PerkNotInPool`, so a locked rune
+  and a non-existent rune look identical — and "you have not earned this yet" is the most motivating
+  row on the screen.
+- **No struck-through overridden stats.** Four runes switch a mechanic off entirely (crit chance,
+  dodge chance, health regen, Resolve). The character page has no way to show you that your crit
+  chance is now zero. That affordance is not optional; the keystone tier depends on it.
 
 
 ---
 
-## Full catalogue
+## Full catalogue — RETIRED
 
-Runes are static passives you slot. Up to 4. Most of these carry a real downside — that is deliberate, because a rune with no cost is not a choice.
+**All of the below is cut.** Kept only so the wave-4 shortlist has a source rather than a blank page.
 
-**105 designs. 66 can be authored with the systems that exist today; 39 need new code.** "Needs code" means a plain attribute modifier cannot express it — usually a trigger, a stacking counter, or a conditional.
+The failure is visible in the table itself: nearly every row is a list of attribute deltas. "+60
+Armor, +2.0 HealthRegenRate, OutgoingDamageMultiplier −0.20" is a spreadsheet entry, not a rule a
+player tells someone about. A downside attached to a number does not make it a choice — it makes it
+a number with a smaller number next to it.
+
+The handful worth revisiting first are the ones that switch a mechanic **off** rather than trading
+one number for another: Algiz (you can no longer dodge), Sowilo (you can never critically hit),
+Kenaz / Laguz / Isa / Uruz (you can no longer apply one status, in exchange for another). Those are
+rules. The rest are arithmetic.
 
 | Name | Effect | Build | Works with | Status |
 |---|---|---|---|---|
