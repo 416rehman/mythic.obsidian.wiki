@@ -46,7 +46,7 @@ it?" and "how much control do I have over it?":
   numbers on the same axis just add, but two rules that fire on the same moment compete for it.
 - **Proficiency unlocks** — you earn by playing. Medium control, you pick what to do.
 - **Affixes** — random, but you can craft and reroll. Low control, high volume.
-- **Talents** — random, tied to a weapon you found. Low control.
+- **Talents** — random, tied to an item you found. Low control.
 - **Mythics** — random and rare, but each is a known named target you can chase. Low control,
   high intent.
 
