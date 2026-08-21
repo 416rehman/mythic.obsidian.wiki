@@ -80,9 +80,11 @@ not gate core systems. See [[Level]].
 never written. Two lines of code stand between this and the slot pressure the whole design assumes,
 and that work goes first.
 
-**NEEDS REVIEW.** `DA_Ach_Slayer` thresholds `Stat.Kill.Generic`, and `Stat.Kill.Generic` is listed
-among the dead counters in `Docs/Design/VERIFIED_STATE.md`. Either slot 3 is not live either, or
-that counter has since been wired. Unverified — check the ledger before relying on this row.
+*Resolved 2026-08-20 (final sweep). `DA_Ach_Slayer` thresholds `Stat.Kill.Generic`, which
+`Docs/Design/VERIFIED_STATE.md` lists among the dead counters — but that list is stale. The counter is
+recorded at `MythicStatLedgerComponent.cpp:204` from a `GAS.Event.Kill` handler, and the event is really
+raised on a lethal blow (`MythicAttributeSet_Life.cpp:209`). Slot 3 is live. See the call-site table in
+[[Unlocks]].*
 
 Explore, fight, build. Do only one of the three and you stop short, so the rune loadout pulls you
 across systems instead of down one.
@@ -180,7 +182,7 @@ elemental elites at you, and a lot after that.
 | Windrunner | +15% sprint speed, +20% stamina cost reduction |
 | Quickened | +12% cooldown reduction |
 | Treasure Hunter | +20% rarity find, +15% quantity find |
-| Scholar | +25% [[Proficiencies|proficiency]] XP |
+| Scholar | +25% [[Proficiencies\|proficiency]] XP |
 | Attuned | +3 Resolve |
 
 These are the agency picks. With only 4 slots, taking Treasure Hunter or Scholar means choosing to

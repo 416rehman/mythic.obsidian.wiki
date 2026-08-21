@@ -104,12 +104,20 @@ fast-travel node. Milestones also emit no gameplay tags, so they cannot drive an
 You start with **one rune slot** (`UMythicPerkComponent::StartingPerkSlots` = 1, cap `MaxPerkSlots` = 4) and a
 small starting ability set, so nothing is empty on a fresh character. Everything after that is earned by playing.
 
-**NEEDS REVIEW — the earned slots may all be unreachable.** Every slot rule chains through an achievement, and
-each of those achievements rests on a `Stat.*` counter that has no `RecordStat` call site: RuneSlot2 ←
-Achievement.Wanderer ← `Stat.Discovery`; RuneSlot3 ← Achievement.Slayer ← `Stat.Kill.Generic`; RuneSlot4 ←
-Achievement.Smith ← `Stat.Item.Crafted`; SkillSlot2 ← Achievement.BossHunter ← `Stat.Kill.Boss`.
-`Docs/Design/VERIFIED_STATE.md` records two of the four rune sockets as reachable; which chain supplies the
-second reachable socket is unverified here.
+**Half the earned slots are unreachable.** Every slot rule chains through an achievement, and each of those
+achievements rests on a `Stat.*` counter:
+
+| Rule | Chain | Reachable? |
+|---|---|---|
+| RuneSlot2 | Achievement.Wanderer ← `Stat.Discovery` | **no** — no `RecordStat` call site anywhere |
+| RuneSlot3 | Achievement.Slayer ← `Stat.Kill.Generic` | yes — recorded at `MythicStatLedgerComponent.cpp:204` |
+| RuneSlot4 | Achievement.Smith ← `Stat.Item.Crafted` | **no** — no `RecordStat` call site anywhere |
+| SkillSlot2 | Achievement.BossHunter ← `Stat.Kill.Boss` | yes — recorded at `MythicStatLedgerComponent.cpp:220` |
+
+So a player reaches **two of the four rune sockets** (slot 1 by starting, slot 3 by killing) and does get the
+second ability slot. That matches `Docs/Design/VERIFIED_STATE.md`'s "only two are reachable", though not its
+dead-counter list, which still names `Kill.Generic` and `Kill.Boss` as never recorded. The counter audit and
+its call sites live in [[Unlocks]].
 
 Slots only ever go **up**. Grants are monotonic and clamped, so a slot can never be taken back
 and granting the same quest reward twice is harmless.

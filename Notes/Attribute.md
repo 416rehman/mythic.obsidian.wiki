@@ -14,7 +14,7 @@ attribute on one of five sets, moved directly by [[Item|items]], [[Affixes|affix
 | `UMythicAttributeSet_Offense` | Power, DamagePerHit, AttackSpeed, CriticalHitChance, CriticalHitDamage, OutgoingDamageMultiplier, BonusSkillDamage, the six per-weapon-class bonuses (Sword, Axe, Dagger, Hammer, Sickle, Spear), BonusDamageToSuperiorEnemies, IncreasedDamageToEnemiesUnderStatusEffects, and the eight `Apply*OnHitChance` rolls |
 | `UMythicAttributeSet_Defense` | Armor, DodgeChance, IncomingDamageMultiplier, DecreasedDamageFromEnemiesUnderStatusEffects, HealthRegenRate, MaxShield / Shield / ShieldRegenRate, LifePerHit, LifePerKill, six `*Resistance` and six `*Buildup` |
 | `UMythicAttributeSet_Utility` | Resolve, MaxStamina, CurrentStamina, StaminaRegenRate, StaminaCostReduction, CooldownReduction, MaxCooldownReduction, ProficiencyXPBonus, BonusSprintSpeed, ItemRarityFind, ItemQuantityFind |
-| `UMythicAttributeSet_Proficiencies` | Current + Max for each of the 12 [[Proficiencies|proficiency]] tracks, plus OverallXp / OverallXpMax |
+| `UMythicAttributeSet_Proficiencies` | Current + Max for each of the 12 [[Proficiencies\|proficiency]] tracks, plus OverallXp / OverallXpMax |
 
 Names to stop using, and what they actually are:
 
@@ -29,7 +29,7 @@ Names to stop using, and what they actually are:
 | MaximumLife | `MaxHealth` |
 | LifeOnHit / LifeOnKill / LifeRegen | `LifePerHit` / `LifePerKill` / `HealthRegenRate` |
 | The Tools block (PickaxeUseSpeed, ScytheYieldBonus, …) | None of these exist. Gathering speed and yield come from proficiency milestones |
-| [[Talent\|Talents]] / Battlecrys as attribute sources | **Battlecries were cut** — there is no Battlecry system anywhere in code or content, and no `Battlecry` note. The [[Build Systems]] list is the canonical seven |
+| [[Talent\|Talents]] / Battlecrys as attribute sources | Talents are real. **"Battlecry" is the retired *name*, not a cut system** — it is now [[Incantations]], which is build system 7. The word appears nowhere in `Source/Mythic`; search for Witchcraft instead. The [[Build Systems]] list is the canonical seven |
 
 Diminishing returns are real but they are **built into the Armor mitigation curve**, not a global rule
 applied to every attribute. See the Armor section below.

@@ -92,8 +92,15 @@ foreground window, and Windows often refuses a foreground steal from a backgroun
 
 ## Open
 
-`r.AntiAliasingMethod=0` in the `[SystemSettings]` block is None, while the committed config had TSR and the
-settings menu offers an anti-aliasing row that cannot take effect against a SystemSettings write. Owner decision.
+~~`r.AntiAliasingMethod=0` in the `[SystemSettings]` block is None, while the committed config had TSR and the
+settings menu offers an anti-aliasing row that cannot take effect against a SystemSettings write. Owner decision.~~
+
+**Corrected 2026-08-20 — the line is gone.** `r.AntiAliasingMethod` no longer appears anywhere in `Config/`.
+The `[SystemSettings]` block still carries the three-line *comment* about it, so a reader of the ini will think
+the override is present when it is not. Anti-aliasing now falls through to the engine default, which means the
+settings menu's anti-aliasing row is no longer being fought by a SystemSettings write. **NEEDS REVIEW** —
+whether the row actually drives anything was not tested, and the orphaned comment in `DefaultEngine.ini` should
+be removed by whoever owns that file.
 
 See [[Weather and Combat]] for what weather does to gameplay, and [[Performance Architecture]] for the budget these
 settings protect.

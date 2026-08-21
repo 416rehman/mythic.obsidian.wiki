@@ -33,8 +33,12 @@ The following are the sources and the tools required to gather resources from th
 	- **Stone (4 per hit, 100% chance) Common** 
 	- Metal ore (2 per hit, 70% chance) Common
 	- Obsidian ore (1 per hit, 2% chance) Rare
-	- Voidstone (1 per hit, 0.1% chance) Exotic - *Said to be infused with the chaotic energy of the Void*
-	- Dragonstone(1 per hit, 0.1% chance) Exotic - *A mineral said to come from trees that have been touched by the fiery breath of dragons*
+	- Voidstone (1 per hit, 0.1% chance) Mythic - *Said to be infused with the chaotic energy of the Void*
+	- Dragonstone(1 per hit, 0.1% chance) Mythic - *A mineral said to come from trees that have been touched by the fiery breath of dragons*
+
+*Rarity names corrected 2026-08-20: these two rows read "Exotic", which is the retired name for rarity
+index 4. The ladder is Common / Rare / Epic / Legendary / Mythic — see [[Loot]], where the same stale
+name was found on a curve row and cost every Mythic drop in the game.*
 
 ## Foraging
 

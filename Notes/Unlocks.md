@@ -85,6 +85,34 @@ Wanderer, Forager, Smith and Survivor are gated on dead counters, and every rule
 with them. Each needs a `RecordStat` call site at the point the thing happens — that is the fix, not a
 threshold change.
 
+> ### Re-checked against live source — 2026-08-20 (final sweep)
+>
+> **Five of those twelve counters do have a `RecordStat` call site**, so the paragraph above is too
+> pessimistic and `VERIFIED_STATE.md` needs its own pass:
+>
+> | Counter | Call site | Reached by |
+> |---|---|---|
+> | `Stat.Kill.Generic` | `MythicStatLedgerComponent.cpp:204` | `HandleKillEvent`, bound to `GAS.Event.Kill` in `BindGameplayEvents()` |
+> | `Stat.Kill.Boss` | `MythicStatLedgerComponent.cpp:220` | same handler, when the victim carries the Boss tier tag |
+> | `Stat.Death` | `MythicStatLedgerComponent.cpp:225` | `HandleDeathEvent`, bound to `GAS.Event.Death` |
+> | `Stat.Gold.Earned` | `MythicStatLedgerComponent.cpp:286` | the inventory-currency poll |
+> | `Stat.Distance.Traveled` | `MythicStatLedgerComponent.cpp:310` | the distance timer |
+>
+> `GAS.Event.Kill` is genuinely emitted — `MythicAttributeSet_Life.cpp:209` raises it on the killer's ASC
+> on a lethal blow. So **Slayer, Boss Hunter and Survivor are reachable**, and with them `TitleSlayer`,
+> `TitleBossHunter`, `RuneSlot3` and `SkillSlot2`.
+>
+> **The genuinely dead list is seven, not twelve:** `Item.Looted`, `Item.Gathered`, `Item.Crafted`,
+> `Discovery`, `Quest.Completed`, `Deed.Mercy`, `Deed.Violence`. Each is declared in
+> `MythicTags_MetaProgression.cpp` and has no `RecordStat` call anywhere in `Source/Mythic`.
+> That leaves **Wanderer, Forager and Smith** unable to fire, and with them `TitleForager`,
+> `TitleSmith`, `ObsidianSmithing`, `RuneSlot2` and `RuneSlot4`.
+>
+> This also settles the rune-socket question below: reachable sockets are **1 (starting) and 3 (Slayer)**,
+> which is exactly the "two of four" `VERIFIED_STATE.md` reports. **NEEDS REVIEW** — the counter list in
+> `Docs/Design/VERIFIED_STATE.md` still says twelve and should be corrected to seven by whoever owns it.
+> The tables in this note have been left in the twelve-counter form so the discrepancy stays visible.
+
 **Rules** (`DA_UnlockRuleSet_Default`) — each has a real precondition, because an empty one fires once
 immediately. The set holds **nine** rules; this table used to list five. The "Fires?" column follows each rule
 back to its counter.
@@ -101,10 +129,12 @@ back to its counter.
 | RuneSlot4 | Achievement.Smith | one more rune slot | no — same dead counter |
 | SkillSlot2 | Achievement.BossHunter | the second ability slot (E) | no — same dead counter |
 
-**NEEDS REVIEW.** `Docs/Design/VERIFIED_STATE.md` records two of the four rune sockets as reachable and names
-RuneSlot2 and RuneSlot4 as the dead-gated pair. Reading the rule assets, RuneSlot3's precondition is
-Achievement.Slayer, whose counter is also on the never-recorded list — so which chain supplies the second
-reachable socket is unverified. Resolve against the live editor before relying on either number.
+**Resolved 2026-08-20 (final sweep).** `Docs/Design/VERIFIED_STATE.md` records two of the four rune sockets
+as reachable and names RuneSlot2 and RuneSlot4 as the dead-gated pair. That is right, and the second
+reachable socket is **slot 3**: `Stat.Kill.Generic` *is* recorded (see the call-site table above), so
+Achievement.Slayer fires and RuneSlot3 with it. `SkillSlot2` likewise fires, via Achievement.BossHunter.
+The three "no — same dead counter" cells for RuneSlot3, SkillSlot2 and TitleSlayer/TitleBossHunter are
+therefore wrong; they are kept above only to show what the twelve-counter list implied.
 
 **Titles** (`DA_TitleRegistry_Default`) — the Slayer, the Boss Hunter, the Exalted, the Forager, the Smith, each
 with flavour.

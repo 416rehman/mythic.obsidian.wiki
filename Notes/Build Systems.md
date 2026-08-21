@@ -7,12 +7,12 @@ of these **seven**. If something does not fit, it belongs inside one of them, no
 
 | # | System | What it is | How you get it |
 |---|---|---|---|
-| 1 | **[[Ability|Abilities]]** (actions) | Q/E actives with cooldowns. Instant or over time. 2 equipped. | Quests, tomes, proficiency milestones |
-| 2 | **[[Rune|Runes]]** | **Passive abilities.** A rule the player causes, at a moment they can name: a trigger they produce on purpose, a gate they can read off their own body or off the sky, and a payload that changes *what happens* rather than *how much*. Up to 4 slots, swapped freely. **Not stat boosters.** | **Permanent unlocks, gated behind tags.** Earn one once by a named deed and it is yours forever; slots come from proficiency milestones and quests |
-| 3 | **[[Talent|Talents]]** | Passives innate to a high-rarity item. You do not choose them — you find the item. Rare, Epic and Legendary roll one; Mythic rolls two; Common rolls none. Weapons draw from `TalentPool_Default`; armour, jewellery and tools each draw from their own slot pool. | Drops |
+| 1 | **[[Ability\|Abilities]]** (actions) | Q/E actives with cooldowns. Instant or over time. 2 equipped. | Quests, tomes, proficiency milestones |
+| 2 | **[[Rune\|Runes]]** | **Passive abilities.** A rule the player causes, at a moment they can name: a trigger they produce on purpose, a gate they can read off their own body or off the sky, and a payload that changes *what happens* rather than *how much*. Up to 4 slots, swapped freely. **Not stat boosters.** | **Permanent unlocks, gated behind tags.** Earn one once by a named deed and it is yours forever; slots come from proficiency milestones and quests |
+| 3 | **[[Talent\|Talents]]** | Passives innate to a high-rarity item. You do not choose them — you find the item. Rare, Epic and Legendary roll one; Mythic rolls two; Common rolls none. Weapons draw from `TalentPool_Default`; armour, jewellery and tools each draw from their own slot pool. | Drops |
 | 4 | **[[Affixes]]** | Rolled modifiers on items, with named tiers. Includes what gems grant when socketed. | Drops and crafting |
-| 5 | **[[Proficiencies\|Proficiency unlocks]]** | Milestone rewards on the 12 skill tracks. Slots, capabilities, recipes, attribute growth. | Doing the activity |
-| 6 | **Mythic items** | Named top-rarity items. Each carries a guaranteed **unique talent** found on no other item. | Rare drops |
+| 5 | **[[Proficiencies\|Proficiency unlocks]]** | Milestone rewards on the 12 proficiency tracks — the tracks *are* the skill system, there is no second one. Attribute growth is what a milestone can actually grant today; slots, recipes and titles are design and are granted in the build by tag-unlock rules instead. See [[Unlocks]]. | Doing the activity |
+| 6 | **[[Mythic Items\|Mythic items]]** | Named top-rarity items. Each carries a guaranteed **unique talent** found on no other item. | Rare drops |
 | 7 | **[[Incantations]]** | Player-authored spells. Combine an Event word + a Modifier word + an Effect word, each costing Resolve. Effect hidden until first use; some combinations are traps. | Ancient Tomes, Shrines, loot |
 
 ---
@@ -24,7 +24,7 @@ These words get used, so here is where each one actually lives:
 | Word | Where it lives |
 |---|---|
 | Skills | **[[Proficiencies]]**. There is no skill system and no skill points. |
-| Perks | **[[Rune|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, `UMythicPerkDefinition` and `UnlockedPoolPerks`, which is a naming debt, not a second system. |
+| Perks | **[[Rune\|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, `UMythicPerkDefinition` and `UnlockedPoolPerks`, which is a naming debt, not a second system. |
 | Stat-booster runes | **Cut, 2026-08-20, by owner direction.** All 98 of the old definitions are retired — that is 80 `DA_Rune_*` plus 18 legacy `DA_Perk_*`, not 98 runes. A rune that only moves a number is not a rune. If a rune moves a number at all, that number must be **gated** by a condition the player controls, **converted** — paid for by something else going away — or **scaled** to the blow that caused it. The replacement set is **210 runes in seven families of thirty** — see [[Rune]]. |
 | Gems, sockets, runewords | **Affixes.** A gem grants an affix when socketed. |
 | Skill points, skill tree | Does not exist. Proficiency milestones do this job. |

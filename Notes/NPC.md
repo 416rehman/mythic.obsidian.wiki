@@ -276,7 +276,8 @@ The row is gone now.
 Rune slots do **not** come from a quest, and they do not come from player level either. They are
 `FMythicAchievementCondition` unlocks: `DA_Unlock_RuneSlot2` gates on the `Stat.Discovery` counter
 and `DA_Unlock_RuneSlot4` on `Stat.Item.Crafted`. **Neither counter has a `RecordStat` call site**,
-so of the four designed sockets only two are reachable in the build. If runes are meant to be a
+so of the four designed sockets only two are reachable in the build — slot 1 by starting and slot 3
+via Achievement.Slayer, whose `Stat.Kill.Generic` counter *is* recorded. If runes are meant to be a
 quest reward from anyone, that is a design decision nobody has made — do not read it into this
 table. See [[Rune]] and [[Unlocks]].
 
