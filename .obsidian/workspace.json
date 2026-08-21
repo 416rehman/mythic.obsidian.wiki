@@ -160,8 +160,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -258,9 +257,13 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/Resource.md",
+    "Notes/Attribute.md",
+    "Notes/World Lighting and Fog.md",
+    "Notes/Build Systems.md",
+    "Notes/Rune.md",
     "Notes/Build Systems.md.tmp.496.835953871fde",
     "Notes/Resource.md.tmp.496.86fde5b17354",
-    "Notes/Rune.md",
     "Notes/Resource.md.tmp.496.9aedbed5ae46",
     "Notes/Attribute.md.tmp.496.d9b3dbaa8930",
     "Notes/World Lighting and Fog.md.tmp.496.52b08149e424",
@@ -269,7 +272,6 @@
     "Notes/Level.md.tmp.496.f72aa5d881cf",
     "Notes/Rune.md.tmp.496.17801296d0b1",
     "Notes/Unlocks.md.tmp.496.5df501ba7e52",
-    "Notes/Unlocks.md.tmp.496.9f76dd68b48f",
     "Notes/Affixes.md",
     "Notes/Incantations.md",
     "Notes/Menus and HUD.md",
@@ -280,11 +282,9 @@
     "Notes/Trading.md",
     "Notes/Crime and Reputation.md",
     "Notes/Loot.md",
-    "Notes/Attribute.md",
     "Notes/Ability.md",
     "Notes/Proficiencies.md",
     "Notes/Mythic Items.md",
-    "Notes/Build Systems.md",
     "Notes/Regions.md",
     "Notes/NPC.md",
     "Notes/Reactions and Status Combos.md",
@@ -294,7 +294,6 @@
     "Drawings/_Inventory.md",
     "Drawings/_Leveling.svg",
     "Drawings/_WeaponCrafting.md",
-    "Drawings/_GearItem.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_World.svg",
     "Drawings/_AI.svg",
