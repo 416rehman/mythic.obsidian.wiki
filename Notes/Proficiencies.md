@@ -13,6 +13,14 @@ You get better at a thing by doing it. The track then hands you something for it
 - recipes,
 - and titles.
 
+**Reality check, 2026-08-20.** Only the first of those four is buildable today. `FMilestone::Rewards` is a
+`TArray<URewardBase*>`, and exactly seven `URewardBase` subclasses exist: `UAttributeReward`, `UAbilityReward`,
+`UItemReward`, `ULootReward`, `UXPReward`, `URenownReward`, `UParagonXpReward`. **There is no reward class that
+grants a slot, a recipe or a title**, so "milestone grants a rune slot / an ability slot / fast travel" is
+design, not wiring. [[Unlocks]] says the same thing from the other side: milestones emit no tags, so they cannot
+drive an unlock rule either. Rune slot 2-4 and the second ability slot are granted today by tag-unlock rules
+(`DA_Unlock_RuneSlot2/3/4`, `DA_Unlock_SkillSlot2`), not by any milestone.
+
 Nothing here is bought with a currency and nothing is gated on player [[Level|level]]. Level is
 a derived readout of these tracks, so gating on it would be circular.
 
@@ -660,7 +668,13 @@ activity. There are no skill points and nothing is gated on player level.
 
 ### Capability unlocks
 
-These were originally sketched as a skill-point tree. There are no skill points — each is a milestone reward on the track that matches the activity.
+These were originally sketched as a skill-point tree. There are no skill points — each is a milestone reward on
+the track that matches the activity.
+
+**Corrected 2026-08-20:** the group headings below are *themes*, not tracks. Only Craftsman (= Crafting),
+Survival, Social/Trading (= Trading) and Combat utility map onto a real proficiency. **Backpack, Beastmastery,
+Exploration, Homestead, Slots, Travel and Witchcraft are not tracks** — there are twelve tracks and those seven
+are not among them. NEEDS REVIEW: which existing track each of those groups hangs off is unassigned.
 
 **Backpack**
 
@@ -750,12 +764,12 @@ These were originally sketched as a skill-point tree. There are no skill points 
 | **Juggler** | Hotbar capacity 4 → 6 consumable/utility slots. |
 | **Quartermaster** | Hotbar capacity 6 → 8. |
 | **Multitasker** | Grants the second active ability slot (E). Calls the existing UMythicSkillLoadoutComponent::ServerGrantSkillSlot / sets bSecondSlotGranted — a fresh character has Q only. |
-| **Focused Mind** | Grants perk slot 2 (calls the existing UMythicPerkComponent::ServerGrantPerkSlot; MaxPerkSlots is already 4, none are currently granted). |
-| **Adaptable** | Grants perk slot 3. |
-| **Polymath** | Grants perk slot 4 (the cap). |
-| **Rune-Obsessed** | Grants character rune slot 2 (runes are character-worn passive stones, distinct from weapon gem sockets). Base character has 1 rune slot. |
+| **Focused Mind** | **SUPERSEDED — duplicate of Rune-Obsessed.** There are no Perks; `UMythicPerkComponent::ServerGrantPerkSlot` grants a *rune* slot, so "perk slot 2" and "rune slot 2" were always the same grant under two names. |
+| **Adaptable** | **SUPERSEDED — duplicate of Rune-Runner** (rune slot 3). |
+| **Polymath** | **SUPERSEDED — duplicate of Historian** (rune slot 4, the cap). |
+| **Rune-Obsessed** | Grants character rune slot 2 (runes are character-worn passive stones, distinct from weapon gem sockets). Base character has 1 rune slot (`StartingPerkSlots` = 1). |
 | **Rune-Runner** | Grants character rune slot 3. |
-| **Historian** | Grants character rune slot 4 and lets you read the inscription on unidentified runes before socketing them. |
+| **Historian** | Grants character rune slot 4 — the cap (`MaxPerkSlots` = 4) — and lets you read the inscription on unidentified runes before socketing them. |
 | **Jeweler's Loupe** | Unsocket gems and runes without destroying them (currently ServerUnsocketGem consumes the gem). 30s channel, must be at a bench or campfire. |
 | **Aspect Bearer** | Grants a second AspectSlotFragment imprint: you may carry two Legendary Aspects simultaneously (one weapon, one armour). |
 

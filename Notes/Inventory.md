@@ -20,7 +20,7 @@ armour half. `DA_InvProfile_Player` carries **five** equipment slot groups:
 The armour group is the four gear slots the old text described —
 `Itemization.Type.Equipment.Gear.{Head, Chest, Legs, Feet}`. Beside them the item type tree also
 registers `Weapon.{Sword, Axe, Spear, Daggers, Sickle, Hammer}`, `Tool.{Pickaxe, Axe, Shovel,
-Scythe}`, `Accessory.{Ring, Necklace, Amulet, Bracelet}` and `Artifact`.
+Sickle}`, `Accessory.{Ring, Necklace, Amulet, Bracelet}` and `Artifact`.
 
 Each group houses a corresponding type of [[Item]]. What you equip affects your stats, and
 high-rarity gear may also carry a [[Talent]].
@@ -40,8 +40,14 @@ That grid cell decides how wide the inventory can be. The grid is **7 equal colu
 allots more than its share. Change the span on the HUD grid instead.
 
 Widening it revealed two things that had been clipped off-panel: the tab labelled "R" is **Resources**, and a
-fourth tab, **Exploration**, was invisible entirely. The tabs are Equipment / Consumables / Resources /
-Exploration.
+fourth tab, **Exploration**, was invisible entirely. The tabs observed on screen were Equipment / Consumables /
+Resources / Exploration.
+
+**Stale count, corrected 2026-08-20.** `DA_InvProfile_Player` defines **five** backpack groups, not four:
+`Inventory.Group.Inv.{Equipment, Consumables, Resources, Exploration, Placables}`, backed by
+`DA_InvSlot_{Equipment, Consumables, Resources, Exploration, Placable}`. **NEEDS REVIEW:** whether the
+Placables tab is drawn and simply was not noticed in the 2026-08-18 pass, or is genuinely missing from
+`WBP_Inventory`, has not been checked on screen.
 
 The panel itself now has a background plate (`PanelPlate`, added 2026-08-18). Before that it had none at all, and
 the green and red debug cubes in the level showed straight through the Accessories and Tools areas.

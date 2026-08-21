@@ -11,9 +11,13 @@
 > passive abilities/effects, not just attribute boosters, so ALL of them have to be redone... Runes
 > are perma unlocks... the unlocks should be gated behind tags."*
 >
-> **Current design: `Docs/Design/RUNE_SYSTEM_SPEC.md`.** Read its §10 corrections first — an
-> adversarial review found five runes that cannot ship as written and four deeds that can never
-> fire. Canonical placement: [[Build Systems]].
+> **Current design: `Docs/Design/RUNES.md`**, with the set itself in `Docs/Design/runes/*.json`
+> (210 runes, seven families of thirty) and the authoring rules in
+> `Docs/Design/RUNE_AUTHORING_CONTRACT.md`. Canonical placement: [[Build Systems]].
+>
+> **`Docs/Design/RUNE_SYSTEM_SPEC.md` is not the current design.** It is an earlier, smaller
+> 23-rune proposal and is itself superseded. Anything below that points at it — or that counts the
+> set in 23s — is reading the wrong document.
 
 ---
 
@@ -29,8 +33,14 @@ changes **what happens** rather than **how much**.
 - **converted** — paid for by something else going away, or
 - **scaled** — to the blow that caused it, so it never goes obsolete.
 
-An unconditional, unpaid, permanent number is not a rune. The old set scored 84 of 84 failing that
-test, which is why all 98 are retired.
+An unconditional, unpaid, permanent number is not a rune. The old set failed that test outright,
+which is why all 98 of the old definitions are retired — 80 `DA_Rune_*` plus 18 legacy
+`DA_Perk_*`. **There were never 98 runes.**
+
+**The replacement set is 210 runes**, seven families of thirty:
+`RuneFamily.{Status,Ability,Talent,Item,World,Craft,Body}`. Eight are unlocked from the start.
+Rune tags themselves are **flat** — `Rune.<PascalName>` — and the families live on a separate
+`RuneFamily.*` root. There is no `Rune.Family.*` namespace. See `Docs/Design/RUNES.md`.
 
 **Two more rules.** No dice: randomness lives in the loot roller, the affix roller and the reaction
 matrix, never in a rune — a rune is a choice you live with for two hundred hours, and a choice
@@ -65,8 +75,12 @@ not gate core systems. See [[Level]].
 | 4 | `Achievement.Smith` — craft fifty things | **unreachable** — gates on `Stat.Item.Crafted`, which nothing records |
 
 **A player has two slots today, not four.** The rules exist and the counters behind two of them were
-never written. Two lines of code stand between this and the slot pressure the whole design assumes.
-That is work item S0 in the spec and it goes first.
+never written. Two lines of code stand between this and the slot pressure the whole design assumes,
+and that work goes first.
+
+**NEEDS REVIEW.** `DA_Ach_Slayer` thresholds `Stat.Kill.Generic`, and `Stat.Kill.Generic` is listed
+among the dead counters in `Docs/Design/VERIFIED_STATE.md`. Either slot 3 is not live either, or
+that counter has since been wired. Unverified — check the ledger before relying on this row.
 
 Explore, fight, build. Do only one of the three and you stop short, so the rune loadout pulls you
 across systems instead of down one.
@@ -420,9 +434,4 @@ rules. The rest are arithmetic.
 | **Winterborn** | While Snow is the active weather: +0.25 ApplyFreezeOnHitChance, +0.30 FreezeResistance, +0.15 BonusSprintSpeed. While Clear: -0.15 ApplyFreezeOnHitChance. | Weather specialist — Snow / Shatter setup | Snow already gives freeze x1.15 plus bonus Slow, which chains Deep Freeze into Frozen into a partner's Shatter (x2.00) — the strongest weather-locked  | needs code |
 | **Wulf, the Hunted** | Every enemy counts as Superior-or-higher for your BonusDamageToSuperiorEnemies. In exchange, Normal-tier enemies deal +30% damage to you. | Elite-hunter generalist | Unlocks a whole stat line that is normally dead on trash: GiantSlayer plus BonusDamageToSuperiorEnemies affixes become universal damage, so a boss-hun | needs code |
 | **Yggr, the Long Rot** | Burn, Poison and Bleed you apply last 9s instead of 5s and tick for x0.55 damage (about 1.0x total, delivered slowly). Buildup decay on targets YOU afflicted drops from 6/sec to 3/ | Attrition / multi-target Venomancer | Halved decay is the real prize: it doubles the window in which a partner can arrive and detonate, making it the best support rune for a duo with a slo | needs code |
-| **Yr, the Reaper's Tithe** | LifePerKill no longer heals. Each kill instead grants Shield equal to 2.5 x LifePerKill, up to MaxShield. LifePerHit is unaffected. | Aggressive shield tank | Turns pack clear into a rolling ward - the natural partner to the Hollow Vessel rune (huge shield, tiny health) and to the Culling Field rune, whose m | needs code |
-
-## Related
-
-[[Build Systems]] · [[Talent]] · [[Ability]] · [[Affixes]] · [[Attribute]] ·
-[[Reactions and Status Combos]] · [[Proficiencies]] · [[Level]]
+| **Yr, the Reaper's Tithe** | LifePerKill no longer heals. Each kill instead grants Shield equal to 2.5 x LifePerKill, up to MaxShield. LifePerHit is unaffected. | Aggressive shield tank | Turns pack clear into a rolling ward - the natural partner to 

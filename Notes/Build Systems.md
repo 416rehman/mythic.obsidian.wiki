@@ -25,7 +25,7 @@ These words get used, so here is where each one actually lives:
 |---|---|
 | Skills | **[[Proficiencies]]**. There is no skill system and no skill points. |
 | Perks | **[[Rune|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, `UMythicPerkDefinition` and `UnlockedPoolPerks`, which is a naming debt, not a second system. |
-| Stat-booster runes | **Cut, 2026-08-20, by owner direction.** All 98 of the old rune and perk definitions are retired. A rune that only moves a number is not a rune. If a rune moves a number at all, that number must be **gated** by a condition the player controls, **converted** — paid for by something else going away — or **scaled** to the blow that caused it. |
+| Stat-booster runes | **Cut, 2026-08-20, by owner direction.** All 98 of the old definitions are retired — that is 80 `DA_Rune_*` plus 18 legacy `DA_Perk_*`, not 98 runes. A rune that only moves a number is not a rune. If a rune moves a number at all, that number must be **gated** by a condition the player controls, **converted** — paid for by something else going away — or **scaled** to the blow that caused it. The replacement set is **210 runes in seven families of thirty** — see [[Rune]]. |
 | Gems, sockets, runewords | **Affixes.** A gem grants an affix when socketed. |
 | Skill points, skill tree | Does not exist. Proficiency milestones do this job. |
 | Player level | A derived readout of proficiency progress. **Unlocks nothing.** See [[Level]]. |
@@ -66,7 +66,9 @@ in C++ is dead weight and should be removed. Remove set references from docs on 
 **Skill points and skill trees are cut.** Proficiency milestones do that job.
 
 **Stat-booster runes are cut.** See the table above. Full design in
-`Docs/Design/RUNE_SYSTEM_SPEC.md` — read its §10 corrections first.
+`Docs/Design/RUNES.md`, with the set itself in `Docs/Design/runes/*.json` (210 runes, seven
+families of thirty). `Docs/Design/RUNE_SYSTEM_SPEC.md` is the **earlier 23-rune proposal** and is
+superseded — do not cite it as the current design.
 
 ## Related
 
