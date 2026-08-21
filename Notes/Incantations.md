@@ -263,7 +263,8 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 
 ### Working
 
-- **21 word assets** in `/Game/Mythic/Witchcraft/Words/`, listed in `DA_IncantationLibrary`.
+- **35 word assets** (`INC_*`) in `/Game/Mythic/Witchcraft/Words/`, listed in `DA_IncantationLibrary`, with a
+  matching flat `Witchcraft.Word.<Name>` tag each. *(Was "21 word assets" — the set grew to 35.)*
 - **Grammar resolution.** Three words compose into one `FMythicTriggerSpec` and run on the same proc engine as item
   affixes — no parallel execution path.
 - **`UMythicWitchcraftComponent`** on the player state: known words, woven spells, Resolve budget, server RPCs,
@@ -455,6 +456,16 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 | **HOKORON** | 3 Resolve | +20% ItemRarityFind and +15% ItemQuantityFind. TargetDomain: PlayerOnly. |
 | **KEIZAAL** | 2 Resolve | +25% ProficiencyXPBonus. TargetDomain: PlayerOnly. |
 
+**NEEDS REVIEW — `FAAS` and `AAV` cannot pay out.** They raise `ApplyTerrifyOnHitChance` and
+`ApplyWeakenOnHitChance`, and those two attributes do exist, but there is no `Status.Type.Terrify` and no
+`Status.Type.Weaken` to apply — the appliable set is exactly Bleed, Burn, Freeze, Poison, Slow, Stun.
+`GAS.Debuff.Terrified` and `GAS.Debuff.Weakened` are readable tags with no applier. The worked spell
+**TUUR GOL FAAS — "Rout"** below inherits the same gap. Either the statuses get added or these two words need
+different payloads.
+
+**NEEDS REVIEW — `YOR` names a damage type.** "unmitigated fire" has nothing behind it: `GAS.DamageType` and
+`Damage` are both empty tag roots, so no damage-type taxonomy exists to write against.
+
 ### Worked spells
 
 | Name                                            | Resolve                           | What it does                                                                                                                                                                                                                           |
@@ -499,6 +510,13 @@ CONVENTION FOR needs_new_code IN THIS DOC: false = the word is PURE DATA once th
    - EMythicIncantTargetSet { Self, EventTarget, AlliesInclSelf, AlliesExclSelf, EnemiesInRadius, NearestActorNoFaction, HighestTierEnemy, OwnedCreature } + float Radius.
    - float DurationSeconds (0 = instant); EMythicDurationMode { Fixed, UntilDamaged, Permanent, DoublingOnRefire }.
    -
+
+**NEEDS REVIEW — the text stops here.** Item 3 breaks off mid-list and items 4 onward were never written. Nothing
+in the wiki carries the rest.
+
+**Tag shape is wrong.** This proposes `Witchcraft.Word.Event.Fus` / `.Modifier.Roh` / `.Effect.Da`. The registered
+tags are **flat** — `Witchcraft.Word.<Name>`, 35 of them in `DefaultGameplayTags.ini`, with the word class held on
+the `INC_*` asset rather than in the tag. A gate written against `Witchcraft.Word.Event.*` matches nothing.
 
 ## Related
 

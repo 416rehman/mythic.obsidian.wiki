@@ -1,11 +1,32 @@
 #gameplay 
 When the player dies, some penalty is invoked upon the player.
 
-When the player dies:
-- The backpack, not including the hotbar, is dropped at the location of death. This backpack can be retrieved physically within 30minutes, or the items can be recovered by paying an NPC money.
-- The equipped items and hotbar items are not lost.
-- They lose XP within their level (they do not level down)
-- They lose gold
+## What actually happens (verified 2026-08-20)
+
+**Nothing in your inventory is dropped or lost.** The penalty is a gold stake plus a corpse run.
+
+- A personal **gravestone** spawns at the death site (`AMythicPlayerGravestone`, spawned by
+  `MythicLifeComponent`). It caches a **stake** taken from your carried gold.
+- The stake is **25% of carried gold**, scaled up to ×2 by [[Regions|regional danger]], floored at 10 and
+  capped at your carried total. Even a zero-stake death still drops a marker.
+- The gravestone lives **20 minutes**, then goes. It can be recovered by you **or by a party ally** —
+  a partner can fetch it for you.
+- The gold is only deducted once the stone actually exists, so a failed spawn can never vaporise your
+  wallet.
+- **XP loss is currently switched off.** The mechanism is real — `ApplyDeathPenalty` takes a fraction off
+  your [[Proficiencies|proficiency]] XP and floors it at the current level's XP, so you genuinely cannot
+  level down — but `DeathProficiencyPenaltyFraction=0.0` in `DefaultGame.ini`. Today you lose no XP at all.
+  Read the ini, not the header.
+
+> **Superseded — the original penalty design, kept as history.**
+> Backpack dropping was never built, and the recovery window was 30 minutes rather than the 20 the
+> gravestone actually uses. There is no NPC who sells your items back.
+>
+> - The backpack, not including the hotbar, is dropped at the location of death. This backpack can be retrieved physically within 30minutes, or the items can be recovered by paying an NPC money.
+> - The equipped items and hotbar items are not lost.
+> - They lose XP within their level (they do not level down)
+> - They lose gold
+
 ---
 
 ## Corpses Have Consequences — the E4 triangle (IMPLEMENTED 2026-08-16)
