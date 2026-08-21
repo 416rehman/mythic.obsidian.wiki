@@ -245,15 +245,20 @@ Nobody scripts a hunt. A wolf pack brings down a stag because the numbers say it
 that learns to follow predators to find prey, and that a fresh kill draws scavengers. That is emergent hunting
 strategy with zero scripted content behind it.
 
-### Not visible yet
+### Embodied, but invisible
 
-`EmbodiedCreatureClass` is unset, so creatures currently exist only as MASS entities with no visible actor. The
-ecology runs; you just cannot watch it.
+`EmbodiedCreatureClass` is still unset — but that no longer means "no actor". The spawn processor falls back to
+`SpawnCreatureClass`, and failing that to the bare C++ `AMythicCreatureCharacter`, which is a **functional,
+AI-possessed, invisible-but-real creature**. So creatures do embody, they fight, they die, and the GAS wiring
+runs; they just have no mesh.
 
-Turning that on needs a mesh-bearing creature Blueprint, and it is the project's biggest actor-count and bandwidth
-risk — embodiment converts cheap entities into fully replicated actors. The caps that guard it
-(`MaxCreatureActors` 12, `MaxEmbodiedActors` 40, `MaxCreaturesPerBiomeCell` 6) are at their defaults and must not
-be raised in the same change. Do it on its own, with profiling.
+That matters for the perf argument: the actor-count and bandwidth cost is **already being paid**, not deferred.
+Assigning a mesh-bearing Blueprint makes them visible, it does not turn the cost on. `AMythicCreatureCharacter`
+exposes `SpeciesId` through a `BlueprintImplementableEvent` so one BP can swap mesh and anim per species with no
+C++ asset coupling.
+
+The caps that guard it (`MaxCreatureActors` 12, `MaxEmbodiedActors` 40, `MaxCreaturesPerBiomeCell` 6) are at
+their defaults and must not be raised in the same change as the mesh. Do it on its own, with profiling.
 
 ## Related
 
