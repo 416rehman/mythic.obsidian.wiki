@@ -136,10 +136,10 @@ already gates Vortex to Champion and to Moderate danger or worse. Do not relax e
 
 ## Still to do
 
-- Only one enemy pawn exists in the project. Tier variants exist now, but the bestiary needs
-  actual different creatures.
+- **Five pawns, one body.** `Pawn_Dummy` plus `Pawn_Humanoid_{Superior,Elite,Champion,Boss}` cover the
+  tier ladder, but they are all the same humanoid. The bestiary still needs actually different creatures.
 - Poisoner, Summoner, Fast and Insidious from the drawing are not implemented.
-- No boss encounters authored.
+- No boss encounters authored — the Boss-tier pawn exists, the fight around it does not.
 
 
 ---
