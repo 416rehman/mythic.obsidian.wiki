@@ -7,7 +7,18 @@ some combos are strong in rain, others in snow.
 
 ## The rows
 
-Matching rows multiply together. `AddStatusTag` adds a second status on top.
+Matching rows multiply together.
+
+**`AddStatusTag` does not add a status — it adds buildup.** The named status gets one extra `+25`
+increment through exactly the same threshold pipeline as an intrinsic on-hit proc, so it only becomes a
+real status once the bar crosses (`100 + Resistance × 2`, roughly four procs from empty). Rain's shock
+row does not hand you a free Slow; it hands you a quarter of one per hit.
+
+Both columns are written in the **readable** `GAS.Debuff.*` vocabulary (Burning, Stunned, Frozen,
+Poisoned, Slowed), not the appliable `Status.Type.*` one — see
+[[Reactions and Status Combos]] for why those are two different sets. Only the six buildup-backed
+statuses are mappable here; `Terrified` and `Weakened` have no buildup, so a row naming either is
+ignored.
 
 | Weather | Hit type | Effect | Why |
 |---|---|---|---|
