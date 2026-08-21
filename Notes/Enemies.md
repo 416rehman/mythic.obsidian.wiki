@@ -110,6 +110,11 @@ so they cost nothing to replicate:
 - **Bestiary key** — which codex entry a kill fills in. Optional; derived from the NPC type if
   left empty.
 
+There is a fourth axis on enemy ability systems that this note used to ignore: **`AI.Affiliation.*`**,
+19 hierarchical tags (`Animal.Carnivore.Wolf`, `Monster.Undead.Skeleton`, `Human.Bandit`, and so on),
+defined natively in `MythicTags_AI.cpp`. It is **read by nothing** — no loot rule, no affix gate, no
+targeting rule uses it. There is no `AI.Family` tag root; anything referring to one is wrong.
+
 Codex credit goes to whoever lands the killing blow, unlike XP and objective credit which are
 shared by proximity. Studying a creature is earned.
 
@@ -119,7 +124,8 @@ shared by proximity. Studying a creature is earned.
 
 Two affixes cost real frame time and should stay rare:
 
-- **Status auras** pulse every 1.5s in a 350cm radius.
+- **Status auras** pulse on a timer inside a radius: Molten every 1.5s at 350cm, Frozen every 2.0s at
+  450cm. The wider one is the cheaper one only because it pulses less often.
 - **Vortex** pulses every 2s in a 700cm radius and applies movement impulses, which replicate to
   every pulled client.
 
