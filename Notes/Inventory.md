@@ -7,13 +7,23 @@ The inventory has 3 sections:
 - Hotbar
 
 ## Equipment Section
-This section has 4 slots:
-- Head
-- Torso
-- Legs
-- Feet
 
-Each of these 4 slots can house a corresponding type of [Item](Notes/Item.md) . The items put in this slot affect the players stats, and some of the items may even have Talents.
+**Corrected 2026-08-20.** This used to read "4 slots: Head, Torso, Legs, Feet". That was only the
+armour half. `DA_InvProfile_Player` carries **five** equipment slot groups:
+
+- `Inventory.Group.Equipment.Armor`
+- `Inventory.Group.Equipment.Weapon`
+- `Inventory.Group.Equipment.Accessories`
+- `Inventory.Group.Equipment.Tools`
+- `Inventory.Group.Equipment.QuickPouch`
+
+The armour group is the four gear slots the old text described —
+`Itemization.Type.Equipment.Gear.{Head, Chest, Legs, Feet}`. Beside them the item type tree also
+registers `Weapon.{Sword, Axe, Spear, Daggers, Sickle, Hammer}`, `Tool.{Pickaxe, Axe, Shovel,
+Scythe}`, `Accessory.{Ring, Necklace, Amulet, Bracelet}` and `Artifact`.
+
+Each group houses a corresponding type of [[Item]]. What you equip affects your stats, and
+high-rarity gear may also carry a [[Talent]].
 
 ## The inventory panel is sized by a HUD grid cell — 2026-08-18
 

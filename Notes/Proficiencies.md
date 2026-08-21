@@ -522,7 +522,29 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 ---
 
 ## Full catalogue of milestone rewards
-**60 track milestones and 97 capability unlocks.** Everything here is earned by doing the activity. There are no skill points and nothing is gated on player level.
+
+> **Status, corrected 2026-08-20 — read this before the tables.** This catalogue was written against an older
+> vocabulary and three of its terms are dead:
+>
+> - **There are no Perks.** The canonical build systems are Abilities, Runes, Talents, Affixes, Proficiency
+>   unlocks, Mythic items and Incantations. The class is still *called* `UMythicPerkComponent` and the verb is
+>   still `ServerGrantPerkSlot`, but it is the **rune** component — its own header calls its delegates
+>   `OnRuneUnlocked` and the unlock enum comments `GrantPerkSlot` as "one extra RUNE SLOT, not a rune". Every
+>   "perk slot" below means a rune slot. The rows are kept as written history and marked.
+> - **There are no skill points.** Rows that read "1 SKILL POINT" are marked SUPERSEDED in place; the rule half
+>   of each row still stands as design.
+> - **There are no gear sets** as a build system. `Source/Mythic/Itemization/Sets/` exists as scaffolding with a
+>   single sample, and no set definition asset is authored in `Content/`. Set references below are marked.
+>
+> **NEEDS REVIEW — the rune-slot arithmetic does not close.** `UMythicPerkComponent` ships `MaxPerkSlots = 4`
+> and `StartingPerkSlots = 1`, so four sockets exist in total. The L10 rows below hand out sockets numbered
+> **#1 to #5**, and the L20 rows hand out three more on top. Which of these the design keeps is unverified.
+>
+> **Coverage gap:** the per-track tables cover **10 of the 12 tracks**. Construction and Harvesting have no
+> milestone entries here at all.
+
+**60 track milestone rows and 97 capability unlocks are listed below.** Everything here is earned by doing the
+activity. There are no skill points and nothing is gated on player level.
 
 ### Per-track milestones
 
@@ -530,10 +552,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Alchemy level 10. Uses one of the 6 lifetime rune slots. | **Alchemy L10 — Feet rune slot + Resistance Elixirs** | Grants RUNE SLOT #5 (Feet socket) and Resistance Elixir recipes: one per status (Burn/Bleed/Poison/Slow/Freeze/Stun), each +0.25 to that Resistance and +0.25 to the matching Buildup resistan |
+| Alchemy level 10. Uses one of the 4 lifetime rune slots (`MaxPerkSlots` = 4, `StartingPerkSlots` = 1). | **Alchemy L10 — Feet rune slot + Resistance Elixirs** | Grants RUNE SLOT #5 (Feet socket) and Resistance Elixir recipes: one per status (Burn/Bleed/Poison/Slow/Freeze/Stun), each +0.25 to that Resistance and +0.25 to the matching Buildup resistan |
 | Alchemy level 15. | **Alchemy L15 — Distillation (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, and you may distil GEMS into elemental essence and back — converting a Ruby into essence and re-crystallising it as a Sapphire at a 3:1 loss. |
-| Alchemy level 20. Consumes one of three lifetime grants. | **Alchemy L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Alchemy level 25. | **Alchemy L25 — Thrown Draughts (skill point + rule)** | 1 SKILL POINT, plus RULE: any potion can be thrown, applying its full effect to every ally in a 6m radius. |
+| Alchemy level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Alchemy L20 — rune slot** | Grants one more rune slot. |
+| Alchemy level 25. | **Alchemy L25 — Thrown Draughts (rule)** | **SUPERSEDED — there are no skill points.** RULE: any potion can be thrown, applying its full effect to every ally in a 6m radius. |
 | Alchemy level 30. One Reaction Draught per in-game day; ingredients require a Fishing L15 oil and a Farming L15 reagent. | **Alchemy L30 — Transmuter (title + Reaction Draught)** | TITLE 'Transmuter'. CAPSTONE: the REACTION DRAUGHT — for 60s every status you apply reaches 100 buildup instantly, letting you fire any reaction on demand. Recipe: 'Philosopher's Retort' (My |
 | Alchemy level 5. | **Alchemy L5 — Reagent Lore** | CAPABILITY: unknown reagents are identified on pickup (element, tier, and which reaction they support), and every brew yields 2 potions instead of 1. |
 
@@ -541,10 +563,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Combat level 10. Uses one of the 6 lifetime rune slots. | **Combat L10 — Helmet rune slot + Whetstone recipe** | Grants RUNE SLOT #1 (a socket on the Helmet slot, usable by any gem) and unlocks the Whetstone recipe: a consumable granting +0.10 ApplyBleedOnHitChance for 10 minutes. |
+| Combat level 10. Uses one of the 4 lifetime rune slots (`MaxPerkSlots` = 4, `StartingPerkSlots` = 1). | **Combat L10 — Helmet rune slot + Whetstone recipe** | Grants RUNE SLOT #1 (a socket on the Helmet slot, usable by any gem) and unlocks the Whetstone recipe: a consumable granting +0.10 ApplyBleedOnHitChance for 10 minutes. |
 | Combat level 15. | **Combat L15 — Field Butcher (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, and every enemy you kill now grants Hunting proficiency XP at 25% rate and drops hides/sinew. Combat begins feeding a gathering track. |
-| Combat level 20. Consumes one of only three milestone perk-slot grants in the entire game. | **Combat L20 — Perk slot** | Grants the next unlocked perk slot via the existing ServerGrantPerkSlot path (one of the three milestone-granted slots). |
-| Combat level 25. 60s internal cooldown on the refund. | **Combat L25 — Second Wind (skill point + rule)** | 1 SKILL POINT, plus RULE: the first killing blow you land after dropping below 25% Health fully refunds one skill cooldown (your longest). |
+| Combat level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Combat L20 — rune slot** | Grants one more rune slot via the existing `ServerGrantPerkSlot` path (one of the three milestone-granted slots). |
+| Combat level 25. 60s internal cooldown on the refund. | **Combat L25 — Second Wind (rule)** | **SUPERSEDED — there are no skill points.** RULE: the first killing blow you land after dropping below 25% Health fully refunds one skill cooldown (your longest). |
 | Combat level 30. | **Combat L30 — Bladesworn (title + solo assist capstone)** | TITLE 'Bladesworn'. CAPSTONE RULE: your own reaction detonations now pay YOU the cross-player assist credit as if a partner had detonated them — solo players finally participate in the assis |
 | Combat level 5. | **Combat L5 — Riposte Stance** | CAPABILITY: holding block opens a 0.3s parry window; a successful parry staggers the attacker and applies 40 Stun buildup instead of dealing damage. |
 
@@ -554,8 +576,8 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 |---|---|---|
 | Cooking level 10. | **Cooking L10 — The Five Dishes** | Unlocks a tiered recipe book with five lines, each mapping to one attribute family: Power, Armor, MaxStamina, ItemRarityFind, ProficiencyXPBonus. Each line has three tiers scaling with reage |
 | Cooking level 15. | **Cooking L15 — Communal Table (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, and meals you cook buff EVERY party member within 25m at full magnitude rather than only the eater. |
-| Cooking level 20. Consumes one of three lifetime grants. | **Cooking L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Cooking level 25. | **Cooking L25 — Iron Stomach (skill point + rule)** | 1 SKILL POINT, plus RULE: meal buffs survive death and are not stripped by the death penalty. |
+| Cooking level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Cooking L20 — rune slot** | Grants one more rune slot. |
+| Cooking level 25. | **Cooking L25 — Iron Stomach (rule)** | **SUPERSEDED — there are no skill points.** RULE: meal buffs survive death and are not stripped by the death penalty. |
 | Cooking level 30. A Feast consumes rare reagents from FOUR different tracks (Fishing oil, Farming grain, Hunting meat, Harvesting spice) — no solo player can make one from their own production without four tracks at depth. | **Cooking L30 — Hearthmaster (title + Feast)** | TITLE 'Hearthmaster'. CAPSTONE: the FEAST — a placeable that grants every player within 40m +0.25 ProficiencyXPBonus to ALL twelve tracks for 30 real minutes. Recipe: 'Everwarm Pot' (Mythic  |
 | Cooking level 5. | **Cooking L5 — Field Kitchen** | CAPABILITY: cook at any campfire you place, anywhere, with no station; and you may hold 2 food buffs at once instead of 1. |
 
@@ -563,10 +585,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Crafting level 10. Requires Mining L10 Reinforced Ingots as the gating material. | **Crafting L10 — Set blueprints + skill point** | 1 SKILL POINT plus the ability to craft the 2pc-tier pieces of any set you have personally seen drop. Blueprints are discovered by looting, not bought. |
+| Crafting level 10. Requires Mining L10 Reinforced Ingots as the gating material. | **Crafting L10 — Set blueprints** | **SUPERSEDED — no skill points, and gear sets are not a build system (scaffolding in `Itemization/Sets/`, zero authored set assets).** The row as written granted the ability to craft the 2pc-tier pieces of any set you have personally seen drop. Blueprints are discovered by looting, not bought. |
 | Crafting level 15. The source item is destroyed. | **Crafting L15 — Affix Transfer (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, plus the ability to move ONE rolled affix from a broken/salvaged item onto a target item of the same slot type. |
-| Crafting level 20. Consumes one of three lifetime grants. | **Crafting L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Crafting level 25. | **Crafting L25 — Socketing (skill point + rule)** | 1 SKILL POINT, plus RULE: you may add a socket to any equippable item, up to a maximum of 3 sockets. |
+| Crafting level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Crafting L20 — rune slot** | Grants one more rune slot. |
+| Crafting level 25. | **Crafting L25 — Socketing (rule)** | **SUPERSEDED — there are no skill points.** RULE: you may add a socket to any equippable item, up to a maximum of 3 sockets. |
 | Crafting level 30 plus Mythic material from a Mining L30 core vein or a Hunting L30 apex kill — you cannot reach the capstone's inputs from Crafting alone. | **Crafting L30 — Forgemaster (title + chosen Mythic)** | TITLE 'Forgemaster'. CAPSTONE: once per real week, craft a Mythic-rarity item from a named recipe — and CHOOSE its unique talent from three rolled candidates instead of accepting one. Also u |
 | Crafting level 5. | **Crafting L5 — Salvage** | CAPABILITY: break down any item for 50% of its material cost, including items you did not craft. |
 
@@ -574,10 +596,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Farming level 10. Uses one of the 6 lifetime rune slots. | **Farming L10 — Legs rune slot + Compost** | Grants RUNE SLOT #4 (Legs socket) and the Compost recipe: +1 guaranteed yield quality tier on the plot it is applied to. |
+| Farming level 10. Uses one of the 4 lifetime rune slots (`MaxPerkSlots` = 4, `StartingPerkSlots` = 1). | **Farming L10 — Legs rune slot + Compost** | Grants RUNE SLOT #4 (Legs socket) and the Compost recipe: +1 guaranteed yield quality tier on the plot it is applied to. |
 | Farming level 15. | **Farming L15 — Provender (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity; crops you grow count as one Alchemy tier higher as reagents, and can feed a Hunting L25 tamed beast (satisfying its daily upkeep). |
-| Farming level 20. Consumes one of three lifetime grants. | **Farming L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Farming level 25. | **Farming L25 — Unattended Growth (skill point + rule)** | 1 SKILL POINT, plus RULE: your plots continue growing while you are away from the region or logged out. |
+| Farming level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Farming L20 — rune slot** | Grants one more rune slot. |
+| Farming level 25. | **Farming L25 — Unattended Growth (rule)** | **SUPERSEDED — there are no skill points.** RULE: your plots continue growing while you are away from the region or logged out. |
 | Farming level 30. | **Farming L30 — Greenwarden (title + wild plots)** | TITLE 'Greenwarden'. CAPSTONE: you may plant ANYWHERE in the open world, not just on owned plots. Wild plots draw wandering NPCs, can be tended (or robbed) by other players, and register wit |
 | Farming level 5. | **Farming L5 — Soil Read** | CAPABILITY: plot fertility and drainage become visible, and you sow two crops per planting action instead of one. |
 
@@ -587,8 +609,8 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 |---|---|---|
 | Fishing level 10. | **Fishing L10 — Chum + bait crafting** | Unlocks Chum (thrown consumable that guarantees a rare-tier spawn within 20s) and tiered bait recipes using the existing BaitFragment. |
 | Fishing level 15. | **Fishing L15 — Oil Press (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, plus the Oil Press conversion recipe — fish become oils usable as BOTH Cooking fat and Alchemy solvent, at a better rate than either track's native input. |
-| Fishing level 20. Consumes one of three lifetime grants. | **Fishing L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Fishing level 25. | **Fishing L25 — Storm Casting (skill point + rule)** | 1 SKILL POINT, plus RULE: fishing during Rain or Snow triples the rare-catch rate. |
+| Fishing level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Fishing L20 — rune slot** | Grants one more rune slot. |
+| Fishing level 25. | **Fishing L25 — Storm Casting (rule)** | **SUPERSEDED — there are no skill points.** RULE: fishing during Rain or Snow triples the rare-catch rate. |
 | Fishing level 30. One per in-game day, non-bankable. | **Fishing L30 — Tidecaller (title + Wish Carp)** | TITLE 'Tidecaller'. CAPSTONE: once per in-game day the catch pool contains a WISH CARP; consuming it rerolls exactly one affix on one equipped item. Recipe: Mythic rod 'Deeplure'. |
 | Fishing level 5. | **Fishing L5 — Read the Water** | CAPABILITY: fish shadows are visible below the surface and each displays the weather it favours (a fire-lake char wants Clear, a stormpike wants Rain). |
 
@@ -596,10 +618,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Hunting level 10. Uses one of the 6 lifetime rune slots. | **Hunting L10 — Hands rune slot + Coatings** | Grants RUNE SLOT #3 (Hands socket) and the Coating recipes: applied to a weapon, each grants +0.10 of one Apply*OnHitChance (Burn/Bleed/Poison/Slow/Freeze) for 10 minutes. |
+| Hunting level 10. Uses one of the 4 lifetime rune slots (`MaxPerkSlots` = 4, `StartingPerkSlots` = 1). | **Hunting L10 — Hands rune slot + Coatings** | Grants RUNE SLOT #3 (Hands socket) and the Coating recipes: applied to a weapon, each grants +0.10 of one Apply*OnHitChance (Burn/Bleed/Poison/Slow/Freeze) for 10 minutes. |
 | Hunting level 15. | **Hunting L15 — Trophies (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity; hides you skin now grant Crafting XP, and Elite+ kills drop mountable TROPHY items. A trophy mounted in a settlement grants every player in that settlement |
-| Hunting level 20. Consumes one of three lifetime grants. | **Hunting L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Hunting level 25. One tamed beast at a time. | **Hunting L25 — Taming (skill point + rule)** | 1 SKILL POINT, plus RULE: any beast below 30% Health can be tamed instead of killed. A tamed beast follows you, applies Bleed on its attacks, and persists until it dies. |
+| Hunting level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Hunting L20 — rune slot** | Grants one more rune slot. |
+| Hunting level 25. One tamed beast at a time. | **Hunting L25 — Taming (rule)** | **SUPERSEDED — there are no skill points.** RULE: any beast below 30% Health can be tamed instead of killed. A tamed beast follows you, applies Bleed on its attacks, and persists until it dies. |
 | Hunting level 30. One active hunt at a time; the next only spawns after the current one resolves. | **Hunting L30 — Beastcaller (title + apex hunts)** | TITLE 'Beastcaller'. CAPSTONE: an apex predator (Champion beast) spawns on a timer and hunts YOU across the world; killing it yields Mythic-tier material and a guaranteed trophy. Recipe: Myt |
 | Hunting level 5. | **Hunting L5 — Track Sense** | CAPABILITY: footprints, blood trails and feeding sign are visible for 60s after they are made, with an indication of the creature's tier. |
 
@@ -607,10 +629,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Mining level 10. Uses one of the 6 lifetime rune slots. | **Mining L10 — Chest rune slot + Reinforced Ingot** | Grants RUNE SLOT #2 (Chest socket) and the Reinforced Ingot recipe — the gating material for every 4pc and 6pc set piece in the game. |
+| Mining level 10. Uses one of the 4 lifetime rune slots (`MaxPerkSlots` = 4, `StartingPerkSlots` = 1). | **Mining L10 — Chest rune slot + Reinforced Ingot** | Grants RUNE SLOT #2 (Chest socket) and the Reinforced Ingot recipe. (It was written as the gating material for every 4pc and 6pc **set** piece — **SUPERSEDED**: gear sets are not a build system and no set asset is authored, so the ingot currently gates nothing.) |
 | Mining level 15. | **Mining L15 — Deep Lungs (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, ore weight halved, and a permanent +15% MaxStamina that applies in combat as well as while gathering. |
-| Mining level 20. Consumes one of three lifetime grants. | **Mining L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Mining level 25. | **Mining L25 — Shared Vein (skill point + rule)** | 1 SKILL POINT, plus RULE: every node you break is duplicated for ONE party member within 30m — they receive a full personal yield. |
+| Mining level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Mining L20 — rune slot** | Grants one more rune slot. |
+| Mining level 25. | **Mining L25 — Shared Vein (rule)** | **SUPERSEDED — there are no skill points.** RULE: every node you break is duplicated for ONE party member within 30m — they receive a full personal yield. |
 | Mining level 30. Each core vein is a Champion fight. | **Mining L30 — Stonebound (title + Champion veins)** | TITLE 'Stonebound'. CAPSTONE: Champion-guarded 'core veins' become visible and workable; each yields a guaranteed gem of Perfect tier plus Mythic crafting material. Recipe: Mythic pickaxe 'C |
 | Mining level 5. | **Mining L5 — Vein Sense** | CAPABILITY: for 10s, all ore veins within 30m are highlighted through terrain. 60s cooldown. |
 
@@ -618,10 +640,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Trading level 10. | **Trading L10 — Caravan Contracts + skill point** | 1 SKILL POINT plus caravan contracts: accept a delivery order for a fixed payout and a deadline; +10% base sell price at all vendors. |
+| Trading level 10. | **Trading L10 — Caravan Contracts** | **SUPERSEDED — there are no skill points.** Caravan contracts: accept a delivery order for a fixed payout and a deadline; +10% base sell price at all vendors. |
 | Trading level 15. Commissions cost roughly 3x the market rate and take one in-game day. | **Trading L15 — Commissions (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, plus NPC COMMISSIONS — pay gold to have NPC gatherers deliver materials from tracks you have not levelled (ore, hides, reagents, fish, timber). |
-| Trading level 20. Consumes one of three lifetime grants. | **Trading L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Trading level 25. One stall at a time. | **Trading L25 — Stall (skill point + rule)** | 1 SKILL POINT, plus RULE: place a persistent player STALL in a settlement that sells your stocked goods to NPCs and other players while you are away or logged out. |
+| Trading level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Trading L20 — rune slot** | Grants one more rune slot. |
+| Trading level 25. One stall at a time. | **Trading L25 — Stall (rule)** | **SUPERSEDED — there are no skill points.** RULE: place a persistent player STALL in a settlement that sells your stocked goods to NPCs and other players while you are away or logged out. |
 | Trading level 30, plus built infrastructure at both endpoints (Construction/Woodcutting) and standing renown at both. | **Trading L30 — Guildmaster (title + trade routes)** | TITLE 'Guildmaster'. CAPSTONE: establish a permanent trade ROUTE between two settlements you hold renown with. The route generates passive income, raises both settlements' stock tiers for ev |
 | Trading level 5. | **Trading L5 — Market Sight** | CAPABILITY: vendor buy/sell spreads and a regional price map become visible, including which settlements are currently short of which goods. |
 
@@ -629,10 +651,10 @@ https://colab.research.google.com/drive/1S74LiSu0WynVFB2enNAu7hyjKpi5SY82#scroll
 
 | Level | Reward | Effect |
 |---|---|---|
-| Woodcutting level 10. | **Woodcutting L10 — Ironwood Haft recipe + skill point** | 1 SKILL POINT plus the Ironwood Haft recipe: a crafting component that grants any crafted weapon +10% durability and +0.05 AttackSpeed. |
+| Woodcutting level 10. | **Woodcutting L10 — Ironwood Haft recipe** | **SUPERSEDED — there are no skill points.** The Ironwood Haft recipe: a crafting component that grants any crafted weapon +10% durability and +0.05 AttackSpeed. |
 | Woodcutting level 15. | **Woodcutting L15 — Timber Standard (+2 Resolve)** | CROSS-PILLAR: +2 Resolve capacity, and logs you cut count as 1.5x their volume for Construction purposes — one woodcutter can supply an entire settlement build. |
-| Woodcutting level 20. Consumes one of three lifetime grants. | **Woodcutting L20 — Perk slot** | Grants the next unlocked perk slot. |
-| Woodcutting level 25. | **Woodcutting L25 — Onefall (skill point + rule)** | 1 SKILL POINT, plus RULE: any tree falls in a single swing while your AttackSpeed exceeds 1.5. |
+| Woodcutting level 20. **SUPERSEDED — "perk slot" means a RUNE slot; see the status note at the head of this section.** | **Woodcutting L20 — rune slot** | Grants one more rune slot. |
+| Woodcutting level 25. | **Woodcutting L25 — Onefall (rule)** | **SUPERSEDED — there are no skill points.** RULE: any tree falls in a single swing while your AttackSpeed exceeds 1.5. |
 | Woodcutting level 30 plus the real time to plant and hold a grove. | **Woodcutting L30 — Grovebreaker (title + owned groves)** | TITLE 'Grovebreaker'. CAPSTONE: saplings you plant mature in one in-game day, and a grove of 12+ mature trees registers as OWNED TERRITORY — it generates renown with the nearest settlement a |
 | Woodcutting level 5. | **Woodcutting L5 — Timberfall** | CAPABILITY: felled trees now fall in a direction you aim, dealing 200 impact damage and applying 50 Stun buildup in a line where they land. |
 
