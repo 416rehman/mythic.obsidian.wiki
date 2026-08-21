@@ -130,7 +130,13 @@ Recovery = (LifeOnHit * HitChance) + (LifeOnKill * KillChance) + HealthRegen
 ## Lack of Damage
 There is a Damage attribute, but it is calculated at runtime per attack.
 
-Overall Damage can be increased by increasing the Strength mainAttribute or by increasing the extraDamage attributes (extra damage to {target type}, extra damage using {item}, etc)
+Overall Damage can be increased by raising **Power** — the multiplier on
+`UMythicAttributeSet_Offense` — or by raising the extra-damage attributes
+(`BonusDamageToSuperiorEnemies`, the per-weapon-class bonuses, `BonusSkillDamage`, and so on).
+
+*Corrected 2026-08-20 — this used to read "by increasing the Strength mainAttribute". There is no
+Strength attribute and no main attributes at all; see the top of this note.*
+
 ---
 
 ## Armor now actually reduces damage — FIXED (2026-08-17)
