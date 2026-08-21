@@ -8,7 +8,8 @@ another axe.
 Distinguish from the neighbours:
 
 - **Affix** — rolled, random, on any item. This note.
-- [[Talent]] — a fixed passive built into a high-rarity weapon. Not rolled per drop.
+- [[Talent]] — a fixed passive built into a high-rarity item (Rare and better; weapons, armour,
+  jewellery and tools all roll them). Not rolled per drop.
 - [[Rune]] — a passive you slot on your character, not on an item.
 - **Monster affix** — the elite modifiers on enemies. Same word, different system. See [[Enemies]].
 

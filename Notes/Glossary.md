@@ -14,13 +14,15 @@ Dagger, a rusty sword, etc, they all have affixes, and depending on rarity may a
 Part of a gear item such as helmet, swords, boots, etc. Affixes are basic stat boosts, that come into effect when it's owning item is equipped by the player. An example would be a set of boots called "Shadow's Boots" with an affix "+25% Movement Speed". 
 
 ## Talents
-Passive abilities innate to **high-rarity weapons**. An example would be an axe called "Thor's Hammer", and this
+Passive abilities innate to a **high-rarity item**. An example would be an axe called "Thor's Hammer", and this
 hammer has a talent called "Lightning Fury: When you hit an enemy with a critical hit, a lightning hits the enemy
 and chains upto 5 enemies within 4 meters".
 
-**Corrected 2026-08-20 — this entry used to read "part of a gear item such as swords, helmets, etc."** Under the
-owner-corrected model in `UMythicLootSettings`, Talents belong to weapons, and the count is driven by rarity:
-`TalentCountByRarity = {0, 1, 1, 1, 2}` — Common rolls none, Rare/Epic/Legendary roll one, Mythic rolls two. See
+**Corrected 2026-08-20.** The count is driven by rarity: `UMythicLootSettings::TalentCountByRarity = {0, 1, 1, 1, 2}`
+— Common rolls none, Rare/Epic/Legendary roll one, Mythic rolls two. Weapons are the headline case but not the only
+one: armour, jewellery and tools carry talents too, drawing from their own per-slot pools (`TalentPool_Head`,
+`TalentPool_Chest`, `TalentPool_Legs`, `TalentPool_Feet`, `TalentPool_Ring`, `TalentPool_Necklace`,
+`TalentPool_Amulet`, `TalentPool_Bracelet`, `TalentPool_Tool`) rather than from `TalentPool_Default`. See
 [[Talent]]. 
 
 ## Containers

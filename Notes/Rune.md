@@ -126,7 +126,8 @@ the list, so you can see where it went.
 
 How it differs from its neighbours:
 
-- [[Talent]] — a passive built into a high-rarity weapon. You do not choose it, you find the weapon.
+- [[Talent]] — a passive built into a high-rarity item (Rare and better). You do not choose it, you
+  find the item.
 - [[Ability]] — an active on Q or E with a cooldown.
 - [[Affixes]] — rolled numbers on an item.
 - **Rune** — a passive you pick, and keep until you change it.
