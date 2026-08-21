@@ -320,6 +320,13 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 ## Full catalogue
 **121 entries.** The word lists below combine into thousands of spells. That is the point.
 
+> **Design, not build — and the names collide.** Nothing in this catalogue is implemented; the shipped system is the
+> 35 words under *What ships today*. Worse, this catalogue reuses word names that now mean something else: `YOL`,
+> `ZUN`, `KAAL`, `LOK`, `SUL`, `MOR`, `QETH` and others are **Event** words here and are **Effect** or **Modifier**
+> words in the shipped set, and `LAAS`, `GOL`, `AAN`, `VULON`, `NAHKRIIN`, `ROH`, `TIID`, `RII`, `VEN`, `GRAH`,
+> `NIR`, `BEX`, `AHRK`, `HAH`, `IIZ`, `ZAAM` all carry different meanings in the two lists. Do not read a word name
+> across the two sections. If this catalogue is ever built, the names have to be reconciled first.
+
 ### Grammar resolution rules
 
 | Name | Resolve | What it does |
