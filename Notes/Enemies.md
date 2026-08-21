@@ -148,7 +148,18 @@ already gates Vortex to Champion and to Moderate danger or worse. Do not relax e
 
 Monster affixes are bought from a budget that widens with enemy tier and regional danger. Each should change how a fight is fought, not just how big the numbers are.
 
-**36 designs. 13 can be authored with the systems that exist today; 23 need new code.** "Needs code" means a plain attribute modifier cannot express it — usually a trigger, a stacking counter, or a conditional.
+**36 designs. 23 need new code.** "Needs code" means a plain attribute modifier cannot express it — usually a trigger, a stacking counter, or a conditional.
+
+> **The 13 "ready" rows are built and live.** Every one of them now exists as a
+> `GE_MonsterAffix_*` asset and sits in `DA_MonsterAffixPool_Default` alongside the four originals —
+> seventeen affixes in the shipping pool. This section used to read "13 *can be* authored"; that work is done.
+>
+> **The "Works with" column still names retired perks.** Ironhide, Bulwark, Executioner, Opportunist,
+> Vampiric, Windrunner, Evasive, Duelist, Quickened, Attuned, Scholar, TreasureHunter, Warbringer,
+> Unbreakable, Kindling and Frostbite are the old `GE_Perk_*` stat-boosters. Perks are not a system — see
+> [[Build Systems]] — and stat-booster runes were cut on 2026-08-20. **NEEDS REVIEW:** which current
+> [[Rune|rune]] fills each of those counterplay roles is not established. Read those cells as "a build that
+> does X", not as an asset you can go and equip.
 
 | Name                   | Effect                                                                                                                                                                               | Build                                                        | Works with                                                                                                                                             | Status     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
