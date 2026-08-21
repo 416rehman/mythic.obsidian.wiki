@@ -68,60 +68,72 @@ The old ability-based talents are untouched and still work.
 
 ## The verb vocabulary
 
-The vocabulary was the real limit, not the list. It knew three verbs, so everything authored on it was a number.
+The vocabulary was the real limit, not the list. A talent is a list of **clauses** and nothing else, so authoring one
+is filling in rows rather than writing a graph. There are two clause kinds.
 
-| Verb | Does | Unlocks |
-|---|---|---|
-| `ApplyStatus` | Burn/bleed/freeze/poison/slow/stun the target | Elemental on-hit |
-| `BonusDamage` | Extra damage through the normal pipeline | Burst, execute |
-| `AoEPulse` | Status to every hostile in a radius | Corpse burst, retaliation |
-| `ChainDamage` | Damage jumping to N nearest foes | Chain lightning, ricochet |
-| `SelfAttributeBuff` | Change **any** attribute on yourself, instant or timed and stacking | Ramps, shields, mobility, magic-find |
-| `LifeSteal` | Heal through the real heal pipeline | Sustain |
-| `RefundCooldown` | Knock seconds off everything cooling down | Uptime / rotation |
-| `CastAbility` | Cast one of your own abilities as the payload | Anything in the ability library |
-| `BonusDamagePct` | Damage as a fraction of the triggering hit | Stays relevant as the build scales |
-| `PullToward` | Drag recipients toward you at N cm/s | **Grouping a pack** when aimed at enemies nearby |
-| `PushAway` | Shove recipients away | Scattering, and buying space when cornered |
-| `DashToTarget` | Move YOU to the event target | Gap-closing off a rule instead of a button |
-| `ChainDamagePct` | A chain whose every jump deals a fraction of the triggering hit | A chain that does not go obsolete as the build scales |
+**Proc clauses** (`FMythicTriggerSpec`, `GAS/Abilities/MythicGA_Triggered.h`) — when something happens, sometimes do
+something.
 
-That is **thirteen verbs**, all in `EMythicProcVerb` (`GAS/Abilities/Affix/MythicTriggerGate.h`).
+| Field | Does |
+|---|---|
+| `TriggerEvent` | The gameplay event that fires the clause |
+| `ChanceParameter` / `Chance` | How often, as a value the item rolled or a fallback |
+| `StatusToApply` | Hand a status to the status registry |
+| `EffectToApply` | Apply a gameplay effect — anything a status cannot express |
+| `MagnitudeParameter` / `Magnitude` | The effect's size, rolled or fallback |
+| `DurationParameter` / `Duration` | The effect's length, rolled or fallback |
+| `Target` | The event's other party, or yourself |
+| `Radius` / `RadiusParameter` / `MaxTargets` | Sweep around the target instead of hitting it alone |
+| `InternalCooldown` | Seconds before it may fire again, so attack speed alone cannot carry a build |
+| `EveryNthEvent` | Fire on every Nth qualifying event — "every third strike" |
+| `Condition` | What must be true before it rolls at all |
 
-**Targeting.** A rule also chooses WHO the verb lands on: the event's other party, yourself, the nearest actor of *any*
-faction (no friend/foe check), all allies nearby including you, or all enemies nearby. Composition never corrects your
-sign — a harmful effect aimed at yourself stays aimed at yourself. That is what lets a woven spell be a bad spell, and
-it is why `PullToward` plus "enemies nearby" is the pack-grouping verb rather than a separate mechanic.
+**Standing clauses** (`FMythicPassiveClause`, `GAS/Abilities/MythicGA_Passive.h`) — while equipped, hold an effect.
+Three fields: the effect, its magnitude parameter, and a fallback magnitude. There is no event and no roll of the
+dice. **When a standing effect counts is the effect's own business**, expressed as tag requirements on its modifiers,
+so the condition sits in the same asset as the number it guards.
 
-**Cheat-death needs no verb.** `GAS.Event.Death.Pre` was declared but never emitted. It now fires on authority *before*
-the death latch commits, then health is re-read. A rule bound to it whose payload heals therefore genuinely prevents the
-death rather than reacting after it. Re-entrancy is guarded, because that heal runs straight back through the same
-function.
+**Conditions** (`FMythicTriggerCondition`) gate a proc clause: `RequiredWorldTag`, `RequiredEventTag`, `SourceQuery`
+and `TargetQuery` over gameplay tags, source and target health windows, and `RequiredFacing` with an arc threshold.
+Every field is optional, so a default condition is no gate.
 
-**Non-combat work is now a trigger.** Every productive action in the game — fishing, crafting, farming, husbandry,
-beekeeping, hunting, skinning, taming, trading, building, reviving — already funnels through
-`UProficiencyComponent::GrantProficiencyXP`. That one function now emits `GAS.Event.Proficiency.Gained`, carrying the
-track's own tag. Combined with the `RequiredEventTags` gate, "when you fell a tree" and "when you land a fish" are
-authorable data. Before this, every gameplay event was a combat event, so a weapon could only ever matter in a fight.
+**Health bands.** An entity advertises which slice of its health bar it is in as `GAS.State.Health.*` tags —
+`Critical`, `Low`, `Wounded`, `Unhurt`. The bands are authored in **Mythic Combat** settings, not fixed in code, and
+they **nest**: something at 10% carries Critical, Low and Wounded at once. That is what makes a two-tier talent two
+ordinary modifiers rather than a special case for "and instead". Because a band is a plain gameplay tag, a modifier
+gates on it with the tag requirements GAS already has.
 
-Seven other non-combat events already existed and are emitted: item acquired, item used, item equipped, reached a
-location, talked to an NPC, delivered, destructible damaged. The three item events now carry the definition's
-**type, rarity and quality tier**, not type alone.
+**Targeting.** A proc clause chooses who its payload lands on: the event's other party or yourself. A radius
+replaces that single target with everyone the sweep finds around it, nearest first, capped by `MaxTargets`.
 
-Still missing, and worth building: `SummonMinion`, and a conditional damage multiplier inside the damage
-execution (`DamageAmp`).
+**Cheat-death needs no verb.** `GAS.Event.Death.Pre` fires on authority *before* the death latch commits, then health
+is re-read. A clause bound to it whose payload heals therefore genuinely prevents the death rather than reacting after
+it. Re-entrancy is guarded, because that heal runs straight back through the same function.
 
-Gates: `ProcChance`, `bRequiresCrit`, `EveryNthTrigger`, `TargetHealthBelowPct`, `TargetHealthAbovePct`,
-`SelfHealthBelowPct`, `RequiredFacing`, `RequiredWorldTags`, `TargetTagQuery`, `RequiredEventTags`,
-`InternalCooldownSeconds`.
+**Non-combat work is a trigger.** Every productive action in the game — fishing, crafting, farming, husbandry,
+beekeeping, hunting, skinning, taming, trading, building, reviving — funnels through
+`UProficiencyComponent::GrantProficiencyXP`, which emits `GAS.Event.Proficiency.Gained` carrying the track's own tag.
+Combined with `RequiredEventTag`, "when you fell a tree" and "when you land a fish" are authorable data. Before this,
+every gameplay event was a combat event, so a weapon could only ever matter in a fight.
 
-`RequiredWorldTags` is narrower than it looks: it resolves **only** weather, time of day, season, rift modifiers
-and famine. `Farming.Stage.*`, the other `LivingWorld.Event.*` beats, `Itemization.Quality.*` and
-`Itemization.Station.*` all **fail closed** there and must ride the event payload instead.
+Seven other non-combat events exist and are emitted: item acquired, item used, item equipped, reached a location,
+talked to an NPC, delivered, destructible damaged. The three item events carry the definition's **type, rarity and
+quality tier**, not type alone.
 
-`RequiredEventTags` gates on what the event was *about*, as opposed to `TargetTagQuery` which gates on the other party.
-It is what turns one broad event into many specific ones. It is **`HasAll` only** — no OR, no negation — so "any skill
-except X" is unrepresentable, and a rule that needs one has to be split or re-cut.
+`RequiredWorldTag` is narrower than it looks: it resolves **only** weather, time of day and season. `Farming.Stage.*`,
+the `LivingWorld.Event.*` beats, `Itemization.Quality.*` and `Itemization.Station.*` all **fail closed** there and must
+ride the event payload instead.
+
+**Still missing:** forced movement (pull, knockback, teleport), which is what blocks the six movement talents. That is
+a networked-movement feature — movement goes through `PerformMovement`, never by RPC, and a client-supplied warp
+target is an exploit — so it is not something a talent clause can improvise.
+
+*(Corrected 2026-08-21. This section previously described thirteen verbs in an `EMythicProcVerb` enum at
+`GAS/Abilities/Affix/MythicTriggerGate.h`, along with gates named `TargetTagQuery`, `bRequiresCrit`,
+`EveryNthTrigger` and `InternalCooldownSeconds`. **None of that has ever existed in the repository** — no such file,
+enum or field appears anywhere in its history. Three of those verbs were `PullToward`, `PushAway` and `DashToTarget`,
+which made the movement talents look already-buildable when they are the one thing still blocked.)*
+
 
 ## Live — data-authored (30)
 

@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/History.md",
+                "file": "Notes/Game Modifiers.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "History"
+              "title": "Game Modifiers"
             }
           }
         ],
@@ -257,8 +257,8 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
-    "Notes/Ability.md",
     "Notes/History.md",
+    "Notes/Ability.md",
     "Notes/Codex.md",
     "Notes/Unlocks.md",
     "Notes/NPC.md",
