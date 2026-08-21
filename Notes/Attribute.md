@@ -78,55 +78,6 @@ TryApplyCriticalDamage(Dmg):
 		return Dmg
 ```
 
-## Summarized Values
-
-> **NEEDS REVIEW — never built.** Nothing in the project defines Toughness, Recovery, a DPS interface or
-> any "summarized value". This section is an undated proposal that reads as settled design; treat it as a
-> wishlist item, not a description of the game. `MythicStatDisplay` is what actually decides how a stat is
-> named and how its number reads, and it has no such rollups.
-
-Summarized Values use Calculations to show a quick summary of player's most important stats condensed into single values. These cannot be directly modified as these are the results calculations. Includes:
-1. Damage
-2. Toughness
-3. Recovery
-
-### 1. Damage
-Uses the CalculatedAttribute Damage along with the BaseAttributes Critical Hit Chance/Damage, AttackSpeed, All [[Ability]] / [[Rune|Runes]] damage effects. 
-
-***DPS** is the a summarizedValue specific available on every ability, weapon, and rune, through the DPS interface, and is a calcuation of *`(damage * attack speed) / cooldown?`.*
-
-```python
-AverageOverallDPS = {Ability,Weapon,Battlecry,Rune}.DPS  / {Ability,Weapon,Battlecry,Rune}.size()
-AverageOverallDPSScaled = ScaleToStrength(AverageDPS);
-return (AverageDPSScaled * (1 + CriticalHitDamage)) * CriticalHitChance
-```
-
-### 2. Toughness
-Summarized value that represents how much damage a player can withstand before dying. It takes into account the player's health, armor, resistances, and dodge chance.
-
-```python
-Toughness = (MaximumHealth * (1 + ArmorDamageReduction)) * (1 + Resistances) * (1 - DodgeChance)
-```
-
--   `MaximumHealth` is the maximum amount of health the player has.
--   `ArmorDamageReduction` is the percentage of damage reduced by the player's armor.
--   `Resistances` is the percentage of damage reduced by the player's resistances.
--   `DodgeChance` is the chance of dodging an attack. It is represented as a percentage between 0 and 1.
-
-### 3. Recovery
-
-Recovery is a summarized value that represents how quickly the player can recover health during combat. It takes into account the player's life on hit, life on kill, and health regeneration.
-
-```python
-Recovery = (LifeOnHit * HitChance) + (LifeOnKill * KillChance) + HealthRegen
-```
-
--   `LifeOnHit` is the amount of health the player regains with each successful hit on an enemy.
--   `LifeOnKill` is the amount of health the player regains upon killing an enemy.
--   `HealthRegen` is the amount of health the player regains per second.
-
-
-# Keep in mind
 ## Lack of Damage
 There is a Damage attribute, but it is calculated at runtime per attack.
 

@@ -4,98 +4,25 @@
     "type": "split",
     "children": [
       {
-        "id": "bd6bb1a43d3dd588",
+        "id": "4e03ee793414caea",
         "type": "tabs",
         "children": [
           {
-            "id": "ba0dc8e6f9477930",
+            "id": "52a9cc1fbc437c46",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Rune.md",
+                "file": "Notes/Attribute.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Rune"
-            }
-          },
-          {
-            "id": "0ec05d8d65e88d77",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Notes/NPC.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "NPC"
-            }
-          },
-          {
-            "id": "25ac022198af6201",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Notes/Regions.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "Regions"
-            }
-          },
-          {
-            "id": "319c01486b08aa96",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Notes/Governments.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "Governments"
-            }
-          },
-          {
-            "id": "dc917dd8f6e6aaef",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Drawings/_PlayerSystems.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "_PlayerSystems"
-            }
-          },
-          {
-            "id": "5188c644b6c24194",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Notes/Game Modifiers.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": false
-              },
-              "icon": "lucide-file",
-              "title": "Game Modifiers"
+              "title": "Attribute"
             }
           }
-        ],
-        "currentTab": 5
+        ]
       }
     ],
     "direction": "vertical"
@@ -160,8 +87,7 @@
               "title": "Tag Folder"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
@@ -256,8 +182,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5188c644b6c24194",
+  "active": "52a9cc1fbc437c46",
   "lastOpenFiles": [
+    "Notes/Game Modifiers.md",
     "Notes/History.md",
     "Notes/Ability.md",
     "Notes/Codex.md",
@@ -293,7 +220,6 @@
     "Notes/Regions.md",
     "Notes/Reactions and Status Combos.md",
     "Notes/Weather and Combat.md",
-    "Notes/Perk.md",
     "Drawings/_Leveling.svg",
     "Drawings/_InventoryV2.svg",
     "Drawings/_World.svg",
