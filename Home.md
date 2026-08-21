@@ -3,13 +3,7 @@
 
 Welcome to a world where you can explore, build, farm, hunt, and survive. Our game combines elements of Diablo, Stardew Valley, and Rust to bring you a unique and thrilling experience. With a top-down perspective, you'll be able to journey through a vast world filled with hidden secrets and random encounters.
 
-You have a wide range of abilities, runes, talents, affixes and gear to choose from, so no two players will have the same journey. Plus, with player-authored [[Incantations|incantations]], you'll be able to harness the power of words and magic to gain an advantage in combat. Whether you're seeking a peaceful life on a farm or a more adventurous journey, this game has something for everyone.
-
-**Corrected 2026-08-20 — this used to read "abilities, perks, skills, and gear" and "player-made battlecries".**
-The build systems are exactly seven: [[Ability|Abilities]], [[Rune|Runes]], [[Talent|Talents]], [[Affixes]],
-**Proficiency unlocks**, [[Mythic Items]] and [[Incantations]] — see [[Build Systems]]. There are no Perks, no gear
-sets, and no character "skills" separate from [[Proficiencies]]. "Battlecry" is the retired name for
-[[Incantations]].
+You have a wide range of abilities, perks, skills, and gear to choose from, so no two players will have the same journey. Plus, with player-made battlecries, you'll be able to harness the power of words and magic to gain an advantage in combat. Whether you're seeking a peaceful life on a farm or a more adventurous journey, this game has something for everyone.
 
 This wiki serves as the Game Design Document for this project.
 
@@ -57,9 +51,6 @@ This wiki serves as the Game Design Document for this project.
 
 ## Drawings
 
-Historical diagrams. They are kept as a record and several use retired names: `_Battlecry` is now
-[[Incantations]], `_Skills` predates [[Proficiencies]], and `_Gear` still draws a "Perk", which is the retired
-name for a [[Rune]]. Read them as history, not as current design.
 
  - [[_Abilities]]
  - [[_Affixes]]
