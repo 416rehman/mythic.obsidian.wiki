@@ -28,10 +28,15 @@ corpse decays, and boss crowd-control immunity.
 ## Affixes change how a fight is fought
 
 An elite is not "the same wolf with more health". It has modifiers that change what you have to
-do. The shipped defaults:
+do. `DA_MonsterAffixPool_Default` now holds **17**: the four original ability-driven ones, plus the
+thirteen effect-driven ones listed in the catalogue below.
 
-- **Molten** — burns you for standing close.
-- **Frozen** — chills your approach.
+The four originals:
+
+- **Molten** — burns you for standing close. Aura applies `Status.Type.Burn`.
+- **Frozen** — chills your approach. **Applies `Status.Type.Slow`, not Freeze** — it is a chill aura, and
+  the name misleads. (A hard-CC variant is one constructor line away but was deliberately not taken: a
+  real freeze aura is a permanent-freeze lock.)
 - **Shielded** — you have to break through first.
 - **Vortex** — pulls you into its pack. Champion only.
 
@@ -58,8 +63,12 @@ roll is reproducible and debuggable, but a recycled enemy still rolls differentl
 you are not fighting the same Molten wolf all session.
 
 Affixes that apply status also feed [[Reactions and Status Combos]] — a Molten elite is a free
-Burn applicator you can Bleed into a Rupture. That cuts both ways, which is what makes the
-`Unbreakable` [[Rune]] worth a slot.
+Burn applicator you can Bleed into a Rupture. That cuts both ways.
+
+**NEEDS REVIEW:** this used to end "which is what makes the `Unbreakable` [[Rune|rune]] worth a slot".
+Unbreakable is one of the retired `GE_Perk_*` stat-boosters, not a rune — perks are not a system, see
+[[Build Systems]] — and no current rune is known to reduce incoming status. What answers a status-applying
+elite today is unverified.
 
 ---
 
