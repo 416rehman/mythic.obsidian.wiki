@@ -302,18 +302,19 @@ effect at **the enemy instead of you** — which is how a combination becomes a 
 
 ### Not built
 
-**Superseded 2026-08-20 — two entries came off this list.**
+- **Potency is not implemented.** The spec above says each word has a Resolve cost *range* and the player chooses how
+  hard to strain it. Words currently have a single fixed cost.
+- **The two-stage resolution in the full catalogue below is not built.** What exists collapses Event → Modifier →
+  Effect into one trigger spec. The spec's `FIncantationPulse` / `FIncantationResolution` split, `EventMagnitude`
+  scaling, the harmony discount and the G5–G9 nonsense rules are all still design.
+
+**Superseded 2026-08-20 — two entries came off this list, kept here as the record:**
 
 - *Was: "**No UI.** There is no weaving screen. The console commands are the only way in."* The Witchcraft page
   ships — see "The weaving screen exists" above and "The page, at rest".
 - *Was: "**Players start knowing nothing.** `StartingWords` on the witchcraft component is empty and is never set in
   code."* It is empty in the C++ header, but `BP_PSMythic` authors seven: `Fus`, `Kaal`, `Nol`, `Roh`, `Ven`, `Yol`,
   `Zul`. A new character can weave immediately.
-- **Potency is not implemented.** The spec above says each word has a Resolve cost *range* and the player chooses how
-  hard to strain it. Words currently have a single fixed cost.
-- **The two-stage resolution in the full catalogue below is not built.** What exists collapses Event → Modifier →
-  Effect into one trigger spec. The spec's `FIncantationPulse` / `FIncantationResolution` split, `EventMagnitude`
-  scaling, the harmony discount and the G5–G9 nonsense rules are all still design.
 
 
 ---
