@@ -274,9 +274,12 @@ Nothing set its health at all, so it ran on the raw attribute default.
 `GE_LifeDefaults` (500 max health, 250 current) already existed and is exactly the asset for this. It simply was
 not attached to anything. Now it is.
 
-## Weapon damage does not match anyone's health
+## Weapon damage did not match anyone's health (fixed 2026-08-17)
 
-Worth knowing before tuning anything:
+> **The table below is the state BEFORE the fix.** It is kept because it explains why the numbers look the
+> way they do. "Weapons were rescaled" further down is what shipped — do not tune against these figures.
+
+The problem as found:
 
 | | |
 |---|---|
