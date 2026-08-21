@@ -10,7 +10,6 @@ This wiki serves as the Game Design Document for this project.
 ## Notes
 
 
- - [[Ability]]
  - [[Affixes]]
  - [[Attribute]]
  - [[Build Systems]]
@@ -37,7 +36,6 @@ This wiki serves as the Game Design Document for this project.
  - [[Reactions and Status Combos]]
  - [[Regions]]
  - [[Resource]]
- - [[Rune]]
  - [[Sleep]]
  - [[Survival]]
  - [[Talent]]
