@@ -85,13 +85,13 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Notes/Build Systems.md",
+                "file": "Notes/Unlocks.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": false
               },
               "icon": "lucide-file",
-              "title": "Build Systems"
+              "title": "Unlocks"
             }
           }
         ],
@@ -257,10 +257,15 @@
   },
   "active": "5188c644b6c24194",
   "lastOpenFiles": [
+    "Notes/NPC.md",
+    "Notes/Level.md",
+    "Notes/Enemies.md",
+    "Notes/Affixes.md",
+    "Notes/Unlocks.md",
+    "Notes/Build Systems.md",
     "Notes/Resource.md",
     "Notes/Attribute.md",
     "Notes/World Lighting and Fog.md",
-    "Notes/Build Systems.md",
     "Notes/Rune.md",
     "Notes/Build Systems.md.tmp.496.835953871fde",
     "Notes/Resource.md.tmp.496.86fde5b17354",
@@ -272,13 +277,10 @@
     "Notes/Level.md.tmp.496.f72aa5d881cf",
     "Notes/Rune.md.tmp.496.17801296d0b1",
     "Notes/Unlocks.md.tmp.496.5df501ba7e52",
-    "Notes/Affixes.md",
     "Notes/Incantations.md",
     "Notes/Menus and HUD.md",
     "Notes/Talent.md",
     "Notes/Performance Architecture.md",
-    "Notes/Level.md",
-    "Notes/Enemies.md",
     "Notes/Trading.md",
     "Notes/Crime and Reputation.md",
     "Notes/Loot.md",
@@ -286,14 +288,12 @@
     "Notes/Proficiencies.md",
     "Notes/Mythic Items.md",
     "Notes/Regions.md",
-    "Notes/NPC.md",
     "Notes/Reactions and Status Combos.md",
     "Notes/Weather and Combat.md",
     "Notes/Perk.md",
     "Notes/Skill.md",
     "Drawings/_Inventory.md",
     "Drawings/_Leveling.svg",
-    "Drawings/_WeaponCrafting.md",
     "Drawings/_InventoryV2.svg",
     "Drawings/_World.svg",
     "Drawings/_AI.svg",
