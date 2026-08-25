@@ -7,7 +7,7 @@ of these **seven**. If something does not fit, it belongs inside one of them, no
 
 | #   | System                                     | What it is                                                                                                                                                                                                                                                                                     | How you get it                                                                                                                                     |
 | --- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **[[Ability\|Abilities]]** (actions)       | Q/E actives with cooldowns. Instant or over time. 2 equipped.                                                                                                                                                                                                                                  | Quests, tomes, proficiency milestones                                                                                                              |
+| 1   | **[[Ability\|Abilities]]** (actions)       | Q/E actives with cooldowns. Instant or over time. 2 equipped. Each one carries its own **modifiers** that change what it does — levelling that ability grants a point that unlocks one, and only one modifier is active at a time until a talent, rune or artifact widens it.                | Quests, tomes, proficiency milestones                                                                                                              |
 | 2   | **[[Rune\|Runes]]**                        | **Passive abilities.** A rule the player causes, at a moment they can name: a trigger they produce on purpose, a gate they can read off their own body or off the sky, and a payload that changes *what happens* rather than *how much*. Up to 4 slots, swapped freely. **Not stat boosters.** | **Permanent unlocks, gated behind tags.** Earn one once by a named deed and it is yours forever; slots come from proficiency milestones and quests |
 | 3   | **[[Talent\|Talents]]**                    | Passives innate to a high-rarity item. You do not choose them — you find the item. Rare, Epic and Legendary roll one; Mythic rolls two; Common rolls none. Weapons draw from `TalentPool_Default`; armour, jewellery and tools each draw from their own slot pool.                             | Drops                                                                                                                                              |
 | 4   | **[[Affixes]]**                            | Rolled modifiers on items, with named tiers. Includes what gems grant when socketed.                                                                                                                                                                                                           | Drops and crafting                                                                                                                                 |
@@ -27,7 +27,7 @@ These words get used, so here is where each one actually lives:
 | Perks | **[[Rune\|Runes]].** The system is called Runes. "Perk" is retired — the C++ still says `PerkComponent`, `UMythicPerkDefinition` and `UnlockedPoolPerks`, which is a naming debt, not a second system. |
 | Stat-booster runes | **Cut, 2026-08-20, by owner direction.** All 98 of the old definitions are retired — that is 80 `DA_Rune_*` plus 18 legacy `DA_Perk_*`, not 98 runes. A rune that only moves a number is not a rune. If a rune moves a number at all, that number must be **gated** by a condition the player controls, **converted** — paid for by something else going away — or **scaled** to the blow that caused it. The replacement set is **210 runes in seven families of thirty** — see [[Rune]]. |
 | Gems, sockets, runewords | **Affixes.** A gem grants an affix when socketed. |
-| Skill points, skill tree | Does not exist. Proficiency milestones do this job. |
+| Skill points, skill tree | **No character-wide tree and no shared point pool.** Proficiency milestones do that job. The one thing that does exist is per-ability: levelling a single ability grants a point spendable only on that ability's own modifiers. It buys behaviour on one action, never passives across the character. |
 | Player level | A derived readout of proficiency progress. **Unlocks nothing.** See [[Level]]. |
 | Monster affixes | Enemy-side only, not player build-crafting. See [[Enemies]]. |
 
@@ -63,7 +63,9 @@ harder to read.
 **Gear sets are cut.** No set bonuses, no multi-piece tiers, no set items. The `SetBonusComponent`
 in C++ is dead weight and should be removed. Remove set references from docs on sight.
 
-**Skill points and skill trees are cut.** Proficiency milestones do that job.
+**Character-wide skill trees and a shared skill-point pool are cut.** Proficiency milestones do that
+job. Per-ability modifier points are not this and are not cut: they are earned on one ability, spent
+on that ability, and buy behaviour rather than passives. See [[Ability]].
 
 **Stat-booster runes are cut.** See the table above. Full design in
 `Docs/Design/RUNES.md`, with the set itself in `Docs/Design/runes/*.json` (210 runes, seven
