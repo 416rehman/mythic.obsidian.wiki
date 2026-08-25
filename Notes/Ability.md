@@ -53,6 +53,37 @@ than on you. `MaxTargets` of 0 means uncapped.
 They separate by shape, reach, cap and status rather than by damage number, so a build that specialises
 into radius, target count or a status family finds different abilities answering it.
 
+## Modifiers
+
+Each ability carries its own modifiers — authored rows that change what it does, not how much. Using an
+ability levels it; a level grants a point; a point unlocks one modifier. **A skill's ceiling is its own
+modifier count**, so five modifiers means five levels and there is never a level with nothing to spend it on.
+
+**One modifier is active at a time.** Talents, runes and artifacts widen that, through the same
+`Unlock.Rule.*` counting the rune sockets use. Deactivating refunds the point, so a build is re-shaped rather
+than spent once.
+
+Levels come from *practice*, never from asking. The ability records its own use server-side through the stat
+ledger and crossing an authored threshold grants the level. Granting sits beside `GrantSlot` as plain
+server-side code for a reason: the moment a client can request a level, the point economy mints itself.
+
+A modifier moves the same quantifiers gear moves, so the two stack rather than one replacing the other:
+
+| Delta | Only does anything when |
+|---|---|
+| `RadiusDelta` | the shape has a radius |
+| `TargetCountDelta` | `MaxTargets` is already capped — an uncapped ability has nothing to add to "everyone" |
+| `DurationDelta` | the ability applies a self effect |
+| `MovementDistanceDelta` | the ability moves you |
+| `StatusOverride` / `StatusChanceDelta` | the ability reaches something |
+
+That table is the trap. A delta on the wrong field passes every validity check and still charges a point, so
+`Mythic.Progression.SkillModifierContent` checks each delta against the ability it sits on.
+
+**Evade and Block have two modifiers each, not four**, because each has exactly one usable lever — the
+modifier vocabulary has no defensive verb. Filler would have hidden that; a defensive delta is the obvious
+next addition.
+
 ## Quantifiers scale through attributes
 
 Every number an ability authors is meant to move with gear. Three do today:
